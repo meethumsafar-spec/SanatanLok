@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+.swiper-pagination-bullet{
+    width:12px;
+    height:12px;
+    background:#ffffff;
+    opacity:1;
+}
+
+.swiper-pagination-bullet-active{
+    background:#F26C0C;
+    width:28px;
+    border-radius:999px;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  width: 55px;
+  height: 55px;
+  border-radius: 9999px;
+  background: rgba(18, 43, 80, 0.8);
+  color: white;
+  transition: 0.3s;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  background: #f26c0c;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 22px;
+  font-weight: bold;
+}
