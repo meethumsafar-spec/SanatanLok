@@ -12,11 +12,11 @@ function NotFound() {
       <div className="relative max-w-3xl w-full bg-white rounded-[32px] shadow-2xl p-10 md:p-16 text-center">
 
         {/* 404 */}
-        <h1 className="text-8xl md:text-9xl font-extrabold bg-gradient-to-r from-orange-500 to-[#0c4b2f] bg-clip-text text-transparent">
+        <h1 className="text-8xl md:text-9xl font-extrabold bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] bg-clip-text text-transparent">
           404
         </h1>
 
-        <div className="w-28 h-1.5 bg-gradient-to-r from-orange-500 to-[#0c4b2f] rounded-full mx-auto mt-5"></div>
+        <div className="w-28 h-1.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] rounded-full mx-auto mt-5"></div>
 
         <h2 className="mt-8 text-4xl font-bold text-[#0c4b2f]">
           Oops! Page Not Found
@@ -43,7 +43,7 @@ function NotFound() {
         <div className="mt-12 flex flex-col sm:flex-row justify-center gap-5">
           <Link
             to="/"
-            className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold hover:from-[#0c4b2f] hover:to-[#0c4b2f] transition-all duration-300 shadow-lg"
+            className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white font-semibold hover:from-[var(--color-accent)] hover:to-[var(--color-accent)] transition-all duration-300 shadow-lg"
           >
             <FaHome />
             Back To Home
@@ -51,7 +51,7 @@ function NotFound() {
 
           <button
             onClick={() => window.history.back()}
-            className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border-2 border-orange-500 text-orange-500 font-semibold hover:bg-orange-500 hover:text-white transition-all duration-300"
+            className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-semibold hover:bg-[var(--color-primary)] hover:text-white transition-all duration-300"
           >
             <FaArrowLeft />
             Go Back

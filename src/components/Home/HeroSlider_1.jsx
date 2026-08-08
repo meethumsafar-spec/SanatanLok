@@ -4,43 +4,45 @@ import { useRef, useState } from "react";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-import Video_1 from "../../assets/video/1.mp4";
-import Video_2 from "../../assets/video/5.mp4";
-import Video_3 from "../../assets/video/6.mp4";
+import Video_1 from "../../assets/video/8.mp4";
+import Video_2 from "../../assets/video/9.mp4";
+import Video_3 from "../../assets/video/5.mp4";
 import Video_4 from "../../assets/video/7.mp4";
+import { Link } from "react-router-dom";
 
 const slides = [
     {
         video: Video_1,
         title: "Together We\nCan Change Lives",
         subtitle:
-            "Serving humanity through education, healthcare, Gau Seva and social welfare.",
+            "Serving humanity with compassion through education, healthcare, Gau Seva and community welfare.",
     },
     {
         video: Video_2,
         title: "Empowering\nCommunities",
         subtitle:
-            "Building a better tomorrow with compassion, dedication and service.",
+            "Creating opportunities, strengthening communities and building a brighter future through selfless service.",
     },
     {
         video: Video_3,
-        title: "Protecting\nSanatan Values",
+        title: "Preserving Our\nSanatan Heritage",
         subtitle:
-            "Preserving our heritage while uplifting society through meaningful initiatives.",
+            "Protecting our timeless traditions, cultural values and spiritual heritage for generations to come.",
     },
     {
         video: Video_4,
-        title: "Protecting\nSanatan Values",
+        title: "Seva With\nPurpose",
         subtitle:
-            "Preserving our heritage while uplifting society through meaningful initiatives.",
+            "Turning compassion into action through meaningful initiatives that uplift people, animals and society.",
     },
 ];
 
+
 const menu = [
-    "Education",
-    "Healthcare",
+    "Lord Jagannath Seva",
+    "Ganga Seva",
     "Gau Seva",
-    "Community",
+    "Community Welfare",
 ];
 
 export default function HeroSlider() {
@@ -51,12 +53,12 @@ export default function HeroSlider() {
             <Swiper
                 modules={[Autoplay]}
                 loop
-                speed={1200}
+                speed={1200} // Transition speed in milliseconds
                 slidesPerView={1}
                 onSwiper={(swiper) => (swiperRef.current = swiper)}
                 onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
                 autoplay={{
-                    delay: 6000,
+                    delay: 12000, // total delay in milliseconds (5 seconds for video + 1 second for transition)
                     disableOnInteraction: false,
                 }}
             >
@@ -85,7 +87,7 @@ export default function HeroSlider() {
                             <div className="relative z-10 max-w-7xl mx-auto h-full px-6 flex items-center">
                                 <div className="max-w-3xl">
 
-                                    <span className="inline-block px-5 py-2 rounded-full bg-orange-500/90 text-white font-semibold tracking-widest uppercase">
+                                    <span className="inline-block px-5 py-2 rounded-full bg-[var(--color-primary)]/90 text-white font-semibold tracking-widest uppercase">
                                         Sanatanlok Foundation
                                     </span>
 
@@ -108,9 +110,9 @@ export default function HeroSlider() {
                                     </p>
 
                                     <div className="mt-10 flex gap-5">
-                                        <button className="px-8 cursor-pointer py-4 bg-orange-500 hover:bg-orange-600 rounded-xl text-white font-semibold transition">
+                                        <Link to="/donation" className="px-8 cursor-pointer py-4 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] rounded-xl text-white font-semibold transition">
                                             Donate Now
-                                        </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
@@ -137,20 +139,20 @@ export default function HeroSlider() {
                         >
 
                             <div
-                                className={`absolute left-0 top-0 h-1 bg-orange-500 transition-all duration-[6000ms]
+                                className={`absolute left-0 top-0 h-1 bg-[var(--color-primary)] transition-all duration-[6000ms]
                     ${activeIndex === i
                                         ? "w-full"
                                         : "w-0"
                                     }`}
                             />
 
-                            <span className="text-xs text-orange-400">
+                            <span className="text-xs text-[var(--color-primary-2)]">
                                 0{i + 1}
                             </span>
 
-                            <h3 className="mt-2 text-sm lg:text-base text-white font-bold uppercase">
-                                {item}
-                            </h3>
+                            <h3 className="hidden sm:block mt-2 text-sm lg:text-base text-white font-bold uppercase">
+    {item}
+</h3>
 
                         </button>
 

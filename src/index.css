@@ -1,14 +1,90 @@
 @import "tailwindcss";
 
+:root{
+  --color-primary: #f26c0c;
+  --color-primary-dark: #de6206;
+  --color-primary-bright: #ff7a00;
+  --color-primary-2: #ff9f43;
+  --color-primary-3: #ffd8b0;
+  --color-blue-bg: #e6f0ff;
+  --color-primary-4: #ffa43d;
+  --color-primary-5: #ff6900;
+  --color-primary-6: #ffb56f;
+  --color-nav: #122b50;
+  --color-nav-dark: #0c2140;
+  --color-accent: #0c4b2f;
+  --color-deep: #5a0d0d;
+  --color-white: #ffffff;
+  --color-ink: #222222;
+  --color-dark: #0F172A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background: var(--color-blue-bg);
+  color: var(--color-ink);
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at var(--x) var(--y),
+    rgba(242,108,12,.15),
+    transparent 45%);
+    opacity:0;
+    transition:.3s;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.cursor-bubble{
+    position:fixed;
+    left:-20px;
+    top:-20px;
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        rgba(255,170,70,.95),
+        rgba(242,108,12,.95)
+    );
+
+    pointer-events:none;
+
+    z-index:999999;
+
+    filter:blur(.4px);
+
+    box-shadow:
+        0 0 20px rgba(242,108,12,.35),
+        0 0 50px rgba(242,108,12,.25);
+
+    transition:
+        background .3s,
+        width .3s,
+        height .3s;
+}
+
 .swiper-pagination-bullet{
     width:12px;
     height:12px;
-    background:#ffffff;
+    background:var(--color-white);
     opacity:1;
 }
 
 .swiper-pagination-bullet-active{
-    background:#F26C0C;
+    background:var(--color-primary);
     width:28px;
     border-radius:999px;
 }
@@ -19,13 +95,13 @@
   height: 55px;
   border-radius: 9999px;
   background: rgba(18, 43, 80, 0.8);
-  color: white;
+  color: var(--color-white);
   transition: 0.3s;
 }
 
 .swiper-button-prev:hover,
 .swiper-button-next:hover {
-  background: #f26c0c;
+  background: var(--color-primary);
 }
 
 .swiper-button-prev::after,

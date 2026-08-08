@@ -23,12 +23,12 @@ function ContactUs() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_45%)]"></div>
 
         <div className="relative max-w-7xl mx-auto px-5 text-center text-white">
-          <span className="inline-block px-5 py-2 rounded-full bg-orange-500 font-semibold tracking-wider">
+          <span className="inline-block px-5 py-2 rounded-full bg-[var(--color-primary)] font-semibold tracking-wider">
             CONTACT US
           </span>
 
-          <h1 className="text-5xl font-extrabold mt-6">
-            We'd Love To <span className="text-orange-400">Hear From You</span>
+            <h1 className="text-5xl font-extrabold mt-6">
+            We'd Love To <span className="text-[var(--color-primary-2)]">Hear From You</span>
           </h1>
 
           <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-200 leading-8">
@@ -39,7 +39,7 @@ function ContactUs() {
       </section>
 
       {/* Contact */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-[var(--color-blue-bg)]">
         <div className="max-w-7xl mx-auto px-5 grid lg:grid-cols-5 gap-10">
 
           {/* Left */}
@@ -53,7 +53,7 @@ function ContactUs() {
               <div className="space-y-8">
 
                 <div className="flex gap-5">
-                  <div className="w-14 h-14 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-xl">
+                  <div className="w-14 h-14 rounded-full bg-orange-100 text-[var(--color-primary)] flex items-center justify-center text-xl">
                     <FaMapMarkerAlt />
                   </div>
 
@@ -68,7 +68,7 @@ function ContactUs() {
                 </div>
 
                 <div className="flex gap-5">
-                  <div className="w-14 h-14 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-xl">
+                  <div className="w-14 h-14 rounded-full bg-orange-100 text-[var(--color-primary)] flex items-center justify-center text-xl">
                     <FaPhoneAlt />
                   </div>
 
@@ -84,7 +84,7 @@ function ContactUs() {
                 </div>
 
                 <div className="flex gap-5">
-                  <div className="w-14 h-14 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-xl">
+                  <div className="w-14 h-14 rounded-full bg-orange-100 text-[var(--color-primary)] flex items-center justify-center text-xl">
                     <FaEnvelope />
                   </div>
 
@@ -100,7 +100,7 @@ function ContactUs() {
                 </div>
 
                 <div className="flex gap-5">
-                  <div className="w-14 h-14 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-xl">
+                  <div className="w-14 h-14 rounded-full bg-orange-100 text-[var(--color-primary)] flex items-center justify-center text-xl">
                     <FaClock />
                   </div>
 
@@ -128,7 +128,7 @@ function ContactUs() {
                     (Icon, index) => (
                       <div
                         key={index}
-                        className="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center hover:bg-[#0c4b2f] cursor-pointer transition"
+                        className="w-12 h-12 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center hover:bg-[var(--color-accent)] cursor-pointer transition"
                       >
                         <Icon />
                       </div>
@@ -153,13 +153,13 @@ function ContactUs() {
                   <input
                     type="text"
                     placeholder="Full Name"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-orange-500"
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
                   />
 
                   <input
                     type="email"
                     placeholder="Email Address"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-orange-500"
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
                   />
                 </div>
 
@@ -167,25 +167,25 @@ function ContactUs() {
                   <input
                     type="tel"
                     placeholder="Phone Number"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-orange-500"
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
                   />
 
                   <input
                     type="text"
                     placeholder="Subject"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-orange-500"
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
                   />
                 </div>
 
                 <textarea
                   rows="7"
                   placeholder="Write your message..."
-                  className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-orange-500 resize-none"
+                  className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)] resize-none"
                 ></textarea>
 
                 <button
                   type="submit"
-                  className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-[#0c4b2f] hover:to-[#0c4b2f] text-white px-10 py-4 rounded-xl font-semibold transition"
+                  className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] hover:from-[var(--color-accent)] hover:to-[var(--color-accent)] text-white px-10 py-4 rounded-xl font-semibold transition"
                 >
                   Send Message
                 </button>

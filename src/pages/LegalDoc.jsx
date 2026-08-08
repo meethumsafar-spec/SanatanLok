@@ -77,12 +77,12 @@ function LegalDoc() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_45%)]" />
 
         <div className="relative max-w-7xl mx-auto px-5 text-center text-white">
-          <span className="inline-block px-5 py-2 rounded-full bg-orange-500 font-semibold tracking-wider">
+          <span className="inline-block px-5 py-2 rounded-full bg-[var(--color-primary)] font-semibold tracking-wider">
             LEGAL DOCUMENTS
           </span>
 
-          <h1 className="text-5xl font-extrabold mt-6">
-            HSF Legal <span className="text-orange-400">Documents</span>
+            <h1 className="text-5xl font-extrabold mt-6">
+            HSF Legal <span className="text-[var(--color-primary-2)]">Documents</span>
           </h1>
 
           <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-200 leading-8">
@@ -94,7 +94,7 @@ function LegalDoc() {
       </section>
 
       {/* Documents */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-[var(--color-blue-bg)]">
         <div className="max-w-7xl mx-auto px-5">
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
             {documents.map((doc) => (
@@ -103,7 +103,7 @@ function LegalDoc() {
                 className="group bg-white rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 overflow-hidden"
               >
                 {/* Top */}
-                <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-8 flex justify-center">
+                <div className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] p-8 flex justify-center">
                   <div className="w-24 h-24 rounded-full bg-white flex items-center justify-center shadow-lg">
                     <FaFilePdf className="text-red-600 text-5xl" />
                   </div>
@@ -111,16 +111,16 @@ function LegalDoc() {
 
                 {/* Body */}
                 <div className="p-7">
-                  <span className="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-xs font-semibold">
+                  <span className="inline-block px-3 py-1 rounded-full bg-orange-100 text-[var(--color-primary-2)] text-xs font-semibold">
                     {doc.category}
                   </span>
 
-                  <h3 className="text-2xl font-bold text-[#0c4b2f] mt-4 group-hover:text-orange-500 transition">
+                  <h3 className="text-2xl font-bold text-[#0c4b2f] mt-4 group-hover:text-[var(--color-primary)] transition">
                     {doc.title}
                   </h3>
 
                   <div className="flex items-center gap-3 mt-5 text-gray-500">
-                    <FaCalendarAlt className="text-orange-500" />
+                    <FaCalendarAlt className="text-[var(--color-primary)]" />
                     <span>{doc.date}</span>
                   </div>
 
@@ -138,7 +138,7 @@ function LegalDoc() {
                     <a
                       href={doc.file}
                       download
-                      className="flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-xl font-semibold transition"
+                      className="flex items-center justify-center gap-2 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white py-3 rounded-xl font-semibold transition"
                     >
                       <FaDownload />
                       Download
@@ -150,7 +150,7 @@ function LegalDoc() {
           </div>
 
           {/* Notice */}
-          <div className="mt-20 bg-white rounded-3xl shadow-lg border-l-8 border-orange-500 p-8">
+          <div className="mt-20 bg-white rounded-3xl shadow-lg border-l-8 border-[var(--color-primary)] p-8">
             <h3 className="text-2xl font-bold text-[#0c4b2f] mb-4">
               Transparency & Compliance
             </h3>

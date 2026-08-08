@@ -111,7 +111,7 @@ function CampaignDetails() {
                                             key={index}
                                             className="flex gap-4 p-4 rounded-xl bg-orange-50"
                                         >
-                                            <div className="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold">
+                                            <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center font-bold">
                                                 {index + 1}
                                             </div>
 
@@ -178,7 +178,7 @@ function CampaignDetails() {
                                         className="flex items-center justify-between p-4 rounded-2xl border border-orange-100 bg-orange-50 hover:bg-orange-100 transition"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold text-lg">
+                                            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white flex items-center justify-center font-bold text-lg">
                                                 {donor.name.charAt(0)}
                                             </div>
 
@@ -219,7 +219,7 @@ function CampaignDetails() {
 
                                 <div className="mt-3 h-4 rounded-full bg-gray-200 overflow-hidden">
                                     <div
-                                        className="h-full bg-gradient-to-r from-orange-500 to-green-600"
+                                        className="h-full bg-gradient-to-r from-[var(--color-primary)] to-green-600"
                                         style={{ width: `${progress}%` }}
                                     />
                                 </div>
@@ -238,7 +238,7 @@ function CampaignDetails() {
                             <div className="mt-10 space-y-5 text-gray-700">
 
                                 <div className="flex items-center gap-4">
-                                    <FaCalendarAlt className="text-orange-500" />
+                                    <FaCalendarAlt className="text-[var(--color-primary)]" />
                                     <div>
                                         <p className="font-semibold">Campaign Period</p>
                                         <p className="text-sm">
@@ -248,7 +248,7 @@ function CampaignDetails() {
                                 </div>
 
                                 <div className="flex items-center gap-4">
-                                    <FaMapMarkerAlt className="text-orange-500" />
+                                    <FaMapMarkerAlt className="text-[var(--color-primary)]" />
                                     <div>
                                         <p className="font-semibold">Location</p>
                                         <p className="text-sm">{campaign.location}</p>
@@ -256,7 +256,7 @@ function CampaignDetails() {
                                 </div>
 
                                 <div className="flex items-center gap-4">
-                                    <FaBullseye className="text-orange-500" />
+                                    <FaBullseye className="text-[var(--color-primary)]" />
                                     <div>
                                         <p className="font-semibold">Fundraising Goal</p>
                                         <p className="text-sm">
@@ -266,7 +266,7 @@ function CampaignDetails() {
                                 </div>
 
                                 <div className="flex items-center gap-4">
-                                    <FaUsers className="text-orange-500" />
+                                    <FaUsers className="text-[var(--color-primary)]" />
                                     <div>
                                         <p className="font-semibold">Donors</p>
                                         <p className="text-sm">{campaign.donors} Supporters</p>
@@ -275,15 +275,21 @@ function CampaignDetails() {
 
                             </div>
 
-                            <button className="mt-10 w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-[#0c4b2f] hover:to-[#0c4b2f] text-white py-4 rounded-xl font-semibold flex justify-center items-center gap-3 transition">
+                            <Link
+                                to="/donation"
+                                className="mt-10 w-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] hover:from-[var(--color-accent)] hover:to-[var(--color-accent)] text-white py-4 rounded-xl font-semibold flex justify-center items-center gap-3 transition"
+                            >
                                 <FaHandHoldingHeart />
                                 Donate Now
-                            </button>
+                            </Link>
 
-                            <button className="mt-4 w-full border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white py-4 rounded-xl font-semibold flex justify-center items-center gap-3 transition">
+                            <Link
+                                to="/share/campaign?id=123"
+                                className="mt-4 w-full border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white py-4 rounded-xl font-semibold flex justify-center items-center gap-3 transition"
+                            >
                                 <FaShareAlt />
                                 Share Campaign
-                            </button>
+                            </Link>
 
                         </div>
                     </div>

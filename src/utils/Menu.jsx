@@ -11,9 +11,9 @@ const navItems = [
   {
     label: "Our Programs",
     children: [
-      { label: "Education", link: "/education" },
-      { label: "Healthcare", link: "/healthcare" },
-      { label: "Women Empowerment", link: "/women-empowerment" },
+      { label: "Education", link: "/programs/education" },
+      { label: "Healthcare", link: "/programs/healthcare" },
+      // { label: "Women Empowerment", link: "/programs/women-empowerment" },
     ],
   },
   {
@@ -21,7 +21,7 @@ const navItems = [
     children: [
       { label: "Gallery", link: "/gallery" },
       { label: "Videos", link: "/our-videos" },
-      { label: "News", link: "/news" },
+      // { label: "News", link: "/news" },
     ],
   },
   {

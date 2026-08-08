@@ -9,7 +9,7 @@ function SignIn() {
     <>
       <Header />
 
-      <section className="min-h-[85vh] flex items-center justify-center bg-gradient-to-b from-[#fff8f2] via-white to-[#fff8f2] px-4 py-16">
+      <section className="min-h-[85vh] flex items-center justify-center bg-[var(--color-blue-bg)] px-4 py-16">
         <div className="w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl bg-white grid lg:grid-cols-2">
           {/* Left Side */}
           <div className="hidden lg:flex flex-col justify-center bg-gradient-to-br from-[#ff7a00] via-[#ff8f1f] to-[#ffb347] text-white p-12 relative overflow-hidden">
@@ -52,12 +52,12 @@ function SignIn() {
                   </label>
 
                   <div className="relative">
-                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                     <input
                       type="email"
                       placeholder="Enter your email"
-                      className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"
+                      className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)] transition"
                     />
                   </div>
                 </div>
@@ -69,12 +69,12 @@ function SignIn() {
                   </label>
 
                   <div className="relative">
-                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                     <input
                       type="password"
                       placeholder="Enter your password"
-                      className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"
+                      className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)] transition"
                     />
                   </div>
                 </div>
@@ -84,14 +84,14 @@ function SignIn() {
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="accent-orange-500"
+                      className="accent-[var(--color-primary)]"
                     />
                     Remember Me
                   </label>
 
                   <Link
                     to="/auth/forgot-password"
-                    className="text-orange-500 hover:text-orange-600 font-medium"
+                    className="text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] font-medium"
                   >
                     Forgot Password?
                   </Link>
@@ -100,7 +100,7 @@ function SignIn() {
                 {/* Button */}
                 <button
                   type="submit"
-                  className="group w-full bg-gradient-to-r from-[#ff7a00] to-[#ff9f1a] hover:from-[#ff6800] hover:to-[#ff8800] text-white py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2"
+                  className="group w-full bg-gradient-to-r from-[var(--color-primary-bright)] to-[var(--color-primary-2)] hover:from-[var(--color-primary-dark)] hover:to-[var(--color-primary-2)] text-white py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   Sign In
                   <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -118,7 +118,7 @@ function SignIn() {
                   Don't have an account?{" "}
                   <Link
                     to="/auth/sign-up"
-                    className="text-orange-500 hover:text-orange-600 font-semibold"
+                    className="text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] font-semibold"
                   >
                     Create Account
                   </Link>

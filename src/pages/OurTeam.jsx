@@ -75,12 +75,12 @@ function OurTeam() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_45%)]"></div>
 
         <div className="relative max-w-7xl mx-auto px-5 text-center text-white">
-          <span className="inline-block px-5 py-2 rounded-full bg-orange-500 font-semibold tracking-widest">
+          <span className="inline-block px-5 py-2 rounded-full bg-[var(--color-primary)] font-semibold tracking-widest">
             OUR TEAM
           </span>
 
           <h1 className="mt-6 text-5xl font-extrabold">
-            Meet The <span className="text-orange-400">Leadership Team</span>
+            Meet The <span className="text-[var(--color-primary-2)]">Leadership Team</span>
           </h1>
 
           <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-200 leading-8">
@@ -100,7 +100,7 @@ function OurTeam() {
               Our Dedicated Team
             </h2>
 
-            <div className="w-28 h-1.5 bg-gradient-to-r from-orange-500 to-[#0c4b2f] mx-auto rounded-full mt-5"></div>
+            <div className="w-28 h-1.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] mx-auto rounded-full mt-5"></div>
 
             <p className="mt-5 max-w-2xl mx-auto text-gray-600">
               Passionate professionals and volunteers committed to making a
@@ -130,7 +130,7 @@ function OurTeam() {
                       (Icon, index) => (
                         <button
                           key={index}
-                          className="w-11 h-11 rounded-full bg-white text-orange-500 hover:bg-orange-500 hover:text-white transition flex items-center justify-center shadow-lg"
+                          className="w-11 h-11 rounded-full bg-white text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white transition flex items-center justify-center shadow-lg"
                         >
                           <Icon />
                         </button>
@@ -141,11 +141,11 @@ function OurTeam() {
 
                 {/* Content */}
                 <div className="p-7 text-center">
-                  <h3 className="text-2xl font-bold text-[#0c4b2f] group-hover:text-orange-500 transition">
+                  <h3 className="text-2xl font-bold text-[#0c4b2f] group-hover:text-[var(--color-primary)] transition">
                     {member.name}
                   </h3>
 
-                  <p className="text-orange-500 font-semibold mt-2">
+                  <p className="text-[var(--color-primary)] font-semibold mt-2">
                     {member.designation}
                   </p>
 
@@ -169,7 +169,7 @@ function OurTeam() {
               preserving Sanatan culture.
             </p>
 
-            <button className="mt-8 bg-orange-500 hover:bg-orange-600 px-10 py-4 rounded-xl font-semibold text-lg transition">
+            <button className="mt-8 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] px-10 py-4 rounded-xl font-semibold text-lg transition">
               Join Our Team
             </button>
           </div>

@@ -91,19 +91,19 @@ function Forgot() {
                 </label>
 
                 <div className="relative">
-                  <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                  <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                   <input
                     type="email"
                     placeholder="Enter your email"
-                    className="w-full pl-11 pr-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none"
+                    className="w-full pl-11 pr-4 py-3 rounded-lg border border-gray-300 focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)] outline-none"
                   />
                 </div>
               </div>
 
               <button
                 type="button"
-                className="w-full py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-semibold transition"
+                className="w-full py-3 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white font-semibold transition"
               >
                 Send OTP
               </button>
@@ -130,7 +130,7 @@ function Forgot() {
                       onKeyDown={(e) =>
                         handleKeyDown(e, index)
                       }
-                      className="w-12 h-12 border rounded-lg text-center text-xl font-bold outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                      className="w-12 h-12 border rounded-lg text-center text-xl font-bold outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)]"
                     />
                   ))}
                 </div>
@@ -138,7 +138,7 @@ function Forgot() {
 
               <button
                 type="submit"
-                className="group w-full py-3 rounded-lg bg-gradient-to-r from-[#ff7a00] to-[#ff9f1a] text-white font-semibold flex items-center justify-center gap-2 hover:shadow-xl transition"
+                className="group w-full py-3 rounded-lg bg-gradient-to-r from-[var(--color-primary-bright)] to-[var(--color-primary-2)] text-white font-semibold flex items-center justify-center gap-2 hover:shadow-xl transition"
               >
                 Verify OTP
                 <FaArrowRight className="group-hover:translate-x-1 transition" />
@@ -146,9 +146,9 @@ function Forgot() {
 
               <p className="text-center text-gray-600">
                 Remember your password?{" "}
-                <Link
+                  <Link
                   to="/signin"
-                  className="text-orange-500 font-semibold hover:text-orange-600"
+                  className="text-[var(--color-primary)] font-semibold hover:text-[var(--color-primary-dark)]"
                 >
                   Back to Sign In
                 </Link>

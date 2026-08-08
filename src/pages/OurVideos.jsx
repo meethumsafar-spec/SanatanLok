@@ -6,27 +6,27 @@ import { FaPlay } from "react-icons/fa";
 function OurVideos() {
   const videos = [
     {
-      id: "dQw4w9WgXcQ",
+      id: "1yiQ5NPgCyA",
       title: "Sanatanlok Foundation Event",
     },
     {
-      id: "3JZ_D3ELwOQ",
+      id: "-jt4gkBqVxo",
       title: "Seva Activities",
     },
     {
-      id: "LXb3EKWsInQ",
+      id: "oHjjJsQiImY",
       title: "Spiritual Journey",
     },
     {
-      id: "fRh_vgS2dFE",
+      id: "wJlHmuKrFRA",
       title: "Temple Celebration",
     },
     {
-      id: "kXYiU_JCYtU",
+      id: "yEtExv14huA",
       title: "Cultural Program",
     },
     {
-      id: "2Vv-BfVoq4g",
+      id: "QmNp3VhT3tA",
       title: "Community Service",
     },
   ];
@@ -44,12 +44,12 @@ function OurVideos() {
 
           {/* Heading */}
           <div className="text-center mb-16">
-            <span className="inline-block px-5 py-2 rounded-full bg-orange-100 text-orange-600 font-semibold tracking-wide">
+            <span className="inline-block px-5 py-2 rounded-full bg-orange-100 text-[var(--color-primary-2)] font-semibold tracking-wide">
               VIDEO GALLERY
             </span>
 
             <h2 className="mt-5 text-5xl font-extrabold text-[#0c4b2f]">
-              Our <span className="text-orange-500">Videos</span>
+              Our <span className="text-[var(--color-primary)]">Videos</span>
             </h2>
 
             <p className="mt-5 max-w-2xl mx-auto text-gray-600 text-lg">
@@ -58,7 +58,7 @@ function OurVideos() {
             </p>
 
             <div className="mt-6 flex justify-center">
-              <div className="w-28 h-1.5 rounded-full bg-gradient-to-r from-orange-500 to-[#0c4b2f]" />
+              <div className="w-28 h-1.5 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)]" />
             </div>
           </div>
 
@@ -70,7 +70,7 @@ function OurVideos() {
                 className="group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3"
               >
                 {/* Gradient Border */}
-                <div className="absolute inset-0 rounded-3xl p-[2px] bg-gradient-to-br from-orange-400 via-orange-500 to-[#0c4b2f] opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                <div className="absolute inset-0 rounded-3xl p-[2px] bg-gradient-to-br from-[var(--color-primary-2)] via-[var(--color-primary)] to-[var(--color-accent)] opacity-0 group-hover:opacity-100 transition duration-500"></div>
 
                 <div className="relative bg-white rounded-3xl overflow-hidden">
 
@@ -98,7 +98,7 @@ function OurVideos() {
 
                   {/* Content */}
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-800 group-hover:text-orange-500 transition">
+                    <h3 className="text-xl font-bold text-gray-800 group-hover:text-[var(--color-primary)] transition">
                       {video.title}
                     </h3>
 

@@ -20,7 +20,7 @@ const Header = () => {
   return (
     <>
       {/* Top Bar */}
-      <div className="bg-[#f26c0c] text-white">
+      <div className="bg-[var(--color-primary)] text-white">
         <div className="max-w-[1320px] mx-auto px-5 h-12 flex items-center justify-between">
           {/* Left */}
           <div className="hidden lg:flex items-center gap-5 text-[15px] font-medium">
@@ -75,7 +75,7 @@ const Header = () => {
           </div>
 
           {/* Button */}
-          <button className="hidden lg:block bg-[#f26c0c] hover:bg-[#de6206] text-white px-8 py-4 rounded font-semibold text-lg transition">
+          <button className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
             Become A Member
           </button>
 
@@ -90,14 +90,14 @@ const Header = () => {
       </div>
 
       {/* Navigation */}
-      <nav className="bg-[#122b50] text-white">
+      <nav className="bg-[var(--color-nav)] text-white">
         <div className="max-w-[1320px] mx-auto px-5">
           <ul className="hidden lg:flex items-center justify-center h-14">
             {navItems.map((item, index) => (
               <li
                 key={index}
                 className={`group relative px-6 h-14 flex items-center cursor-pointer transition ${
-                  item.active ? "text-[#ff7a00]" : "hover:text-[#ff7a00]"
+                  item.active ? "text-[var(--color-primary-bright)]" : "hover:text-[var(--color-primary-bright)]"
                 }`}
               >
                 <span className="font-semibold text-[15px] flex items-center gap-2">
@@ -112,9 +112,9 @@ const Header = () => {
                 {item.children && (
                   <ul className="absolute left-0 top-full w-60 bg-white text-gray-700 shadow-xl rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
                     {item.children.map((child, i) => (
-                      <li
+                        <li
                         key={i}
-                        className="px-5 py-3 hover:bg-orange-500 hover:text-white cursor-pointer border-b last:border-none"
+                        className="px-5 py-3 hover:bg-[var(--color-primary)] hover:text-white cursor-pointer border-b last:border-none"
                       >
                         {child.label}
                       </li>

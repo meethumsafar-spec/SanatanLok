@@ -5,6 +5,7 @@ import HeroSlider from '../components/Home/HeroSlider'
 import HeroSlider_1 from '../components/Home/HeroSlider_1'
 import ActionSection from '../components/Home/ActionSection'
 import WelcomeSection from '../components/Home/WelcomeSection'
+import InitiativeSection from '../components/Home/InitiativeSection'
 
 function Home() {
   return (
@@ -14,6 +15,7 @@ function Home() {
     <HeroSlider_1 />
     <ActionSection />
     <WelcomeSection />
+    <InitiativeSection />
     <Footer />
     </>
   )

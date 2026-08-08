@@ -3,17 +3,27 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FaExpandAlt } from "react-icons/fa";
 
+import Image_1 from "../assets/gallery/1.jpeg";
+import Image_2 from "../assets/gallery/2.jpeg";
+import Image_3 from "../assets/gallery/3.jpeg";
+import Image_4 from "../assets/gallery/4.jpeg";
+import Image_5 from "../assets/gallery/5.jpeg";
+import Image_6 from "../assets/gallery/6.jpeg";
+import Image_7 from "../assets/gallery/7.jpeg";
+import Image_8 from "../assets/gallery/8.jpeg";
+import Image_9 from "../assets/gallery/9.jpeg";
+
 function Gallery() {
   const images = [
-    "https://images.unsplash.com/photo-1517048676732-d65bc937f952",
-    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac",
-    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
-    "https://images.unsplash.com/photo-1511578314322-379afb476865",
-    "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a",
-    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
-    "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c",
-    "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
-    "https://images.unsplash.com/photo-1509099836639-18ba1795216d",
+    Image_1,
+    Image_2,
+    Image_3,
+    Image_4,
+    Image_5,
+    Image_6,
+    Image_7,
+    Image_8,
+    Image_9,
   ];
 
   return (
@@ -28,12 +38,12 @@ function Gallery() {
         <div className="relative max-w-7xl mx-auto px-5">
           {/* Heading */}
           <div className="text-center mb-16">
-            <span className="inline-block px-5 py-2 rounded-full bg-orange-100 text-orange-600 font-semibold tracking-wider">
+            <span className="inline-block px-5 py-2 rounded-full bg-orange-100 text-[var(--color-primary-2)] font-semibold tracking-wider">
               PHOTO GALLERY
             </span>
 
             <h2 className="mt-5 text-5xl font-extrabold text-[#0c4b2f]">
-              Our <span className="text-orange-500">Gallery</span>
+              Our <span className="text-[var(--color-primary)]">Gallery</span>
             </h2>
 
             <p className="mt-5 text-lg text-gray-600 max-w-2xl mx-auto">
@@ -42,7 +52,7 @@ function Gallery() {
             </p>
 
             <div className="mt-6 flex justify-center">
-              <div className="w-28 h-1.5 rounded-full bg-gradient-to-r from-orange-500 to-[#0c4b2f]" />
+              <div className="w-28 h-1.5 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)]" />
             </div>
           </div>
 
@@ -54,7 +64,7 @@ function Gallery() {
                 className="group relative overflow-hidden rounded-3xl bg-white p-2 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3"
               >
                 {/* Gradient Border */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-orange-400 via-orange-500 to-[#0c4b2f] opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[var(--color-primary-2)] via-[var(--color-primary)] to-[var(--color-accent)] opacity-0 group-hover:opacity-100 transition duration-500"></div>
 
                 <div className="relative rounded-[22px] overflow-hidden bg-white">
                   <img

@@ -14,7 +14,7 @@ function SignUp() {
     <>
       <Header />
 
-      <section className="min-h-[85vh] flex items-center justify-center bg-gradient-to-b from-[#fff8f2] via-white to-[#fff8f2] px-4 py-16">
+      <section className="min-h-[85vh] flex items-center justify-center bg-[var(--color-blue-bg)] px-4 py-16">
         <div className="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl grid lg:grid-cols-2">
           {/* Left Side */}
           <div className="hidden lg:flex flex-col justify-center bg-gradient-to-br from-[#ff7a00] via-[#ff8f1f] to-[#ffb347] text-white p-12 relative overflow-hidden">
@@ -55,12 +55,12 @@ function SignUp() {
                     </label>
 
                     <div className="relative">
-                      <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                      <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                       <input
                         type="text"
                         placeholder="First Name"
-                        className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                        className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)]"
                       />
                     </div>
                   </div>
@@ -71,12 +71,12 @@ function SignUp() {
                     </label>
 
                     <div className="relative">
-                      <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                      <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                       <input
                         type="text"
                         placeholder="Last Name"
-                        className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                        className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)]"
                       />
                     </div>
                   </div>
@@ -89,12 +89,12 @@ function SignUp() {
                   </label>
 
                   <div className="relative">
-                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                     <input
                       type="email"
                       placeholder="Enter your email"
-                      className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                      className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)]"
                     />
                   </div>
                 </div>
@@ -106,12 +106,12 @@ function SignUp() {
                   </label>
 
                   <div className="relative">
-                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                     <input
                       type="password"
                       placeholder="Create Password"
-                      className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                      className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)]"
                     />
                   </div>
                 </div>
@@ -123,12 +123,12 @@ function SignUp() {
                   </label>
 
                   <div className="relative">
-                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-500" />
+                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)]" />
 
                     <input
                       type="password"
                       placeholder="Confirm Password"
-                      className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                      className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-6)]"
                     />
                   </div>
                 </div>
@@ -137,11 +137,11 @@ function SignUp() {
                 <label className="flex items-start gap-2 text-sm text-gray-600 cursor-pointer">
                   <input
                     type="checkbox"
-                    className="accent-orange-500 mt-1"
+                    className="accent-[var(--color-primary)] mt-1"
                   />
                   <span>
                     I agree to the{" "}
-                    <span className="text-orange-500 font-medium">
+                    <span className="text-[var(--color-primary)] font-medium">
                       Terms & Conditions
                     </span>
                   </span>
@@ -150,7 +150,7 @@ function SignUp() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="group w-full py-3 rounded-lg bg-gradient-to-r from-[#ff7a00] to-[#ff9f1a] hover:from-[#ff6800] hover:to-[#ff8800] text-white font-semibold flex items-center justify-center gap-2 transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="group w-full py-3 rounded-lg bg-gradient-to-r from-[var(--color-primary-bright)] to-[var(--color-primary-2)] hover:from-[var(--color-primary-dark)] hover:to-[var(--color-primary-2)] text-white font-semibold flex items-center justify-center gap-2 transition-all duration-300 shadow-lg hover:shadow-xl"
                 >
                   Create Account
                   <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -161,7 +161,7 @@ function SignUp() {
                   Already have an account?{" "}
                   <Link
                     to="/auth/sign-in"
-                    className="text-orange-500 font-semibold hover:text-orange-600"
+                    className="text-[var(--color-primary)] font-semibold hover:text-[var(--color-primary-dark)]"
                   >
                     Sign In
                   </Link>

@@ -95,7 +95,7 @@ function Campaign() {
     <>
       <Header />
 
-      <section className="relative py-20 bg-gradient-to-b from-orange-50 via-white to-white overflow-hidden">
+      <section className="relative py-20 bg-[var(--color-blue-bg)] overflow-hidden">
         {/* Background Blur */}
         <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-orange-300/20 blur-[120px]" />
         <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-green-300/20 blur-[120px]" />
@@ -103,13 +103,13 @@ function Campaign() {
         <div className="relative max-w-7xl mx-auto px-5">
           {/* Heading */}
           <div className="text-center mb-14">
-            <span className="inline-block px-5 py-2 rounded-full bg-orange-100 text-orange-600 font-semibold tracking-wide">
+            <span className="inline-block px-5 py-2 rounded-full bg-orange-100 text-[var(--color-primary-2)] font-semibold tracking-wide">
               FUNDRAISING CAMPAIGNS
             </span>
 
             <h2 className="mt-5 text-5xl font-extrabold text-[#0c4b2f]">
               Support Our{" "}
-              <span className="text-orange-500">Fundraising Campaigns</span>
+              <span className="text-[var(--color-primary)]">Fundraising Campaigns</span>
             </h2>
 
             <p className="mt-5 max-w-3xl mx-auto text-lg text-gray-600 leading-8">
@@ -119,7 +119,7 @@ function Campaign() {
             </p>
 
             <div className="mt-6 flex justify-center">
-              <div className="w-28 h-1.5 rounded-full bg-gradient-to-r from-orange-500 to-[#0c4b2f]" />
+              <div className="w-28 h-1.5 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)]" />
             </div>
           </div>
 
@@ -132,8 +132,8 @@ function Campaign() {
                 onClick={() => setFilter(item)}
                 className={`px-8 py-3 cursor-pointer rounded-full font-semibold transition-all duration-300 ${
                   filter === item
-                    ? "bg-[#f26c0c] text-white shadow-lg"
-                    : "bg-white border border-gray-200 hover:bg-orange-50"
+                    ? "bg-[var(--color-primary)] text-white shadow-lg"
+                      : "bg-white border border-gray-200 hover:bg-orange-50"
                 }`}
               >
                 {item}
@@ -175,7 +175,7 @@ function Campaign() {
 
                   {/* Content */}
                   <div className="p-6">
-                    <h3 className="text-2xl font-bold text-[#0c4b2f] group-hover:text-orange-500 transition">
+                    <h3 className="text-2xl font-bold text-[var(--color-accent)] group-hover:text-[var(--color-primary)] transition">
                       {campaign.title}
                     </h3>
 
@@ -194,7 +194,7 @@ function Campaign() {
 
                       <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-orange-500 to-green-600"
+                          className="h-full bg-gradient-to-r from-[var(--color-primary)] to-green-600"
                           style={{ width: `${progress}%` }}
                         ></div>
                       </div>
@@ -216,7 +216,7 @@ function Campaign() {
 
                     {/* Info */}
                     <div className="mt-6 flex items-center gap-3 text-gray-600">
-                      <FaCalendarAlt className="text-orange-500" />
+                      <FaCalendarAlt className="text-[var(--color-primary)]" />
                       <span>
                         {campaign.status === "Active"
                           ? `Ends in ${campaign.daysLeft} days`
@@ -226,14 +226,17 @@ function Campaign() {
 
                     {/* Buttons */}
                     <div className="mt-8 flex gap-3">
-                      <button className="flex-1 py-3 cursor-pointer rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold hover:from-[#0c4b2f] hover:to-[#0c4b2f] transition flex items-center justify-center gap-2">
+                      <Link
+                        to="/donation"
+                        className="flex-1 py-3 cursor-pointer rounded-xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white font-semibold hover:from-[var(--color-accent)] hover:to-[var(--color-accent)] transition flex items-center justify-center gap-2"
+                      >
                         <FaHandHoldingHeart />
                         Donate Now
-                      </button>
+                      </Link>
 
                       <Link
                         to={`/campaigns/${campaign.id}`}
-                        className="w-14 rounded-xl border cursor-pointer border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white transition flex items-center justify-center"
+                        className="w-14 rounded-xl border cursor-pointer border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white transition flex items-center justify-center"
                       >
                         <FaArrowRight />
                       </Link>
