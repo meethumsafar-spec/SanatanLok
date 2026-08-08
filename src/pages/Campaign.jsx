@@ -20,7 +20,7 @@ function Campaign() {
       raised: 650000,
       daysLeft: 18,
       image:
-        "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1522661067900-ab829854a57f?auto=format&fit=crop&w=900&q=80",
       description:
         "Help underprivileged children receive quality education, books, uniforms, and scholarships.",
     },
@@ -32,7 +32,7 @@ function Campaign() {
       raised: 420000,
       daysLeft: 10,
       image:
-        "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1778864874969-16e2432b2709?auto=format&fit=crop&w=900&q=80",
       description:
         "Support free medical camps, medicines, surgeries, and healthcare for needy families.",
     },
@@ -56,7 +56,7 @@ function Campaign() {
       raised: 320000,
       daysLeft: 14,
       image:
-        "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1599307848808-fb36c798ee87?auto=format&fit=crop&w=900&q=80",
       description:
         "Support cow shelters by providing food, medical care, and better living facilities.",
     },
@@ -68,7 +68,7 @@ function Campaign() {
       raised: 850000,
       daysLeft: 0,
       image:
-        "https://images.unsplash.com/photo-1605640840605-14ac1855827b?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524443169398-9aa1ceab67d5?auto=format&fit=crop&w=900&q=80",
       description:
         "Restoration and preservation of ancient temples and cultural heritage sites.",
     },
@@ -80,7 +80,7 @@ function Campaign() {
       raised: 980000,
       daysLeft: 7,
       image:
-        "https://images.unsplash.com/photo-1469571486292-b53601020f4e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1728320771441-17a19df0fe4c?auto=format&fit=crop&w=900&q=80",
       description:
         "Providing emergency food, shelter, medicines, and rehabilitation during natural disasters.",
     },

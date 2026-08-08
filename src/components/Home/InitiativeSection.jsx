@@ -54,9 +54,11 @@ export default function InitiativeSection() {
             Serving Society Through Meaningful Action
           </h2>
 
-          <div className="flex justify-center mt-6">
+          <div className="flex justify-center items-center mt-6">
             <div className="w-16 h-[2px] bg-gray-400"></div>
+
             <div className="w-20 h-[5px] rounded-full bg-[var(--color-primary)]"></div>
+
             <div className="w-16 h-[2px] bg-gray-400"></div>
           </div>
 
@@ -68,40 +70,38 @@ export default function InitiativeSection() {
         </div>
 
         {/* Grid */}
-        <div className="grid lg:grid-cols-2 gap-8">
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
           {initiatives.map((item, index) => (
 
             <div
               key={index}
-              className="group overflow-hidden rounded-3xl bg-white shadow-lg hover:shadow-2xl transition duration-500"
+              className="group overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-xl transition-all duration-500"
             >
 
               {/* Image */}
-              <div className="relative overflow-hidden h-72">
+              <div className="relative overflow-hidden h-52">
 
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
 
                 {/* Icon */}
-                <div className="absolute top-6 left-6 w-16 h-16 rounded-2xl bg-white text-[var(--color-primary)] flex items-center justify-center text-3xl shadow-xl">
-
+                <div className="absolute top-4 left-4 w-12 h-12 rounded-xl bg-white text-[var(--color-primary)] flex items-center justify-center text-2xl shadow-lg">
                   {item.icon}
-
                 </div>
 
                 {/* Category */}
-                <div className="absolute bottom-6 left-6">
+                <div className="absolute bottom-4 left-4">
 
-                  <span className="bg-[var(--color-primary)] text-white px-4 py-2 rounded-full text-sm font-semibold">
-
+                  <span className="bg-[var(--color-primary)] text-white px-3 py-1.5 rounded-full text-xs font-bold">
                     {item.title}
-
                   </span>
 
                 </div>
@@ -109,31 +109,36 @@ export default function InitiativeSection() {
               </div>
 
               {/* Content */}
-              <div className="p-8">
+              <div className="p-5">
 
-                <h3 className="text-3xl font-bold text-[var(--color-nav)]">
+                <h3 className="text-xl font-bold text-[var(--color-nav)]">
                   {item.title}
                 </h3>
 
-                <p className="mt-5 text-gray-600 leading-8">
+                <p className="mt-3 text-gray-600 leading-6 text-sm line-clamp-3">
                   {item.desc}
                 </p>
 
                 <button
+                  type="button"
                   className="
-                  mt-8
-                  flex
-                  items-center
-                  gap-3
-                  text-[var(--color-primary)]
-                  font-semibold
-                  transition-all
-                  group-hover:gap-5
-                "
+            mt-5
+            flex
+            items-center
+            gap-2
+            text-[var(--color-primary)]
+            text-sm
+            font-bold
+            transition-all
+            duration-300
+            group-hover:gap-3
+          "
                 >
                   Learn More
 
-                  <FaArrowRight className="transition-transform group-hover:translate-x-2" />
+                  <FaArrowRight
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
 
                 </button>
 

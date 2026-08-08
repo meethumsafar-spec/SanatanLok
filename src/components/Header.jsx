@@ -66,7 +66,7 @@ const Header = () => {
               className="flex items-center gap-2 hover:text-gray-200 transition"
             >
               <FaPhoneAlt className="text-xs" />
-              Vijay Pandita: +91 11111 43212
+              Naman Pandita: +91 11111 43212
             </Link>
 
             <span>|</span>
@@ -76,7 +76,7 @@ const Header = () => {
               className="flex items-center gap-2 hover:text-gray-200 transition"
             >
               <FaPhoneAlt className="text-xs" />
-              Pradeep Negi: +91 11111 93777
+              Arun Tyagi: +91 11111 93777
             </Link>
           </div>
 
