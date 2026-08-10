@@ -67,7 +67,7 @@ const emotionalImages = [
 
 function EmotionalImpact() {
   return (
-    <section className="relative overflow-hidden bg-[var(--color-blue-bg)] py-20 sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-[var(--color-blue-bg)]">
 
       {/* Decorative Background */}
       <div className="pointer-events-none absolute left-0 top-40 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />

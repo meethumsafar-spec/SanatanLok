@@ -93,7 +93,7 @@ const Footer = () => {
             <h3 className="text-2xl font-bold mb-6 relative inline-block after:absolute after:left-0 after:-bottom-2 after:w-14 after:h-[3px] after:bg-[var(--color-primary)]">Our Programs</h3>
 
             <ul className="space-y-4 text-gray-300">
-              {["Education", "Healthcare"].map((item) => (
+              {["Education", "Healthcare", "Women Empowerment", "Gau Seva"].map((item) => (
                 <li key={item} className="hover:text-[var(--color-primary)] cursor-pointer transition">➜ <Link to={`/programs/${item.toLowerCase().replace(/\s+/g, '-')}`}>{item}</Link></li>
               ))}
             </ul>
