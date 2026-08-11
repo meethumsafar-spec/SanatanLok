@@ -1,10 +1,15 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import SmoothScroll from "./components/SmoothScroll";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
 import Loader from "./components/Loader";
+import { useAuth } from "./context/AuthContext";
+import axios from "./utils/axios";
+import Toast from "./utils/Toast";
 
 // =====================================================
 // Lazy Loaded Pages
@@ -24,6 +29,7 @@ const OurTeam = lazy(() => import("./pages/OurTeam"));
 const SignIn = lazy(() => import("./pages/Auth/SignIn"));
 const SignUp = lazy(() => import("./pages/Auth/SignUp"));
 const Forgot = lazy(() => import("./pages/Auth/Forgot"));
+const Verify = lazy(() => import("./pages/Auth/Verify"));
 
 // Legal
 const LegalDoc = lazy(() => import("./pages/LegalDoc"));
@@ -42,7 +48,33 @@ const Donation = lazy(() => import("./pages/Donation"));
 // 404
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+
+const DashboardLayout = lazy(() => import("./layouts/DashboardLayout"));
+
+// admin pages
+const AdminDashboard = lazy(()=>import("./pages/admin/AdminDashboard"));
+import LegalDocuments from "./pages/admin/LegalDocuments";
+
 function App() {
+  const { accessToken, isAuthenticated, setAuthValue } = useAuth();
+  const fetchProfile = async () => {
+    try {
+      if (!accessToken) return;
+      const response = await axios.get("/user/profile", {
+        "headers": {
+          "Authorization": `Bearer ${accessToken}`
+        }
+      });
+      const { success, message, data } = response?.data;
+      if (!success) return Toast.error(message || "Invalid Token.");
+      setAuthValue({ "user": data?.user });
+    } catch (error) {
+      Toast.error("Internal Server Error.", error?.message);
+    }
+  };
+  useEffect(() => {
+    fetchProfile();
+  }, [])
   return (
     <>
       {/* Global Components */}
@@ -62,6 +94,7 @@ function App() {
           {/* Authentication */}
           <Route path="/auth/sign-in" element={<SignIn />} />
           <Route path="/auth/sign-up" element={<SignUp />} />
+          <Route path="/auth/verify" element={<Verify />} />
           <Route
             path="/auth/forgot-password"
             element={<Forgot />}
@@ -110,12 +143,39 @@ function App() {
             element={<Donation />}
           />
 
+          <Route
+            path="/admin"
+            element={<DashboardLayout role="admin" />}
+          >
+            <Route
+              path="dashboard"
+              element={<AdminDashboard />}
+            />
+
+            <Route
+              path="legal-documents"
+              element={<LegalDocuments />}
+            />
+
+          </Route>
+
           {/* 404 */}
           <Route path="*" element={<NotFound />} />
 
         </Routes>
 
       </Suspense>
+
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+      />
     </>
   );
 }

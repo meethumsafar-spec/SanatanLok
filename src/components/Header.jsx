@@ -16,8 +16,10 @@ import Logo from "../assets/logo/dark-logo.png";
 import navItems from "../utils/Menu";
 import { Link, useLocation } from "react-router-dom";
 import HeaderInfoSlider from "./HeaderInfoSlider";
+import { useAuth } from "../context/AuthContext";
 
 const Header = () => {
+  const {isAuthenticated, accessToken, user} = useAuth();
   const [mobileMenu, setMobileMenu] = useState(false);
   const [showMenu, setShowMenu] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -102,8 +104,8 @@ const Header = () => {
           <HeaderInfoSlider />
 
           {/* Button */}
-          <Link to="/auth/sign-up" className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
-            Become A Member
+          <Link to={isAuthenticated ? `/${user?.role}/dashboard` : "/auth/sign-up"} className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
+            {isAuthenticated ? "Dashboard" : "Become A Member"}
           </Link>
 
           {/* Mobile */}
@@ -146,16 +148,19 @@ const Header = () => {
 
                   {item.children && (
                     <ul className="absolute left-0 top-full w-60 bg-white text-gray-700 rounded-b-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                      {item.children.map((child, i) => (
+                      {item.children.map((child, i) =>{
+                        if(isAuthenticated && !child.isAuth) return
+                        if(!isAuthenticated && child.isAuth) return
+                        return (
                         <li key={i}>
                           <Link
-                            to={child.link || "#"}
+                            to={child.link?.replace("{{role}}",user?.role) || "#"}
                             className="block px-5 py-3 border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
                           >
                             {child.label}
                           </Link>
                         </li>
-                      ))}
+                      )})}
                     </ul>
                   )}
                 </li>

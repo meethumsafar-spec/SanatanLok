@@ -29,6 +29,17 @@ body{
   color: var(--color-ink);
 }
 
+/* Hide native scrollbar in dashboard sidebar while keeping wheel scrolling */
+aside nav {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+aside nav::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 .card::before{
     content:"";
     position:absolute;
