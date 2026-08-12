@@ -60,8 +60,6 @@ const LegalDocuments = () => {
     tag: "",
     title: "",
     visibility: "public",
-    version: "1.0",
-    description: "",
     publishedAt: "",
     active: true,
     file: null,
@@ -155,8 +153,6 @@ const LegalDocuments = () => {
       tag: "",
       title: "",
       visibility: "public",
-      version: "1.0",
-      description: "",
       publishedAt: "",
       active: true,
       file: null,
@@ -186,8 +182,6 @@ const LegalDocuments = () => {
       tag: document.tag || "",
       title: document.title || "",
       visibility: document.visibility || "public",
-      version: document.version || "1.0",
-      description: document.description || "",
       publishedAt: document.publishedAt
         ? document.publishedAt.substring(0, 10)
         : "",
@@ -228,14 +222,6 @@ const LegalDocuments = () => {
         "visibility",
         form.visibility
       );
-      formData.append(
-        "version",
-        form.version.trim()
-      );
-      formData.append(
-        "description",
-        form.description.trim()
-      );
 
       if (form.publishedAt) {
         formData.append(
@@ -254,8 +240,8 @@ const LegalDocuments = () => {
       }
 
       const url = editMode
-        ? `/legal-documents/${selectedDocument._id}`
-        : "/legal-documents";
+        ? `/doc/${selectedDocument._id}`
+        : "/doc";
 
       const response = await axios({
         method: editMode ? "put" : "post",
@@ -305,7 +291,7 @@ const LegalDocuments = () => {
       setError("");
       setSuccess("");
 
-      await axios.delete(`/legal-documents/${id}`, {
+      await axios.delete(`/doc/${id}`, {
         headers: {
           ...getAuthHeaders(),
         },
@@ -343,7 +329,7 @@ const LegalDocuments = () => {
       }
 
       const response = await axios.get(
-        `/legal-documents/${document._id}/url`,
+        `/doc/${document._id}/url`,
         {
           headers: {
             ...getAuthHeaders(),
@@ -428,10 +414,22 @@ const LegalDocuments = () => {
   };
 
   return (
-    <div className="space-y-6">
-      {/* =================================================
-          PAGE HEADER
-      ================================================= */}
+    <>
+      <style>{`
+        .modal-scrollbar-hidden {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+
+        .modal-scrollbar-hidden::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
+
+      <div className="space-y-6">
+        {/* =================================================
+            PAGE HEADER
+        ================================================= */}
 
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
@@ -918,6 +916,7 @@ const LegalDocuments = () => {
         >
           <div
             className="
+              modal-scrollbar-hidden
               max-h-[90vh]
               w-full
               max-w-2xl
@@ -926,6 +925,7 @@ const LegalDocuments = () => {
               bg-white
               shadow-2xl
             "
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {/* Modal Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-5">
@@ -1035,35 +1035,8 @@ const LegalDocuments = () => {
                 </div>
               </div>
 
-              {/* Version + Visibility + Date */}
-              <div className="grid gap-5 md:grid-cols-3">
-                <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
-                    Version
-                  </label>
-
-                  <input
-                    type="text"
-                    name="version"
-                    value={form.version}
-                    onChange={handleChange}
-                    placeholder="1.0"
-                    className="
-                      w-full
-                      rounded-xl
-                      border
-                      border-slate-200
-                      bg-slate-50
-                      px-4 py-3
-                      text-sm
-                      outline-none
-                      focus:border-[var(--color-primary)]
-                      focus:ring-2
-                      focus:ring-orange-100
-                    "
-                  />
-                </div>
-
+              {/* Visibility + Date */}
+              <div className="grid gap-5 md:grid-cols-2">
                 <div>
                   <label className="mb-2 block text-sm font-semibold text-slate-700">
                     Visibility
@@ -1122,37 +1095,6 @@ const LegalDocuments = () => {
                     "
                   />
                 </div>
-              </div>
-
-              {/* Description */}
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Description
-                </label>
-
-                <textarea
-                  name="description"
-                  value={form.description}
-                  onChange={handleChange}
-                  rows={4}
-                  placeholder="Enter document description..."
-                  className="
-                    w-full
-                    resize-none
-                    rounded-xl
-                    border
-                    border-slate-200
-                    bg-slate-50
-                    px-4 py-3
-                    text-sm
-                    outline-none
-                    transition
-                    focus:border-[var(--color-primary)]
-                    focus:bg-white
-                    focus:ring-2
-                    focus:ring-orange-100
-                  "
-                />
               </div>
 
               {/* File */}
@@ -1339,7 +1281,7 @@ const LegalDocuments = () => {
             backdrop-blur-sm
           "
         >
-          <div className="flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+          <div className="modal-scrollbar-hidden flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
               <div className="min-w-0">
@@ -1408,7 +1350,8 @@ const LegalDocuments = () => {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 };
 

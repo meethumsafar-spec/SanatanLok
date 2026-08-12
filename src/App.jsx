@@ -54,6 +54,9 @@ const DashboardLayout = lazy(() => import("./layouts/DashboardLayout"));
 // admin pages
 const AdminDashboard = lazy(()=>import("./pages/admin/AdminDashboard"));
 import LegalDocuments from "./pages/admin/LegalDocuments";
+import OurVideosAdmin from "./pages/admin/OurVideos";
+import GallaryAdmin from "./pages/admin/Gallary";
+import CampaignAdmin from "./pages/admin/Campaign";
 
 function App() {
   const { accessToken, isAuthenticated, setAuthValue } = useAuth();
@@ -155,6 +158,21 @@ function App() {
             <Route
               path="legal-documents"
               element={<LegalDocuments />}
+            />
+
+             <Route
+              path="videos"
+              element={<OurVideosAdmin />}
+            />
+
+            <Route
+              path="gallery"
+              element={<GallaryAdmin />}
+            />
+
+             <Route
+              path="campaigns"
+              element={<CampaignAdmin />}
             />
 
           </Route>
