@@ -14,16 +14,18 @@ import { BsTwitterX } from "react-icons/bs";
 // import Logo from "../assets/logo/SANATAN LOGO 1.png";
 import Logo from "../assets/logo/dark-logo.png";
 import navItems from "../utils/Menu";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import HeaderInfoSlider from "./HeaderInfoSlider";
 import { useAuth } from "../context/AuthContext";
+import axios from "../utils/axios";
 
 const Header = () => {
-  const {isAuthenticated, accessToken, user} = useAuth();
+  const { isAuthenticated, accessToken, user, clearAuth } = useAuth();
   const [mobileMenu, setMobileMenu] = useState(false);
   const [showMenu, setShowMenu] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,12 +48,35 @@ const Header = () => {
     return pathname === link || pathname.startsWith(`${link}/`);
   };
 
+  const dashboardPath =
+    isAuthenticated && user?.role
+      ? `/${user.role}/dashboard`
+      : "/auth/sign-up";
+
   const isActiveItem = (item) => {
     if (item.link) return isActiveLink(item.link);
     if (item.children) {
       return item.children.some((child) => isActiveLink(child.link));
     }
     return false;
+  };
+
+  const handleLogout = async () => {
+    try {
+      const signOutPath = user?.role === "admin" ? "/admin/sign-out" : "/sign-out";
+      await axios.post(signOutPath, {}, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+    } catch (error) {
+      console.error("Header logout failed:", error);
+    } finally {
+      clearAuth();
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      navigate("/");
+    }
   };
 
   return (
@@ -104,7 +129,7 @@ const Header = () => {
           <HeaderInfoSlider />
 
           {/* Button */}
-          <Link to={isAuthenticated ? `/${user?.role}/dashboard` : "/auth/sign-up"} className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
+          <Link to={dashboardPath} className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
             {isAuthenticated ? "Dashboard" : "Become A Member"}
           </Link>
 
@@ -120,7 +145,7 @@ const Header = () => {
 
       {/* Navigation */}
       <nav className="sticky top-12 z-40 bg-[var(--color-nav)] text-white transition-transform duration-300 ease-in-out"
-           style={{ transform: showMenu ? "translateY(0)" : "translateY(-100%)" }}>
+        style={{ transform: showMenu ? "translateY(0)" : "translateY(-100%)" }}>
         <div className="max-w-[1320px] mx-auto px-5">
           <ul className="hidden lg:flex items-center justify-center h-14">
             {navItems.map((item, index) => {
@@ -147,20 +172,52 @@ const Header = () => {
                   )}
 
                   {item.children && (
-                    <ul className="absolute left-0 top-full w-60 bg-white text-gray-700 rounded-b-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                      {item.children.map((child, i) =>{
-                        if(isAuthenticated && !child.isAuth) return
-                        if(!isAuthenticated && child.isAuth) return
-                        return (
-                        <li key={i}>
-                          <Link
-                            to={child.link?.replace("{{role}}",user?.role) || "#"}
-                            className="block px-5 py-3 border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      )})}
+                    <ul className="absolute left-0 top-full w-60 bg-white text-gray-700 rounded-b-lg shadow-xl opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-300 z-50">
+
+                      {item.children
+                        .filter((child) => {
+                          if (child.isAuth === undefined || child.isAuth === null) {
+                            return true;
+                          }
+                          if (child.isAuth === true) {
+                            return isAuthenticated;
+                          }
+                          if (child.isAuth === false) {
+                            return !isAuthenticated;
+                          }
+                          return false;
+                        })
+                        .map((child, i) => {
+                          if (child.action === "logout") {
+                            return (
+                              <li key={i}>
+                                <button
+                                  type="button"
+                                  onClick={handleLogout}
+                                  className="w-full text-left block px-5 py-3 border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
+                                >
+                                  {child.label}
+                                </button>
+                              </li>
+                            );
+                          }
+
+                          return (
+                            <li key={i}>
+                              <Link
+                                to={
+                                  child.link?.replace(
+                                    "{{role}}",
+                                    user?.role || ""
+                                  ) || "#"
+                                }
+                                className="block px-5 py-3 border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          );
+                        })}
                     </ul>
                   )}
                 </li>
@@ -191,6 +248,22 @@ const Header = () => {
 
                         {item.children?.map((child, i) => {
                           const childActive = isActiveLink(child.link);
+                          if (child.action === "logout") {
+                            return (
+                              <button
+                                key={i}
+                                type="button"
+                                onClick={() => {
+                                  setMobileMenu(false);
+                                  handleLogout();
+                                }}
+                                className={`block w-full text-left pl-8 py-2 ${childActive ? "text-[var(--color-primary-bright)]" : "text-gray-300 hover:text-[var(--color-primary-2)]"}`}
+                              >
+                                • {child.label}
+                              </button>
+                            );
+                          }
+
                           return (
                             <Link
                               key={i}

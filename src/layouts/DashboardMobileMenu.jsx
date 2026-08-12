@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import axios from "../utils/axios";
+import { useAuth } from "../context/AuthContext";
 import {
   FaBars,
   FaTimes,
@@ -125,17 +127,35 @@ const DashboardLayout = ({ role = "user" }) => {
 
   const menuItems = role === "admin" ? adminMenu : userMenu;
 
+  const { accessToken, clearAuth, user } = useAuth();
+
   const handleNavigation = (path) => {
     navigate(path);
     setSidebarOpen(false);
   };
 
-  const handleLogout = () => {
-    // Clear authentication data
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+  const handleLogout = async () => {
+    try {
+      const signOutPath =
+        user?.role === "admin" ? "/admin/sign-out" : "/sign-out";
 
-    navigate("/signin");
+      await axios.post(
+        signOutPath,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      );
+    } catch (error) {
+      console.error("Logout failed:", error);
+    } finally {
+      clearAuth();
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      navigate("/");
+    }
   };
 
   const isActive = (path) => {

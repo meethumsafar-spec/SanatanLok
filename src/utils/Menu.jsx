@@ -53,7 +53,7 @@ const navItems = [
       { label: "Register", link: "/auth/sign-up", isAuth: false },
       { label: "Profile", link: `/{{role}}/profile`, isAuth: true},
       { label: "Dashboard", link: `/{{role}}/dashboard`, isAuth: true},
-      { label: "Logout", link: `/{{role}}/logout`, isAuth: true},
+      { label: "Logout", action: "logout", isAuth: true },
     ],
   },
   {

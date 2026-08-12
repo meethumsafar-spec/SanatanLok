@@ -1,0 +1,71 @@
+import { lazy } from "react";
+
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const OurVideos = lazy(() => import("./pages/OurVideos"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Campaigns = lazy(() => import("./pages/Campaign"));
+const CampaignDetails = lazy(() => import("./pages/CampaignDetails"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const OurTeam = lazy(() => import("./pages/OurTeam"));
+const SignIn = lazy(() => import("./pages/Auth/SignIn"));
+const SignUp = lazy(() => import("./pages/Auth/SignUp"));
+const Forgot = lazy(() => import("./pages/Auth/Forgot"));
+const Verify = lazy(() => import("./pages/Auth/Verify"));
+const LegalDoc = lazy(() => import("./pages/LegalDoc"));
+const PrivacyPolicy = lazy(() => import("./pages/legal/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/legal/TermsAndConditions"));
+const Education = lazy(() => import("./pages/programs/Education"));
+const Healthcare = lazy(() => import("./pages/programs/Healthcare"));
+const Donation = lazy(() => import("./pages/Donation"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const DashboardLayout = lazy(() => import("./layouts/DashboardLayout"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const LegalDocuments = lazy(() => import("./pages/admin/LegalDocuments"));
+const OurVideosAdmin = lazy(() => import("./pages/admin/OurVideos"));
+const GallaryAdmin = lazy(() => import("./pages/admin/Gallary"));
+const CampaignAdmin = lazy(() => import("./pages/admin/Campaign"));
+const UsersAdmin = lazy(() => import("./pages/admin/Users"));
+const ProfileAdmin = lazy(() => import("./pages/admin/Profile"));
+const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
+
+const routes = [
+  { path: "/", element: <Home /> },
+  { path: "/about", element: <About /> },
+  { path: "/auth/sign-in", element: <SignIn /> },
+  { path: "/auth/sign-up", element: <SignUp /> },
+  { path: "/auth/verify", element: <Verify /> },
+  { path: "/auth/forgot-password", element: <Forgot /> },
+  { path: "/our-videos", element: <OurVideos /> },
+  { path: "/gallery", element: <Gallery /> },
+  { path: "/campaigns", element: <Campaigns /> },
+  { path: "/campaigns/:id", element: <CampaignDetails /> },
+  { path: "/legal", element: <LegalDoc /> },
+  { path: "/privacy-policy", element: <PrivacyPolicy /> },
+  { path: "/terms-conditions", element: <TermsAndConditions /> },
+  { path: "/contact-us", element: <ContactUs /> },
+  { path: "/our-team", element: <OurTeam /> },
+  { path: "/programs/education", element: <Education /> },
+  { path: "/programs/healthcare", element: <Healthcare /> },
+  { path: "/donation", element: <Donation /> },
+  {
+    path: "/admin",
+    element: (
+      <ProtectedRoute requiredRole="admin">
+        <DashboardLayout role="admin" />
+      </ProtectedRoute>
+    ),
+    children: [
+      { path: "dashboard", element: <AdminDashboard /> },
+      { path: "legal-documents", element: <LegalDocuments /> },
+      { path: "videos", element: <OurVideosAdmin /> },
+      { path: "gallery", element: <GallaryAdmin /> },
+      { path: "campaigns", element: <CampaignAdmin /> },
+      { path: "users", element: <UsersAdmin /> },
+      { path: "profile", element: <ProfileAdmin /> },
+    ],
+  },
+  { path: "*", element: <NotFound /> },
+];
+
+export default routes;
