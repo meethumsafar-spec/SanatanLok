@@ -57,6 +57,8 @@ import LegalDocuments from "./pages/admin/LegalDocuments";
 import OurVideosAdmin from "./pages/admin/OurVideos";
 import GallaryAdmin from "./pages/admin/Gallary";
 import CampaignAdmin from "./pages/admin/Campaign";
+import UsersAdmin from "./pages/admin/Users";
+import ProfileAdmin from "./pages/admin/Profile";
 
 function App() {
   const { accessToken, isAuthenticated, setAuthValue } = useAuth();
@@ -173,6 +175,16 @@ function App() {
              <Route
               path="campaigns"
               element={<CampaignAdmin />}
+            />
+
+            <Route
+              path="users"
+              element={<UsersAdmin />}
+            />
+
+            <Route
+              path="profile"
+              element={<ProfileAdmin />}
             />
 
           </Route>
