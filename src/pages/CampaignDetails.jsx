@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import {
@@ -10,37 +10,98 @@ import {
     FaShareAlt,
     FaArrowLeft,
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import axios from "../utils/axios";
 
 function CampaignDetails() {
-    const campaign = {
-        title: "Education For Every Child",
-        image:
-            "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80",
-        status: "Active",
-        location: "Uttar Pradesh, India",
-        startDate: "01 August 2026",
-        endDate: "31 August 2026",
-        goal: 1000000,
-        raised: 650000,
-        donors: 342,
-        description:
-            "Education is the foundation of a better future. Through this campaign, Sanatanlok Foundation is committed to providing quality education, school uniforms, books, stationery, scholarships, and digital learning resources to underprivileged children. Your contribution helps transform lives by giving children the opportunity to dream, learn, and build a brighter future.",
+    const { id } = useParams();
+    const [campaign, setCampaign] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-        objectives: [
-            "Provide school admission support.",
-            "Distribute books and stationery.",
-            "Provide school uniforms.",
-            "Offer scholarships to deserving students.",
-            "Improve digital learning facilities.",
-        ],
+    useEffect(() => {
+        const fetchCampaignDetails = async () => {
+            try {
+                setLoading(true);
+                setError("");
+                const response = await axios.get(`/campaign/${id}`);
 
-        gallery: [
-            "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=80",
-        ],
-    };
+                if (response.data?.success) {
+                    const campaignData = response.data?.data;
+                    
+                    // Map API response to component structure
+                    const mappedCampaign = {
+                        _id: campaignData._id,
+                        title: campaignData.title,
+                        image: campaignData.heroImage?.url || campaignData.banner?.url,
+                        status: campaignData.status?.charAt(0).toUpperCase() + campaignData.status?.slice(1),
+                        location: campaignData.location,
+                        startDate: new Date(campaignData.startDate).toLocaleDateString('en-IN', { 
+                            day: '2-digit', 
+                            month: 'long', 
+                            year: 'numeric' 
+                        }),
+                        endDate: new Date(campaignData.endDate).toLocaleDateString('en-IN', { 
+                            day: '2-digit', 
+                            month: 'long', 
+                            year: 'numeric' 
+                        }),
+                        goal: campaignData.fundraisingGoal,
+                        raised: campaignData.amountRaised,
+                        donors: 0,
+                        description: campaignData.description,
+                        objectives: campaignData.objectives || [],
+                        gallery: campaignData.images?.map(img => img.url) || [],
+                    };
+
+                    setCampaign(mappedCampaign);
+                } else {
+                    setError("Unable to load campaign details");
+                }
+            } catch (err) {
+                console.error("Campaign fetch error:", err);
+                setError(err?.response?.data?.message || "Unable to load campaign details");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (id) {
+            fetchCampaignDetails();
+        }
+    }, [id]);
+
+    if (loading) {
+        return (
+            <>
+                <Header />
+                <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                    <div className="flex items-center gap-2">
+                        <div className="w-5 h-5 border-2 border-[var(--color-primary)]/40 border-t-[var(--color-primary)] rounded-full animate-spin" />
+                        <span className="text-gray-600">Loading campaign details...</span>
+                    </div>
+                </div>
+                <Footer />
+            </>
+        );
+    }
+
+    if (error || !campaign) {
+        return (
+            <>
+                <Header />
+                <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                    <div className="text-center">
+                        <p className="text-red-600 mb-4">{error || "Campaign not found"}</p>
+                        <Link to="/campaigns" className="text-[var(--color-primary)] hover:underline">
+                            Back to Campaigns
+                        </Link>
+                    </div>
+                </div>
+                <Footer />
+            </>
+        );
+    }
 
     const progress = (campaign.raised / campaign.goal) * 100;
 

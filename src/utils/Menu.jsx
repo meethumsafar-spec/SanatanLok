@@ -39,7 +39,7 @@ const navItems = [
     ],
   },
   {
-    label: "HSF Legal Status",
+    label: "SF Legal Status",
     link: "/legal",
   },
   {

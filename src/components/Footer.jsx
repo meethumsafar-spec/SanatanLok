@@ -23,7 +23,7 @@ const Footer = () => {
             <h2 className="text-3xl font-bold mb-3">Together We Can Make a Difference</h2>
 
             <p className="max-w-3xl text-white/90 leading-7">
-              Join Hindu Samman Foundation in building a stronger society
+              Join SanatanLok Foundation in building a stronger society
               through education, healthcare, cultural preservation, and
               humanitarian service. Every contribution creates lasting impact.
             </p>
@@ -142,7 +142,7 @@ const Footer = () => {
       {/* Bottom */}
       <div className="border-t border-slate-700">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-gray-400 text-sm">
-          <p>© {new Date().getFullYear()} Hindu Samman Foundation. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} SanatanLok Foundation. All Rights Reserved.</p>
 
           <div className="flex gap-8">
             <Link to="/privacy-policy" className="hover:text-[var(--color-primary)] transition">Privacy Policy</Link>

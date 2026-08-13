@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import {
@@ -7,89 +7,100 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import axios from "../utils/axios"
+import { truncateText } from "../utils/helper";
 
 function Campaign() {
   const [filter, setFilter] = useState("All");
+  const [campaigns, setCampaigns] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("all");
 
-  const campaigns = [
-    {
-      id: 1,
-      title: "Education For Every Child",
-      status: "Active",
-      goal: 1000000,
-      raised: 650000,
-      daysLeft: 18,
-      image:
-        "https://images.unsplash.com/photo-1522661067900-ab829854a57f?auto=format&fit=crop&w=900&q=80",
-      description:
-        "Help underprivileged children receive quality education, books, uniforms, and scholarships.",
-    },
-    {
-      id: 2,
-      title: "Medical Aid For Families",
-      status: "Active",
-      goal: 750000,
-      raised: 420000,
-      daysLeft: 10,
-      image:
-        "https://images.unsplash.com/photo-1778864874969-16e2432b2709?auto=format&fit=crop&w=900&q=80",
-      description:
-        "Support free medical camps, medicines, surgeries, and healthcare for needy families.",
-    },
-    {
-      id: 3,
-      title: "Food Distribution Drive",
-      status: "Completed",
-      goal: 500000,
-      raised: 500000,
-      daysLeft: 0,
-      image:
-        "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80",
-      description:
-        "Providing nutritious meals to poor and homeless people across different regions.",
-    },
-    {
-      id: 4,
-      title: "Gau Seva Campaign",
-      status: "Active",
-      goal: 600000,
-      raised: 320000,
-      daysLeft: 14,
-      image:
-        "https://images.unsplash.com/photo-1599307848808-fb36c798ee87?auto=format&fit=crop&w=900&q=80",
-      description:
-        "Support cow shelters by providing food, medical care, and better living facilities.",
-    },
-    {
-      id: 5,
-      title: "Temple Renovation",
-      status: "Completed",
-      goal: 850000,
-      raised: 850000,
-      daysLeft: 0,
-      image:
-        "https://images.unsplash.com/photo-1524443169398-9aa1ceab67d5?auto=format&fit=crop&w=900&q=80",
-      description:
-        "Restoration and preservation of ancient temples and cultural heritage sites.",
-    },
-    {
-      id: 6,
-      title: "Disaster Relief Fund",
-      status: "Active",
-      goal: 1500000,
-      raised: 980000,
-      daysLeft: 7,
-      image:
-        "https://images.unsplash.com/photo-1728320771441-17a19df0fe4c?auto=format&fit=crop&w=900&q=80",
-      description:
-        "Providing emergency food, shelter, medicines, and rehabilitation during natural disasters.",
-    },
-  ];
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+
+  const [error, setError] = useState("");
+
 
   const filteredCampaigns =
     filter === "All"
       ? campaigns
       : campaigns.filter((item) => item.status === filter);
+
+  const fetchCampaigns = async (
+    pageNumber = 1,
+    filter = activeFilter,
+    loadMore = false
+  ) => {
+    try {
+      if (loadMore) {
+        setLoadingMore(true);
+      } else {
+        setLoading(true);
+      }
+
+      setError("");
+
+      let url = `/campaign?page=${pageNumber}&limit=6`;
+
+      // Keep your existing filter
+      if (filter && filter !== "all") {
+        url += `&status=${encodeURIComponent(filter)}`;
+      }
+
+      const response = await axios.get(url);
+
+      if (response.data?.success) {
+        const result = response.data?.data;
+
+        const newCampaigns = result?.campaigns || [];
+        const pagination = result?.pagination || {};
+
+        if (loadMore) {
+          setCampaigns((prev) => [
+            ...prev,
+            ...newCampaigns,
+          ]);
+        } else {
+          setCampaigns(newCampaigns);
+        }
+
+        setPage(pagination.page || pageNumber);
+
+        setTotalPages(
+          pagination.totalPages ||
+          pagination.pages ||
+          1
+        );
+      }
+    } catch (err) {
+      console.error("Campaign fetch error:", err);
+
+      setError(
+        err?.response?.data?.message ||
+        "Unable to load campaigns."
+      );
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchCampaigns(1, activeFilter, false);
+  }, []);
+
+  const handleFilterChange = (filter) => {
+    setActiveFilter(filter);
+    setPage(1);
+
+    fetchCampaigns(
+      1,
+      filter,
+      false
+    );
+  };
 
   return (
     <>
@@ -129,12 +140,11 @@ function Campaign() {
               <Link
                 key={item}
                 to={`?status=${item?.toLowerCase()}`}
-                onClick={() => setFilter(item)}
-                className={`px-8 py-3 cursor-pointer rounded-full font-semibold transition-all duration-300 ${
-                  filter === item
+                onClick={() => handleFilterChange(item)}
+                className={`px-8 py-3 cursor-pointer rounded-full font-semibold transition-all duration-300 ${filter === item
                     ? "bg-[var(--color-primary)] text-white shadow-lg"
-                      : "bg-white border border-gray-200 hover:bg-orange-50"
-                }`}
+                    : "bg-white border border-gray-200 hover:bg-orange-50"
+                  }`}
               >
                 {item}
               </Link>
@@ -145,7 +155,7 @@ function Campaign() {
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             {filteredCampaigns.map((campaign) => {
               const progress = Math.min(
-                (campaign.raised / campaign.goal) * 100,
+                (campaign?.raised / campaign?.goal) * 100,
                 100
               );
 
@@ -157,55 +167,54 @@ function Campaign() {
                   {/* Image */}
                   <div className="relative overflow-hidden">
                     <img
-                      src={campaign.image}
-                      alt={campaign.title}
+                      src={campaign?.heroImage?.url}
+                      alt={campaign?.title}
                       className="w-full h-64 object-cover group-hover:scale-110 transition duration-700"
                     />
 
                     <span
-                      className={`absolute top-5 left-5 px-4 py-2 rounded-full text-xs font-bold ${
-                        campaign.status === "Active"
+                      className={`absolute top-5 left-5 px-4 py-2 rounded-full text-xs font-bold ${campaign.status === "Active"
                           ? "bg-green-600 text-white"
                           : "bg-gray-800 text-white"
-                      }`}
+                        }`}
                     >
-                      {campaign.status}
+                      {campaign?.status}
                     </span>
                   </div>
 
                   {/* Content */}
                   <div className="p-6">
                     <h3 className="text-2xl font-bold text-[var(--color-accent)] group-hover:text-[var(--color-primary)] transition">
-                      {campaign.title}
+                      {campaign?.title}
                     </h3>
 
-                    <p className="mt-3 text-gray-600 leading-7 text-sm">
-                      {campaign.description}
+                    <p className="mt-3 text-gray-600 leading-7 text-sm text-justify">
+                      {truncateText(campaign?.description)}
                     </p>
 
                     {/* Progress */}
                     <div className="mt-6">
                       <div className="flex justify-between text-sm font-semibold mb-2">
                         <span>
-                          ₹{campaign.raised.toLocaleString()} Raised
+                          ₹{campaign?.raised?.toLocaleString()} Raised
                         </span>
-                        <span>{progress.toFixed(0)}%</span>
+                        <span>0%</span>
                       </div>
 
                       <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-[var(--color-primary)] to-green-600"
-                          style={{ width: `${progress}%` }}
+                          style={{ width: `${progress ?? 0}%` }}
                         ></div>
                       </div>
 
                       <div className="flex justify-between mt-3 text-sm text-gray-600">
                         <span>
-                          Goal ₹{campaign.goal.toLocaleString()}
+                          Goal ₹{campaign?.fundraisingGoal?.toLocaleString()}
                         </span>
 
                         {campaign.status === "Active" ? (
-                          <span>{campaign.daysLeft} Days Left</span>
+                          <span>{campaign?.daysLeft} Days Left</span>
                         ) : (
                           <span className="text-green-600 font-semibold">
                             Completed
@@ -218,8 +227,8 @@ function Campaign() {
                     <div className="mt-6 flex items-center gap-3 text-gray-600">
                       <FaCalendarAlt className="text-[var(--color-primary)]" />
                       <span>
-                        {campaign.status === "Active"
-                          ? `Ends in ${campaign.daysLeft} days`
+                        {campaign?.status === "Active"
+                          ? `Ends in ${campaign?.daysLeft} days`
                           : "Campaign Successfully Completed"}
                       </span>
                     </div>
@@ -227,7 +236,7 @@ function Campaign() {
                     {/* Buttons */}
                     <div className="mt-8 flex gap-3">
                       <Link
-                        to="/donation"
+                        to={`/donation?campaign=${campaign?._id || campaign?.id}`}
                         className="flex-1 py-3 cursor-pointer rounded-xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white font-semibold hover:from-[var(--color-accent)] hover:to-[var(--color-accent)] transition flex items-center justify-center gap-2"
                       >
                         <FaHandHoldingHeart />
@@ -235,7 +244,7 @@ function Campaign() {
                       </Link>
 
                       <Link
-                        to={`/campaigns/${campaign.id}`}
+                        to={`/campaigns/${campaign._id || campaign.id}`}
                         className="w-14 rounded-xl border cursor-pointer border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white transition flex items-center justify-center"
                       >
                         <FaArrowRight />
@@ -250,6 +259,34 @@ function Campaign() {
           {filteredCampaigns.length === 0 && (
             <div className="text-center py-20 text-2xl text-gray-500">
               No campaigns available.
+            </div>
+          )}
+
+          {!loading && page < totalPages && (
+            <div className="flex justify-center mt-10">
+
+              <button
+                type="button"
+                onClick={() =>
+                  fetchCampaigns(
+                    page + 1,
+                    activeFilter,
+                    true
+                  )
+                }
+                disabled={loadingMore}
+                className="px-8 py-3 rounded-xl bg-[var(--color-primary)] text-white font-semibold hover:bg-[var(--color-primary-dark)] transition disabled:opacity-60"
+              >
+                {loadingMore ? (
+                  <span className="flex items-center gap-2">
+                    <span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                    Loading...
+                  </span>
+                ) : (
+                  "Load More"
+                )}
+              </button>
+
             </div>
           )}
         </div>
