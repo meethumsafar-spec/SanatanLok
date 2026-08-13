@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import {
@@ -12,8 +12,66 @@ import {
   FaTelegramPlane,
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
+import axios from "../utils/axios";
 
 function ContactUs() {
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      await axios.post("/user/contact-us", formData);
+
+      setSubmitted(true);
+
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+
+      // Show thank-you message for 5 seconds
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 5000);
+
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      alert(
+        error?.response?.data?.message ||
+        "Something went wrong. Please try again."
+      );
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Header />
@@ -27,7 +85,7 @@ function ContactUs() {
             CONTACT US
           </span>
 
-            <h1 className="text-5xl font-extrabold mt-6">
+          <h1 className="text-5xl font-extrabold mt-6">
             We'd Love To <span className="text-[var(--color-primary-2)]">Hear From You</span>
           </h1>
 
@@ -143,54 +201,196 @@ function ContactUs() {
           <div className="lg:col-span-3">
             <div className="bg-white rounded-3xl shadow-lg p-8">
 
-              <h2 className="text-3xl font-bold text-[#0c4b2f] mb-8">
-                Send Us A Message
-              </h2>
+              {!submitted ? (
+                <>
+                  <h2 className="text-3xl font-bold text-[#0c4b2f] mb-8">
+                    Send Us A Message
+                  </h2>
 
-              <form className="space-y-6">
+                  <form
+                    onSubmit={handleSubmit}
+                    className="space-y-6"
+                  >
 
-                <div className="grid md:grid-cols-2 gap-6">
-                  <input
-                    type="text"
-                    placeholder="Full Name"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
-                  />
+                    <div className="grid md:grid-cols-2 gap-6">
 
-                  <input
-                    type="email"
-                    placeholder="Email Address"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
-                  />
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Full Name"
+                        required
+                        disabled={loading}
+                        className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)] disabled:bg-gray-100"
+                      />
+
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="Email Address"
+                        required
+                        disabled={loading}
+                        className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)] disabled:bg-gray-100"
+                      />
+
+                    </div>
+
+
+                    <div className="grid md:grid-cols-2 gap-6">
+
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="Phone Number"
+                        disabled={loading}
+                        className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)] disabled:bg-gray-100"
+                      />
+
+                      <input
+                        type="text"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        placeholder="Subject"
+                        required
+                        disabled={loading}
+                        className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)] disabled:bg-gray-100"
+                      />
+
+                    </div>
+
+
+                    <textarea
+                      rows="7"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Write your message..."
+                      required
+                      disabled={loading}
+                      className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)] resize-none disabled:bg-gray-100"
+                    />
+
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="
+                  bg-gradient-to-r
+                  from-[var(--color-primary)]
+                  to-[var(--color-primary-dark)]
+                  hover:from-[var(--color-accent)]
+                  hover:to-[var(--color-accent)]
+                  disabled:opacity-60
+                  disabled:cursor-not-allowed
+                  text-white
+                  px-10
+                  py-4
+                  rounded-xl
+                  font-semibold
+                  transition
+                  flex
+                  items-center
+                  justify-center
+                  gap-3
+                "
+                    >
+
+                      {loading ? (
+                        <>
+                          <span
+                            className="
+                        w-5
+                        h-5
+                        border-2
+                        border-white
+                        border-t-transparent
+                        rounded-full
+                        animate-spin
+                      "
+                          />
+
+                          Sending...
+                        </>
+                      ) : (
+                        "Send Message"
+                      )}
+
+                    </button>
+
+                  </form>
+                </>
+              ) : (
+
+                // ==========================================
+                // THANK YOU MESSAGE
+                // ==========================================
+
+                <div className="min-h-[500px] flex flex-col items-center justify-center text-center">
+
+                  <div className="
+              w-20
+              h-20
+              rounded-full
+              bg-green-100
+              flex
+              items-center
+              justify-center
+              mb-6
+            ">
+                    <svg
+                      className="w-10 h-10 text-[#0c4b2f]"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+
+
+                  <h2 className="
+              text-3xl
+              font-bold
+              text-[#0c4b2f]
+              mb-4
+            ">
+                    Thank You!
+                  </h2>
+
+
+                  <p className="
+              text-gray-600
+              text-lg
+              max-w-md
+              leading-relaxed
+            ">
+                    Your message has been sent successfully.
+                    Our team will get back to you as soon as possible.
+                  </p>
+
+
+                  <p className="
+              text-gray-400
+              text-sm
+              mt-5
+            ">
+                    We appreciate you reaching out to us.
+                  </p>
+
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
-                  />
-
-                  <input
-                    type="text"
-                    placeholder="Subject"
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)]"
-                  />
-                </div>
-
-                <textarea
-                  rows="7"
-                  placeholder="Write your message..."
-                  className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-[var(--color-primary)] resize-none"
-                ></textarea>
-
-                <button
-                  type="submit"
-                  className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] hover:from-[var(--color-accent)] hover:to-[var(--color-accent)] text-white px-10 py-4 rounded-xl font-semibold transition"
-                >
-                  Send Message
-                </button>
-
-              </form>
+              )}
             </div>
           </div>
 

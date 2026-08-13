@@ -12,7 +12,7 @@ import {
 import { BsTwitterX } from "react-icons/bs";
 
 // import Logo from "../assets/logo/SANATAN LOGO 1.png";
-import Logo from "../assets/logo/dark-logo.png";
+import Logo from "../assets/logo/sanatanlok-logo.png";
 import navItems from "../utils/Menu";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import HeaderInfoSlider from "./HeaderInfoSlider";
@@ -147,83 +147,105 @@ const Header = () => {
       <nav className="sticky top-12 z-40 bg-[var(--color-nav)] text-white transition-transform duration-300 ease-in-out"
         style={{ transform: showMenu ? "translateY(0)" : "translateY(-100%)" }}>
         <div className="max-w-[1320px] mx-auto px-5">
-          <ul className="hidden lg:flex items-center justify-center h-14">
-            {navItems.map((item, index) => {
-              const active = isActiveItem(item);
-              return (
-                <li
-                  key={index}
-                  className={`group relative h-14 flex items-center ${active ? "text-[var(--color-primary-bright)]" : ""}`}
-                >
-                  {item.link ? (
+          <ul className="hidden lg:flex items-center justify-center h-14 whitespace-nowrap">
+  {navItems.map((item, index) => {
+    const active = isActiveItem(item);
+
+    return (
+      <li
+        key={index}
+        className={`group relative h-14 flex items-center ${
+          active
+            ? "text-[var(--color-primary-bright)]"
+            : ""
+        }`}
+      >
+        {item.link ? (
+          <Link
+            to={item.link}
+            className={`px-4 xl:px-5 h-14 flex items-center whitespace-nowrap font-semibold text-[12px] transition ${
+              active
+                ? "text-[var(--color-primary-bright)]"
+                : "hover:text-[var(--color-primary-bright)]"
+            }`}
+          >
+            {item.label}
+          </Link>
+        ) : (
+          <span
+            className={`px-4 xl:px-5 h-14 flex items-center whitespace-nowrap font-semibold text-[12px] cursor-pointer transition ${
+              active
+                ? "text-[var(--color-primary-bright)]"
+                : "hover:text-[var(--color-primary-bright)]"
+            }`}
+          >
+            {item.label}
+
+            {item.children && (
+              <FaChevronDown className="ml-2 flex-shrink-0 text-[10px]" />
+            )}
+          </span>
+        )}
+
+        {item.children && (
+          <ul className="absolute left-0 top-full w-60 bg-white text-gray-700 rounded-b-lg shadow-xl opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-300 z-50">
+
+            {item.children
+              .filter((child) => {
+                if (
+                  child.isAuth === undefined ||
+                  child.isAuth === null
+                ) {
+                  return true;
+                }
+
+                if (child.isAuth === true) {
+                  return isAuthenticated;
+                }
+
+                if (child.isAuth === false) {
+                  return !isAuthenticated;
+                }
+
+                return false;
+              })
+              .map((child, i) => {
+                if (child.action === "logout") {
+                  return (
+                    <li key={i}>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full text-left block px-5 py-3 whitespace-nowrap border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
+                      >
+                        {child.label}
+                      </button>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={i}>
                     <Link
-                      to={item.link}
-                      className={`px-6 h-14 flex items-center font-semibold text-[12px] transition ${active ? "text-[var(--color-primary-bright)]" : "hover:text-[var(--color-primary-bright)]"}`}
+                      to={
+                        child.link?.replace(
+                          "{{role}}",
+                          user?.role || ""
+                        ) || "#"
+                      }
+                      className="block px-5 py-3 whitespace-nowrap border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
                     >
-                      {item.label}
+                      {child.label}
                     </Link>
-                  ) : (
-                    <span className={`px-6 h-14 flex items-center font-semibold text-[12px] cursor-pointer transition ${active ? "text-[var(--color-primary-bright)]" : "hover:text-[var(--color-primary-bright)]"}`}>
-                      {item.label}
-                      {item.children && (
-                        <FaChevronDown className="ml-2 text-[11px]" />
-                      )}
-                    </span>
-                  )}
-
-                  {item.children && (
-                    <ul className="absolute left-0 top-full w-60 bg-white text-gray-700 rounded-b-lg shadow-xl opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-300 z-50">
-
-                      {item.children
-                        .filter((child) => {
-                          if (child.isAuth === undefined || child.isAuth === null) {
-                            return true;
-                          }
-                          if (child.isAuth === true) {
-                            return isAuthenticated;
-                          }
-                          if (child.isAuth === false) {
-                            return !isAuthenticated;
-                          }
-                          return false;
-                        })
-                        .map((child, i) => {
-                          if (child.action === "logout") {
-                            return (
-                              <li key={i}>
-                                <button
-                                  type="button"
-                                  onClick={handleLogout}
-                                  className="w-full text-left block px-5 py-3 border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
-                                >
-                                  {child.label}
-                                </button>
-                              </li>
-                            );
-                          }
-
-                          return (
-                            <li key={i}>
-                              <Link
-                                to={
-                                  child.link?.replace(
-                                    "{{role}}",
-                                    user?.role || ""
-                                  ) || "#"
-                                }
-                                className="block px-5 py-3 border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
-                              >
-                                {child.label}
-                              </Link>
-                            </li>
-                          );
-                        })}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
+                  </li>
+                );
+              })}
           </ul>
+        )}
+      </li>
+    );
+  })}
+</ul>
 
           {/* Mobile Menu */}
           {mobileMenu && (

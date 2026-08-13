@@ -9,7 +9,8 @@ import {
   FaHeart,
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
-import Logo from "../assets/logo/footer-logo.png";
+// import Logo from "../assets/logo/footer-logo.png";
+import Logo from "../assets/logo/sanatanlok-logo-dark.png";
 import BottomFooter from "../assets/bottom-footer.jpeg";
 import { Link } from "react-router-dom";
 
@@ -50,7 +51,7 @@ const Footer = () => {
           {/* About */}
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <img src={Logo} alt="logo" className="w-60 h-12" />
+              <img src={Logo} alt="logo" className="w-60 h-18" />
             </div>
 
             <p className="text-gray-400 leading-8">

@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import axios from "../utils/axios"
-import { truncateText } from "../utils/helper";
+import { getRemainingDaysText, truncateText } from "../utils/helper";
 
 function Campaign() {
   const [filter, setFilter] = useState("All");
@@ -141,7 +141,7 @@ function Campaign() {
                 key={item}
                 to={`?status=${item?.toLowerCase()}`}
                 onClick={() => handleFilterChange(item)}
-                className={`px-8 py-3 cursor-pointer rounded-full font-semibold transition-all duration-300 ${filter === item
+                className={`px-8 py-3 cursor-pointer rounded-full font-semibold transition-all duration-300 ${activeFilter?.toLowerCase() === item?.toLowerCase()
                     ? "bg-[var(--color-primary)] text-white shadow-lg"
                     : "bg-white border border-gray-200 hover:bg-orange-50"
                   }`}
@@ -213,8 +213,8 @@ function Campaign() {
                           Goal ₹{campaign?.fundraisingGoal?.toLocaleString()}
                         </span>
 
-                        {campaign.status === "Active" ? (
-                          <span>{campaign?.daysLeft} Days Left</span>
+                        {campaign.status == "active" ? (
+                          <span>{getRemainingDaysText(campaign?.endDate)}</span>
                         ) : (
                           <span className="text-green-600 font-semibold">
                             Completed
@@ -227,8 +227,8 @@ function Campaign() {
                     <div className="mt-6 flex items-center gap-3 text-gray-600">
                       <FaCalendarAlt className="text-[var(--color-primary)]" />
                       <span>
-                        {campaign?.status === "Active"
-                          ? `Ends in ${campaign?.daysLeft} days`
+                        {campaign?.status === "active"
+                          ? `Ends in ${getRemainingDaysText(campaign?.endDate)}`
                           : "Campaign Successfully Completed"}
                       </span>
                     </div>

@@ -13,7 +13,8 @@ const navItems = [
     children: [
       { label: "Education", link: "/programs/education" },
       { label: "Healthcare", link: "/programs/healthcare" },
-      // { label: "Women Empowerment", link: "/programs/women-empowerment" },
+      { label: "Women Empowerment", link: "/programs/women-empowerment" },
+      { label: "Gav Seva", link: "/programs/gau-seva" },
     ],
   },
   {

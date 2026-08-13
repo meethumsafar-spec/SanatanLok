@@ -18,8 +18,14 @@ import {
   FaOm,
   FaPrayingHands,
 } from "react-icons/fa";
+import { usePayment } from "../context/PaymentContext";
+import Toast from "../utils/Toast";
+import { useNavigate } from "react-router-dom";
 
 function Donation() {
+  const navigate = useNavigate();
+  const { setUserDetails, setAmount } = usePayment();
+
   const suggestedAmounts = [501, 1100, 2100, 5100, 11000];
 
   const [selectedAmount, setSelectedAmount] = useState(1100);
@@ -58,23 +64,24 @@ function Donation() {
     e.preventDefault();
 
     if (!finalAmount || finalAmount < 1) {
-      alert("Please enter a valid donation amount.");
+      Toast.warn("Please enter a valid donation amount.");
       return;
     }
 
     if (!formData.name || !formData.email || !formData.mobile) {
-      alert("Please fill all required details.");
+      Toast.warn("Please fill all required details.");
       return;
     }
 
-    console.log({
-      ...formData,
-      amount: finalAmount,
+    setUserDetails({
+      name:formData.name,
+      email: formData.email,
+      phone: formData.mobile,
     });
 
-    alert(
-      `Thank you for your donation of ₹${finalAmount.toLocaleString("en-IN")}`
-    );
+    setAmount(finalAmount);
+    Toast.info("Please wait redirecting to payment provider.");
+    navigate("/payment-provider")
   };
 
   return (
