@@ -31,6 +31,8 @@ const GallaryAdmin = lazy(() => import("./pages/admin/Gallary"));
 const CampaignAdmin = lazy(() => import("./pages/admin/Campaign"));
 const UsersAdmin = lazy(() => import("./pages/admin/Users"));
 const ProfileAdmin = lazy(() => import("./pages/admin/Profile"));
+const DonationsAdmin = lazy(() => import("./pages/admin/Donations"));
+const NotificationsAdmin = lazy(() => import("./pages/admin/Notifications"));
 const PaymentMethod = lazy(() => import("./pages/PaymentMethod"));
 const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
 
@@ -73,6 +75,8 @@ const routes = [
       { path: "campaigns", element: <CampaignAdmin /> },
       { path: "users", element: <UsersAdmin /> },
       { path: "profile", element: <ProfileAdmin /> },
+      { path: "donations", element: <DonationsAdmin /> },
+      { path: "notifications", element: <NotificationsAdmin /> },
     ],
   },
   { path: "*", element: <NotFound /> },
