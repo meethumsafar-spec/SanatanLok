@@ -50,11 +50,45 @@ const navItems = [
   {
     label: "Member Area",
     children: [
-      { label: "Login", link: "/auth/sign-in", isAuth: false },
-      { label: "Register", link: "/auth/sign-up", isAuth: false },
-      { label: "Profile", link: `/{{role}}/profile`, isAuth: true},
-      { label: "Dashboard", link: `/{{role}}/dashboard`, isAuth: true},
-      { label: "Logout", action: "logout", isAuth: true },
+      {
+        label: "Login",
+        link: "/auth/sign-in",
+        isAuth: false,
+      },
+
+      {
+        label: "Register",
+        link: "/auth/sign-up",
+        isAuth: false,
+      },
+
+      {
+        label: "Profile",
+        link: "/{{role}}/profile",
+        isAuth: true,
+        roles: ["admin", "user"],
+      },
+
+      {
+        label: "Transactions",
+        link: "/{{role}}/transactions",
+        isAuth: true,
+        roles: ["user"],
+      },
+
+      {
+        label: "Dashboard",
+        link: "/{{role}}/dashboard",
+        isAuth: true,
+        roles: ["admin"],
+      },
+
+      {
+        label: "Logout",
+        action: "logout",
+        isAuth: true,
+        roles: ["admin", "user"],
+      },
     ],
   },
   {

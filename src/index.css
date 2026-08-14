@@ -87,6 +87,13 @@ aside nav::-webkit-scrollbar {
         height .3s;
 }
 
+/* Hide cursor bubble on mobile and tablet */
+@media (max-width: 1023px) {
+    .cursor-bubble {
+        display: none !important;
+    }
+}
+
 .swiper-pagination-bullet{
     width:12px;
     height:12px;

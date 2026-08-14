@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
@@ -21,9 +21,11 @@ import {
 import { usePayment } from "../context/PaymentContext";
 import Toast from "../utils/Toast";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Donation() {
   const navigate = useNavigate();
+  const { isAuthenticated, accessToken, user } = useAuth();
   const { setUserDetails, setAmount } = usePayment();
 
   const suggestedAmounts = [501, 1100, 2100, 5100, 11000];
@@ -36,6 +38,16 @@ function Donation() {
     email: "",
     mobile: "",
   });
+
+  useLayoutEffect(()=>{
+    if(isAuthenticated){
+      setFormData({
+        name: user?.firstName + " " + user?.lastName,
+        phone: "",
+        email: user?.email,
+      });
+    }
+  },[isAuthenticated]);
 
   const handleSuggestedAmount = (amount) => {
     setSelectedAmount(amount);

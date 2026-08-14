@@ -12,6 +12,8 @@ const SignIn = lazy(() => import("./pages/Auth/SignIn"));
 const SignUp = lazy(() => import("./pages/Auth/SignUp"));
 const Forgot = lazy(() => import("./pages/Auth/Forgot"));
 const Verify = lazy(() => import("./pages/Auth/Verify"));
+const UserProfile = lazy(() => import("./pages/user/Profile"));
+const UserTransactions = lazy(() => import("./pages/user/Transactions"));
 const LegalDoc = lazy(() => import("./pages/LegalDoc"));
 const PrivacyPolicy = lazy(() => import("./pages/legal/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/legal/TermsAndConditions"));
@@ -45,6 +47,8 @@ const routes = [
   { path: "/campaigns", element: <Campaigns /> },
   { path: "/campaigns/:id", element: <CampaignDetails /> },
   { path: "/legal", element: <LegalDoc /> },
+  { path: "/user/profile", element: <UserProfile /> },
+  { path: "/user/transactions", element: <UserTransactions /> },
   { path: "/privacy-policy", element: <PrivacyPolicy /> },
   { path: "/terms-conditions", element: <TermsAndConditions /> },
   { path: "/contact-us", element: <ContactUs /> },

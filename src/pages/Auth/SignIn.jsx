@@ -173,7 +173,7 @@ function SignIn() {
 
 
       navigate(
-        `/${role}/dashboard`,
+        `/${role}/${role === "admin" ? "dashboard" : "profile"}`,
         {
           replace: true,
         }
