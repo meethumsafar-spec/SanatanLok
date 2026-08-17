@@ -129,8 +129,8 @@ const Header = () => {
           <HeaderInfoSlider />
 
           {/* Button */}
-          <Link to={dashboardPath} className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
-            {isAuthenticated ? (user?.role === "admin" ? "Dashboard" : "Profile") : "Become A Member"}
+          <Link to={"/donation"} className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
+            DONATE NOW
           </Link>
 
           {/* Mobile */}

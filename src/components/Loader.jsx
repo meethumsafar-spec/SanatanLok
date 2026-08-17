@@ -31,7 +31,7 @@ function Loader() {
         </h2>
 
         <p className="mt-2 text-sm text-gray-500">
-          Serving Humanity • Preserving Values
+          मानवता की सेवा • मूल्यों का संरक्षण
         </p>
 
         {/* Loading Dots */}

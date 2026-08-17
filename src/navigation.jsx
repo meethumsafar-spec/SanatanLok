@@ -11,6 +11,7 @@ const OurTeam = lazy(() => import("./pages/OurTeam"));
 const SignIn = lazy(() => import("./pages/Auth/SignIn"));
 const SignUp = lazy(() => import("./pages/Auth/SignUp"));
 const Forgot = lazy(() => import("./pages/Auth/Forgot"));
+const ResetPassword = lazy(() => import("./pages/Auth/ResetPassword"));
 const Verify = lazy(() => import("./pages/Auth/Verify"));
 const UserProfile = lazy(() => import("./pages/user/Profile"));
 const UserTransactions = lazy(() => import("./pages/user/Transactions"));
@@ -43,6 +44,7 @@ const routes = [
   { path: "/auth/sign-up", element: <SignUp /> },
   { path: "/auth/verify", element: <Verify /> },
   { path: "/auth/forgot-password", element: <Forgot /> },
+  { path: "/auth/reset-password", element: <ResetPassword /> },
   { path: "/our-videos", element: <OurVideos /> },
   { path: "/gallery", element: <Gallery /> },
   { path: "/payment-provider", element: <PaymentMethod /> },

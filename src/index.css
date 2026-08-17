@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Gotu&display=swap');
 @import "tailwindcss";
 
 :root{
@@ -27,6 +28,12 @@ body{
   font-family: 'Poppins', sans-serif;
   background: var(--color-blue-bg);
   color: var(--color-ink);
+}
+
+.gotu-regular {
+  font-family: "Gotu", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 /* Hide native scrollbar in dashboard sidebar while keeping wheel scrolling */

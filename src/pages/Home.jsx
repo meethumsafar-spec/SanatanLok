@@ -8,6 +8,7 @@ import WelcomeSection from '../components/Home/WelcomeSection'
 import InitiativeSection from '../components/Home/InitiativeSection'
 import DonationImpact from '../components/Home/DonationImpact'
 import EmotionalImpact from '../components/Home/EmotionalImpact'
+import Spam from '../components/Spam'
 
 function Home() {
   return (
@@ -15,6 +16,7 @@ function Home() {
     <Header />
     {/* <HeroSlider /> */}
     <HeroSlider_1 />
+    <Spam />
     <DonationImpact />
     <ActionSection />
     <EmotionalImpact />
