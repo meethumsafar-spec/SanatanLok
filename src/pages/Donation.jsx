@@ -24,12 +24,14 @@ import {
 } from "react-icons/fa";
 
 import { usePayment } from "../context/PaymentContext";
+import axios from "../utils/axios";
 import Toast from "../utils/Toast";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function Donation() {
   const navigate = useNavigate();
+  const paymentNotification = import.meta.env.VITE_PAYMENT_NOTIFICATION === "true";
 
   const { isAuthenticated, user } = useAuth();
   const { setUserDetails, setAmount } = usePayment();
@@ -134,6 +136,28 @@ function Donation() {
     setShowCompanyDonation((prev) => !prev);
   };
 
+  const [loading, setLoading] = useState(false);
+  const sendDonationRequest = async (payload) => {
+    try {
+      setLoading(true);
+
+      const response = await axios.post("/user/donation-request", payload);
+      const { success, message } = response?.data;
+      if (!success) {
+        Toast.error(message);
+        return;
+      }
+      Toast.success(message);
+      navigate("/donation-requested");
+
+    } catch (error) {
+      console.error(error);
+      Toast.error("Internal Server Error.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   /*
   |--------------------------------------------------------------------------
   | Donation Submit
@@ -178,10 +202,7 @@ function Donation() {
       return;
     }
 
-    /*
-     * Save all donation information into PaymentContext
-     */
-    setUserDetails({
+    const payload = {
       name: formData.name,
       email: formData.email,
       phone: formData.mobile,
@@ -199,9 +220,19 @@ function Donation() {
         : "",
 
       comment: formData.comment,
-    });
+
+      amount: finalAmount,
+    };
+
+    /*
+     * Save all donation information into PaymentContext
+     */
+    setUserDetails(payload);
+    console.log("Donation Payload:", payload);
 
     setAmount(finalAmount);
+
+    if (paymentNotification) return sendDonationRequest(payload);
 
     Toast.info("Please wait, redirecting to payment provider.");
 
@@ -1076,17 +1107,25 @@ function Donation() {
 
                     <button
                       type="submit"
+                      disabled={paymentNotification && loading}
                       className="group mt-5 w-full relative overflow-hidden py-4 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-lg shadow-lg shadow-orange-200 hover:shadow-xl transition-all duration-300"
                     >
 
                       <span className="relative z-10 flex items-center justify-center gap-3">
-
-                        <FaHeart />
-
-                        Donate ₹
-                        {finalAmount.toLocaleString("en-IN")}
-
-                        <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+                        {
+                          paymentNotification ? (
+                            loading ? ("Loading...") : ("Donation Request")
+                          ) : (
+                            <>
+                            <FaHeart />
+    
+                            Donate ₹
+                            {finalAmount.toLocaleString("en-IN")}
+    
+                            <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+                            </>
+                          )
+                        }
 
                       </span>
 

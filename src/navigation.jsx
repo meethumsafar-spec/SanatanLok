@@ -23,6 +23,7 @@ const Healthcare = lazy(() => import("./pages/programs/Healthcare"));
 const WomenEmpowerment = lazy(() => import("./pages/programs/WomenEmpowerment"));
 const GavSeva = lazy(() => import("./pages/programs/GavSeva"));
 const Donation = lazy(() => import("./pages/Donation"));
+const DonationRequested = lazy(() => import("./pages/DonationRequested"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const DashboardLayout = lazy(() => import("./layouts/DashboardLayout"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
@@ -62,6 +63,7 @@ const routes = [
   { path: "/programs/women-empowerment", element: <WomenEmpowerment /> },
   { path: "/programs/gau-seva", element: <GavSeva /> },
   { path: "/donation", element: <Donation /> },
+  { path: "/donation-requested", element: <DonationRequested /> },
   {
     path: "/admin",
     element: (
