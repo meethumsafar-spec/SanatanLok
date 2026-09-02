@@ -50,7 +50,7 @@ function SmallActBigChange() {
             Every Contribution Matters
           </div>
 
-          <h2 className="text-4xl font-black leading-tight text-gray-900 sm:text-5xl lg:text-6xl">
+          <h2 className="text-3xl font-black leading-tight text-gray-900 sm:text-4xl lg:text-5xl">
             One Small Act.
             <br />
             <span className="text-orange-500">

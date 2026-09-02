@@ -18,9 +18,7 @@ import {
   FaPrayingHands,
   FaMapMarkerAlt,
   FaBuilding,
-  FaRegCommentDots,
   FaIdCard,
-  FaChevronDown,
 } from "react-icons/fa";
 
 import { usePayment } from "../context/PaymentContext";
@@ -28,46 +26,36 @@ import axios from "../utils/axios";
 import Toast from "../utils/Toast";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useDonationPayment } from "../context/DonationPaymentContext";
 
 function Donation() {
   const navigate = useNavigate();
-  const paymentNotification = import.meta.env.VITE_PAYMENT_NOTIFICATION === "true";
+
+  const paymentNotification =
+    import.meta.env.VITE_PAYMENT_NOTIFICATION === "true";
 
   const { isAuthenticated, user } = useAuth();
   const { setUserDetails, setAmount } = usePayment();
+  const { setDonationPayment } = useDonationPayment();
 
   const suggestedAmounts = [501, 1100, 2100, 5100, 11000];
 
   const [selectedAmount, setSelectedAmount] = useState(1100);
   const [customAmount, setCustomAmount] = useState("");
-
-  // Accordion states
-  const [showAdditionalDetails, setShowAdditionalDetails] = useState(false);
-  const [showCompanyDonation, setShowCompanyDonation] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     mobile: "",
-
     frequency: "one-time",
-
     address1: "",
     address2: "",
     zip: "",
     pan: "",
-
     isCompanyDonation: false,
     companyName: "",
-
-    comment: "",
   });
-
-  /*
-  |--------------------------------------------------------------------------
-  | Fill authenticated user details
-  |--------------------------------------------------------------------------
-  */
 
   useLayoutEffect(() => {
     if (isAuthenticated) {
@@ -75,15 +63,10 @@ function Donation() {
         ...prev,
         name: `${user?.firstName || ""} ${user?.lastName || ""}`.trim(),
         email: user?.email || "",
+        mobile: user?.phone || user?.mobile || "",
       }));
     }
   }, [isAuthenticated, user]);
-
-  /*
-  |--------------------------------------------------------------------------
-  | Amount
-  |--------------------------------------------------------------------------
-  */
 
   const handleSuggestedAmount = (amount) => {
     setSelectedAmount(amount);
@@ -97,12 +80,6 @@ function Donation() {
     setSelectedAmount(null);
   };
 
-  /*
-  |--------------------------------------------------------------------------
-  | Form
-  |--------------------------------------------------------------------------
-  */
-
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -112,15 +89,16 @@ function Donation() {
     }));
   };
 
+  const handleFrequencyChange = (frequency) => {
+    setFormData((prev) => ({
+      ...prev,
+      frequency,
+    }));
+  };
+
   const finalAmount = customAmount
     ? Number(customAmount)
     : selectedAmount || 0;
-
-  /*
-  |--------------------------------------------------------------------------
-  | Company Toggle
-  |--------------------------------------------------------------------------
-  */
 
   const handleCompanyToggle = () => {
     setFormData((prev) => {
@@ -132,73 +110,69 @@ function Donation() {
         companyName: enabled ? prev.companyName : "",
       };
     });
-
-    setShowCompanyDonation((prev) => !prev);
   };
 
-  const [loading, setLoading] = useState(false);
   const sendDonationRequest = async (payload) => {
     try {
       setLoading(true);
 
-      const response = await axios.post("/user/donation-request", payload);
-      const { success, message } = response?.data;
+      const response = await axios.post(
+        "/user/donation-request",
+        payload
+      );
+
+      const { success, message, data } = response?.data;
+
       if (!success) {
         Toast.error(message);
         return;
       }
-      Toast.success(message);
-      navigate("/donation-requested");
 
+      Toast.success(
+        "भुगतान पेज पर भेजा जा रहा है। कृपया भुगतान पूरा करें।"
+      );
+
+      setDonationPayment(data);
+      navigate("/donation-requested");
     } catch (error) {
       console.error(error);
-      Toast.error("Internal Server Error.");
+
+      Toast.error(
+        "सर्वर से संपर्क नहीं हो पाया। कृपया पुनः प्रयास करें।"
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  /*
-  |--------------------------------------------------------------------------
-  | Donation Submit
-  |--------------------------------------------------------------------------
-  */
-
   const handleDonate = (e) => {
     e.preventDefault();
 
     if (!finalAmount || finalAmount < 1) {
-      Toast.warn("Please enter a valid donation amount.");
+      Toast.warn("कृपया सही दान राशि दर्ज करें।");
       return;
     }
 
-    // Required donor details
     if (!formData.name || !formData.email || !formData.mobile) {
-      Toast.warn("Please fill all required donor details.");
+      Toast.warn("कृपया अपनी आवश्यक जानकारी भरें।");
       return;
     }
 
-    // Required address
     if (!formData.address1.trim()) {
-      setShowAdditionalDetails(true);
-      Toast.warn("Please enter Address Line 1.");
+      Toast.warn("कृपया अपना पता दर्ज करें।");
       return;
     }
 
-    // Required PIN
     if (!formData.zip || formData.zip.length !== 6) {
-      setShowAdditionalDetails(true);
-      Toast.warn("Please enter a valid 6-digit PIN code.");
+      Toast.warn("कृपया 6 अंकों का पिन कोड दर्ज करें।");
       return;
     }
 
-    // Company validation
     if (
       formData.isCompanyDonation &&
       !formData.companyName.trim()
     ) {
-      setShowCompanyDonation(true);
-      Toast.warn("Please enter the company or organization name.");
+      Toast.warn("कृपया कंपनी / संस्था का नाम दर्ज करें।");
       return;
     }
 
@@ -206,248 +180,365 @@ function Donation() {
       name: formData.name,
       email: formData.email,
       phone: formData.mobile,
-
       frequency: formData.frequency,
-
       address1: formData.address1,
       address2: formData.address2,
       zip: formData.zip,
       pan: formData.pan,
-
       isCompanyDonation: formData.isCompanyDonation,
       companyName: formData.isCompanyDonation
         ? formData.companyName
         : "",
-
-      comment: formData.comment,
-
       amount: finalAmount,
     };
 
-    /*
-     * Save all donation information into PaymentContext
-     */
     setUserDetails(payload);
-    console.log("Donation Payload:", payload);
-
     setAmount(finalAmount);
 
-    if (paymentNotification) return sendDonationRequest(payload);
+    if (paymentNotification) {
+      return sendDonationRequest(payload);
+    }
 
-    Toast.info("Please wait, redirecting to payment provider.");
+    Toast.info(
+      "कृपया प्रतीक्षा करें, भुगतान पेज खोला जा रहा है।"
+    );
 
     navigate("/payment-provider");
   };
 
-  /*
-  |--------------------------------------------------------------------------
-  | Frequency options
-  |--------------------------------------------------------------------------
-  */
+  const inputClass =
+    "h-[46px] w-full rounded-xl border border-slate-200 bg-white px-4 text-[12px] font-medium text-[var(--color-ink)] outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-[var(--color-primary-2)] focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary-3)]/30";
 
-  const frequencyOptions = [
-    {
-      value: "one-time",
-      label: "One Time",
-    },
-    {
-      value: "monthly",
-      label: "Monthly",
-    },
-    {
-      value: "quarterly",
-      label: "Quarterly",
-    },
-    {
-      value: "yearly",
-      label: "Yearly",
-    },
-  ];
+  const iconInputClass =
+    "h-[46px] w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-[12px] font-medium text-[var(--color-ink)] outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-[var(--color-primary-2)] focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary-3)]/30";
+
+  const iconClass =
+    "absolute left-3.5 top-1/2 -translate-y-1/2 text-[11px] text-[var(--color-primary)]";
 
   return (
     <>
       <Header />
 
-      <main className="bg-[var(--color-blue-bg)]">
+      <main className="min-h-[calc(100vh-80px)] bg-[var(--color-blue-bg)]">
 
-        {/* =====================================================
-            HERO SECTION
-        ====================================================== */}
+        {/* ================= HERO ================= */}
+        <section className="relative overflow-hidden bg-[var(--color-nav)]">
 
-        <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
+          <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[var(--color-primary)]/15 blur-3xl" />
 
-          <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-orange-200/30 blur-3xl" />
+          <div className="absolute -bottom-28 -right-20 h-72 w-72 rounded-full bg-[var(--color-primary-bright)]/10 blur-3xl" />
 
-          <div className="absolute top-20 right-0 w-80 h-80 rounded-full bg-green-200/30 blur-3xl" />
+          <div className="relative mx-auto max-w-7xl px-4 py-6 md:py-7">
 
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-40 bg-orange-100/30 blur-3xl" />
+            <div className="flex flex-col items-center text-center">
 
-          <div className="relative max-w-7xl mx-auto px-5">
-
-            <div className="max-w-4xl mx-auto text-center">
-
-              {/* Om */}
-              <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 text-white flex items-center justify-center text-3xl shadow-xl shadow-orange-200">
-                <FaOm />
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3.5 py-1.5 text-[9px] font-bold tracking-wide text-[var(--color-primary-6)] backdrop-blur">
+                <FaPrayingHands />
+                सेवा • संस्कार • समर्पण
               </div>
 
-              {/* Badge */}
-              <div className="mt-7 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-orange-100 border border-orange-200 text-orange-700 text-xs md:text-sm font-bold tracking-widest uppercase">
-                <FaHeart className="text-orange-500" />
-                Support Our Mission
-              </div>
-
-              <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-black text-gray-900 leading-[1.05]">
-                Give With
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-700">
-                  Seva &amp; Compassion
+              <h1 className="text-2xl font-black leading-tight text-white md:text-4xl">
+                आपका सहयोग,
+                <span className="text-[var(--color-primary-bright)]">
+                  {" "}किसी का जीवन बदल सकता है
                 </span>
               </h1>
 
-              <p className="max-w-2xl mx-auto mt-6 text-gray-600 text-base md:text-lg leading-8">
-                Your contribution helps us serve humanity, preserve our
-                cultural heritage, support communities, and create a better
-                future for generations to come.
+              <p className="mt-2 max-w-xl text-[10px] leading-5 text-white/60 md:text-xs">
+                शिक्षा, स्वास्थ्य और समाज सेवा के कार्यों में
+                आपका योगदान एक नई उम्मीद बन सकता है।
               </p>
 
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
-
-                <div className="flex items-center gap-2 px-4 py-2.5 bg-white rounded-full shadow-sm border border-gray-100 text-sm font-semibold text-gray-700">
-                  <FaShieldAlt className="text-green-600" />
-                  Secure Donation
-                </div>
-
-                <div className="flex items-center gap-2 px-4 py-2.5 bg-white rounded-full shadow-sm border border-gray-100 text-sm font-semibold text-gray-700">
-                  <FaHandsHelping className="text-orange-500" />
-                  Every Contribution Matters
-                </div>
-
-              </div>
-
             </div>
-
           </div>
-
         </section>
 
+        {/* ================= DONATION AREA ================= */}
+        <section className="px-3 py-5 md:px-5 md:py-7">
 
-        {/* =====================================================
-            DONATION AREA
-        ====================================================== */}
+          <div className="mx-auto max-w-6xl">
 
-        <section className="relative pb-24 px-5">
+            <form
+              onSubmit={handleDonate}
+              className="overflow-hidden rounded-[26px] border border-white bg-white shadow-[0_20px_70px_rgba(18,43,80,0.14)]"
+            >
 
-          <div className="max-w-6xl mx-auto">
+              {/* TOP LINE */}
+              <div className="h-1.5 bg-gradient-to-r from-[var(--color-primary-dark)] via-[var(--color-primary)] to-[var(--color-primary-bright)]" />
 
-            <div className="grid lg:grid-cols-5 gap-8 items-start">
+              <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
 
-              {/* =================================================
-                  LEFT SIDE
-              ================================================== */}
+                {/* =====================================================
+                    LEFT SIDE
+                ====================================================== */}
+                <div className="p-5 md:p-7">
 
-              <div className="lg:col-span-2">
+                  {/* TITLE */}
+                  <div className="mb-5 flex items-start justify-between">
 
-                <div className="relative overflow-hidden bg-white rounded-[2rem] border border-gray-100 shadow-xl shadow-gray-200/50">
+                    <div>
+                      <div className="mb-1.5 flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" />
 
-                  <div className="h-2 bg-gradient-to-r from-orange-400 via-orange-600 to-green-700" />
+                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[var(--color-primary)]">
+                          दानकर्ता विवरण
+                        </span>
+                      </div>
 
-                  <div className="p-7 md:p-9">
+                      <h2 className="text-xl font-black text-[var(--color-nav)]">
+                        अपनी जानकारी भरें
+                      </h2>
 
-                    <div className="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-100 text-orange-600 flex items-center justify-center text-3xl">
+                      <p className="mt-1 text-[10px] text-slate-400">
+                        कृपया सही जानकारी दर्ज करें
+                      </p>
+                    </div>
+
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary-3)]/45 text-[var(--color-primary)]">
                       <FaHandHoldingHeart />
                     </div>
 
-                    <h2 className="mt-6 text-3xl font-black text-gray-900">
-                      Your Seva Creates Impact
-                    </h2>
+                  </div>
 
-                    <p className="mt-4 text-gray-600 leading-7">
-                      Every contribution becomes a part of something bigger.
-                      Together, we can support meaningful initiatives and
-                      bring positive change to society.
-                    </p>
+                  {/* PERSONAL DETAILS */}
+                  <div>
 
-
-                    {/* Benefits */}
-
-                    <div className="mt-8 space-y-6">
-
-                      <div className="flex gap-4">
-
-                        <div className="w-11 h-11 shrink-0 rounded-xl bg-green-50 text-green-600 flex items-center justify-center">
-                          <FaHandsHelping />
-                        </div>
-
-                        <div>
-                          <h3 className="font-bold text-gray-900">
-                            Serve Humanity
-                          </h3>
-
-                          <p className="text-sm text-gray-500 mt-1 leading-6">
-                            Support welfare initiatives and community
-                            development programs.
-                          </p>
-                        </div>
-
+                    <div className="mb-2.5 flex items-center gap-2">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--color-blue-bg)] text-[9px] text-[var(--color-primary)]">
+                        <FaUser />
                       </div>
 
+                      <span className="text-[10px] font-black text-[var(--color-nav)]">
+                        व्यक्तिगत जानकारी
+                      </span>
+                    </div>
 
-                      <div className="flex gap-4">
+                    <div className="grid gap-2.5 md:grid-cols-2">
 
-                        <div className="w-11 h-11 shrink-0 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
-                          <FaPrayingHands />
-                        </div>
+                      {/* NAME */}
+                      <div className="relative md:col-span-2">
+                        <FaUser className={iconClass} />
 
-                        <div>
-                          <h3 className="font-bold text-gray-900">
-                            Preserve Our Values
-                          </h3>
-
-                          <p className="text-sm text-gray-500 mt-1 leading-6">
-                            Help preserve culture, traditions and timeless
-                            values.
-                          </p>
-                        </div>
-
+                        <input
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          placeholder="पूरा नाम *"
+                          className={iconInputClass}
+                        />
                       </div>
 
+                      {/* EMAIL */}
+                      <div className="relative">
+                        <FaEnvelope className={iconClass} />
 
-                      <div className="flex gap-4">
+                        <input
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="ईमेल पता *"
+                          className={iconInputClass}
+                        />
+                      </div>
 
-                        <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                          <FaHeart />
-                        </div>
+                      {/* MOBILE */}
+                      <div className="relative">
+                        <FaPhoneAlt className={iconClass} />
 
-                        <div>
-                          <h3 className="font-bold text-gray-900">
-                            Build a Better Future
-                          </h3>
-
-                          <p className="text-sm text-gray-500 mt-1 leading-6">
-                            Create opportunities and hope for future
-                            generations.
-                          </p>
-                        </div>
-
+                        <input
+                          type="tel"
+                          name="mobile"
+                          value={formData.mobile}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              mobile: e.target.value
+                                .replace(/\D/g, "")
+                                .slice(0, 10),
+                            }))
+                          }
+                          placeholder="मोबाइल नंबर *"
+                          maxLength={10}
+                          inputMode="numeric"
+                          className={iconInputClass}
+                        />
                       </div>
 
                     </div>
+                  </div>
 
+                  {/* ADDRESS */}
+                  <div className="mt-5">
 
-                    {/* Quote */}
+                    <div className="mb-2.5 flex items-center gap-2">
 
-                    <div className="mt-8 p-5 rounded-2xl bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-100">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--color-blue-bg)] text-[9px] text-[var(--color-primary)]">
+                        <FaMapMarkerAlt />
+                      </div>
 
-                      <div className="flex gap-3">
+                      <span className="text-[10px] font-black text-[var(--color-nav)]">
+                        पता विवरण
+                      </span>
 
-                        <FaOm className="text-orange-500 text-2xl shrink-0 mt-1" />
+                    </div>
 
-                        <p className="text-sm text-gray-700 italic leading-6">
-                          "Seva is not just an act of giving, it is an act of
-                          gratitude and compassion."
-                        </p>
+                    <div className="grid grid-cols-2 gap-2.5">
+
+                      {/* ADDRESS 1 */}
+                      <div className="relative">
+                        <FaMapMarkerAlt className={iconClass} />
+
+                        <input
+                          type="text"
+                          name="address1"
+                          value={formData.address1}
+                          onChange={handleChange}
+                          placeholder="पता / मकान नंबर *"
+                          className={iconInputClass}
+                        />
+                      </div>
+
+                      {/* ADDRESS 2 */}
+                      <div className="relative">
+                        <FaMapMarkerAlt className={iconClass} />
+
+                        <input
+                          type="text"
+                          name="address2"
+                          value={formData.address2}
+                          onChange={handleChange}
+                          placeholder="क्षेत्र / मोहल्ला"
+                          className={iconInputClass}
+                        />
+                      </div>
+
+                      {/* PIN */}
+                      <div className="relative">
+                        <FaMapMarkerAlt className={iconClass} />
+
+                        <input
+                          type="text"
+                          name="zip"
+                          value={formData.zip}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              zip: e.target.value
+                                .replace(/\D/g, "")
+                                .slice(0, 6),
+                            }))
+                          }
+                          inputMode="numeric"
+                          maxLength={6}
+                          placeholder="पिन कोड *"
+                          className={iconInputClass}
+                        />
+                      </div>
+
+                      {/* PAN */}
+                      <div className="relative">
+                        <FaIdCard className={iconClass} />
+
+                        <input
+                          type="text"
+                          name="pan"
+                          value={formData.pan}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              pan: e.target.value
+                                .toUpperCase()
+                                .slice(0, 10),
+                            }))
+                          }
+                          maxLength={10}
+                          placeholder="पैन नंबर"
+                          className={`${iconInputClass} uppercase`}
+                        />
+                      </div>
+
+                    </div>
+                  </div>
+
+                  {/* COMPANY */}
+                  <div className="mt-5">
+
+                    <div
+                      className={`rounded-xl border p-3 transition-all duration-200 ${
+                        formData.isCompanyDonation
+                          ? "border-[var(--color-primary)] bg-[var(--color-primary-3)]/20"
+                          : "border-slate-200 bg-slate-50/60"
+                      }`}
+                    >
+
+                      <div className="flex items-center justify-between gap-3">
+
+                        <div className="flex min-w-0 items-center gap-2.5">
+
+                          <div
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                              formData.isCompanyDonation
+                                ? "bg-[var(--color-primary)] text-white"
+                                : "bg-white text-[var(--color-primary)]"
+                            }`}
+                          >
+                            <FaBuilding className="text-xs" />
+                          </div>
+
+                          <div>
+                            <p className="text-[10px] font-black text-[var(--color-nav)]">
+                              कंपनी / संस्था के नाम से दान
+                            </p>
+
+                            <p className="mt-0.5 text-[8px] text-slate-400">
+                              कंपनी की ओर से दान करना है?
+                            </p>
+                          </div>
+
+                        </div>
+
+                        {/* SWITCH */}
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={formData.isCompanyDonation}
+                          onClick={handleCompanyToggle}
+                          className={`relative h-6 w-11 shrink-0 rounded-full p-0.5 transition-all duration-300 ${
+                            formData.isCompanyDonation
+                              ? "bg-[var(--color-primary)] shadow-sm"
+                              : "bg-slate-300"
+                          }`}
+                        >
+                          <span
+                            className={`block h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ${
+                              formData.isCompanyDonation
+                                ? "translate-x-5"
+                                : "translate-x-0"
+                            }`}
+                          />
+                        </button>
 
                       </div>
+
+                      {formData.isCompanyDonation && (
+                        <div className="relative mt-2.5">
+
+                          <FaBuilding className={iconClass} />
+
+                          <input
+                            type="text"
+                            name="companyName"
+                            value={formData.companyName}
+                            onChange={handleChange}
+                            autoFocus
+                            placeholder="कंपनी / संस्था का नाम *"
+                            className={iconInputClass}
+                          />
+
+                        </div>
+                      )}
 
                     </div>
 
@@ -455,74 +546,133 @@ function Donation() {
 
                 </div>
 
-              </div>
+                {/* =====================================================
+                    RIGHT SIDE
+                ====================================================== */}
+                <div className="relative bg-gradient-to-br from-[var(--color-blue-bg)] via-white to-[var(--color-primary-3)]/30 p-5 md:p-7">
 
+                  {/* DECORATION */}
+                  <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[var(--color-primary)]/5 blur-3xl" />
 
-              {/* =================================================
-                  DONATION FORM
-              ================================================== */}
+                  <div className="relative">
 
-              <div className="lg:col-span-3">
+                    {/* AMOUNT TITLE */}
+                    <div className="mb-5">
 
-                <form
-                  onSubmit={handleDonate}
-                  className="bg-white rounded-[2rem] shadow-2xl shadow-gray-200/60 border border-gray-100 overflow-hidden"
-                >
+                      <div className="mb-1.5 flex items-center gap-2">
 
-                  <div className="h-2 bg-gradient-to-r from-orange-400 via-orange-600 to-green-700" />
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-primary)] text-[10px] text-white shadow-sm">
+                          <FaRupeeSign />
+                        </div>
 
-                  <div className="p-6 md:p-8">
-
-                    {/* ==========================================
-                        FORM HEADER
-                    =========================================== */}
-
-                    <div className="flex items-center justify-between gap-4">
-
-                      <div>
-
-                        <p className="text-orange-600 text-xs font-bold uppercase tracking-widest">
-                          Make a Difference
-                        </p>
-
-                        <h2 className="mt-1 text-2xl md:text-3xl font-black text-gray-900">
-                          Make a Donation
-                        </h2>
-
-                      </div>
-
-                      <div className="w-11 h-11 shrink-0 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-lg">
-                        <FaShieldAlt />
-                      </div>
-
-                    </div>
-
-
-                    {/* ==========================================
-                        AMOUNT
-                    =========================================== */}
-
-                    <div className="mt-7">
-
-                      <div className="flex items-center justify-between mb-3">
-
-                        <label className="text-sm font-bold text-gray-800">
-                          Donation Amount
-                        </label>
-
-                        <span className="text-xs text-gray-400">
-                          INR
+                        <span className="text-[9px] font-black uppercase tracking-[0.15em] text-[var(--color-primary)]">
+                          आपका योगदान
                         </span>
 
                       </div>
 
+                      <h2 className="text-xl font-black text-[var(--color-nav)]">
+                        दान राशि चुनें
+                      </h2>
 
-                      <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+                      <p className="mt-1 text-[10px] text-slate-400">
+                        अपनी सुविधा के अनुसार राशि चुनें
+                      </p>
+
+                    </div>
+
+                    {/* CUSTOM AMOUNT */}
+                    <div className="mb-3">
+
+                      <div className="relative flex h-[52px] overflow-hidden rounded-xl border-2 border-slate-200 bg-white shadow-sm transition-all focus-within:border-[var(--color-primary)] focus-within:ring-4 focus-within:ring-[var(--color-primary-3)]/30">
+
+                        <div className="flex w-12 shrink-0 items-center justify-center bg-[var(--color-primary-3)]/40 text-lg font-black text-[var(--color-primary)]">
+                          <FaRupeeSign />
+                        </div>
+
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          value={customAmount}
+                          onChange={handleCustomAmount}
+                          placeholder="अपनी दान राशि लिखें"
+                          className="w-full bg-transparent px-4 text-sm font-bold text-[var(--color-nav)] outline-none placeholder:font-medium placeholder:text-slate-400"
+                        />
+
+                      </div>
+
+                    </div>
+
+                    {/* FREQUENCY */}
+                    <div className="mb-4">
+
+                      <div className="mb-1.5 flex items-center justify-between">
+
+                        <span className="text-[9px] font-bold text-slate-400">
+                          दान की आवृत्ति
+                        </span>
+
+                        <span className="text-[9px] font-bold text-[var(--color-primary)]">
+                          {formData.frequency === "monthly"
+                            ? "हर माह"
+                            : "एक बार"}
+                        </span>
+
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 rounded-xl bg-white p-1.5 shadow-sm">
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleFrequencyChange("one-time")
+                          }
+                          className={`h-10 rounded-lg text-xs font-black transition-all ${
+                            formData.frequency === "one-time"
+                              ? "bg-[var(--color-primary)] text-white shadow-md"
+                              : "text-[var(--color-nav)] hover:bg-[var(--color-blue-bg)]"
+                          }`}
+                        >
+                          एक बार
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleFrequencyChange("monthly")
+                          }
+                          className={`h-10 rounded-lg text-xs font-black transition-all ${
+                            formData.frequency === "monthly"
+                              ? "bg-[var(--color-primary)] text-white shadow-md"
+                              : "text-[var(--color-nav)] hover:bg-[var(--color-blue-bg)]"
+                          }`}
+                        >
+                          हर माह
+                        </button>
+
+                      </div>
+
+                    </div>
+
+                    {/* QUICK AMOUNTS */}
+                    <div>
+
+                      <div className="mb-2 flex items-center justify-between">
+                        <span className="text-[9px] font-bold text-slate-400">
+                          सुझाई गई राशि
+                        </span>
+
+                        <span className="text-[8px] text-slate-400">
+                          तुरंत चुनें
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2">
 
                         {suggestedAmounts.map((amount) => {
-
                           const isSelected =
-                            selectedAmount === amount && !customAmount;
+                            selectedAmount === amount &&
+                            !customAmount;
 
                           return (
                             <button
@@ -531,166 +681,58 @@ function Donation() {
                               onClick={() =>
                                 handleSuggestedAmount(amount)
                               }
-                              className={`relative py-3 rounded-xl border-2 text-sm font-bold transition-all duration-300 ${isSelected
-                                  ? "border-orange-500 bg-orange-50 text-orange-600"
-                                  : "border-gray-200 text-gray-700 hover:border-orange-300 hover:bg-orange-50"
-                                }`}
+                              className={`relative h-10 rounded-xl border-2 text-[10px] font-black transition-all duration-200 ${
+                                isSelected
+                                  ? "border-[var(--color-primary)] bg-[var(--color-primary-3)]/50 text-[var(--color-primary-dark)] shadow-sm"
+                                  : "border-white bg-white text-[var(--color-nav)] shadow-sm hover:-translate-y-0.5 hover:border-[var(--color-primary-2)]"
+                              }`}
                             >
-
                               <span className="flex items-center justify-center gap-0.5">
-                                <FaRupeeSign className="text-xs" />
+                                <FaRupeeSign className="text-[8px]" />
                                 {amount.toLocaleString("en-IN")}
                               </span>
 
                               {isSelected && (
-                                <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center text-[10px]">
+                                <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-primary)] text-[7px] text-white">
                                   <FaCheckCircle />
                                 </span>
                               )}
-
                             </button>
                           );
-
                         })}
 
                       </div>
 
-
-                      {/* Custom Amount */}
-
-                      <div className="mt-3">
-
-                        <div
-                          className={`flex items-center rounded-xl border-2 overflow-hidden transition-all ${customAmount
-                              ? "border-orange-500 ring-4 ring-orange-50"
-                              : "border-gray-200 focus-within:border-orange-400"
-                            }`}
-                        >
-
-                          <div className="px-4 py-3 bg-gray-50 border-r border-gray-200 text-gray-700">
-                            <FaRupeeSign />
-                          </div>
-
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            value={customAmount}
-                            onChange={handleCustomAmount}
-                            placeholder="Enter custom amount"
-                            className="w-full px-4 py-3 outline-none bg-transparent font-bold text-gray-800 placeholder:text-gray-400"
-                          />
-
-                        </div>
-
-                      </div>
-
                     </div>
 
+                    {/* TOTAL */}
+                    <div className="mt-5 rounded-2xl border border-[var(--color-primary-3)] bg-white p-4 shadow-sm">
 
-                    {/* ==========================================
-                        DONOR INFORMATION
-                    =========================================== */}
-
-                    <div className="mt-7 pt-7 border-t border-gray-100">
-
-                      <div>
-
-                        <h3 className="text-lg font-black text-gray-900">
-                          Your Information
-                        </h3>
-
-                        <p className="text-sm text-gray-500 mt-1">
-                          Details required for your donation.
-                        </p>
-
-                      </div>
-
-
-                      <div className="mt-4 grid md:grid-cols-2 gap-3.5">
-
-                        {/* Name */}
-
-                        <div className="md:col-span-2">
-
-                          <label className="block text-xs font-bold text-gray-700 mb-1.5">
-                            Full Name *
-                          </label>
-
-                          <div className="relative">
-
-                            <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
-
-                            <input
-                              type="text"
-                              name="name"
-                              value={formData.name}
-                              onChange={handleChange}
-                              placeholder="Enter your full name"
-                              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                            />
-
-                          </div>
-
-                        </div>
-
-
-                        {/* Email */}
+                      <div className="flex items-center justify-between">
 
                         <div>
+                          <p className="text-[9px] font-bold text-slate-400">
+                            कुल दान राशि
+                          </p>
 
-                          <label className="block text-xs font-bold text-gray-700 mb-1.5">
-                            Email Address *
-                          </label>
+                          <div className="mt-1 flex items-center text-3xl font-black tracking-tight text-[var(--color-nav)]">
 
-                          <div className="relative">
+                            <FaRupeeSign className="mr-1 text-lg text-[var(--color-primary)]" />
 
-                            <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
-
-                            <input
-                              type="email"
-                              name="email"
-                              value={formData.email}
-                              onChange={handleChange}
-                              placeholder="you@example.com"
-                              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                            />
+                            {finalAmount.toLocaleString("en-IN")}
 
                           </div>
-
                         </div>
 
+                        <div className="text-right">
 
-                        {/* Mobile */}
-
-                        <div>
-
-                          <label className="block text-xs font-bold text-gray-700 mb-1.5">
-                            Mobile Number *
-                          </label>
-
-                          <div className="relative">
-
-                            <FaPhoneAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
-
-                            <input
-                              type="tel"
-                              name="mobile"
-                              value={formData.mobile}
-                              onChange={(e) =>
-                                setFormData((prev) => ({
-                                  ...prev,
-                                  mobile: e.target.value
-                                    .replace(/\D/g, "")
-                                    .slice(0, 10),
-                                }))
-                              }
-                              placeholder="10 digit mobile"
-                              maxLength={10}
-                              inputMode="numeric"
-                              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                            />
-
+                          <div className="mb-1 flex h-9 w-9 ml-auto items-center justify-center rounded-full bg-[var(--color-primary-3)]/50 text-[var(--color-primary)]">
+                            <FaHeart className="text-xs" />
                           </div>
+
+                          <p className="text-[8px] font-bold text-slate-400">
+                            आपका सहयोग
+                          </p>
 
                         </div>
 
@@ -698,604 +740,97 @@ function Donation() {
 
                     </div>
 
-
-                    {/* ==========================================
-                        DONATION OPTIONS
-                    =========================================== */}
-
-                    <div className="mt-5 border border-gray-200 rounded-2xl overflow-hidden">
-
-                      {/* Header */}
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setShowAdditionalDetails((prev) => !prev)
-                        }
-                        className="w-full flex items-center justify-between gap-4 p-4 text-left hover:bg-gray-50 transition"
-                      >
-
-                        <div className="flex items-center gap-3">
-
-                          <div className="w-9 h-9 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center">
-                            <FaHeart />
-                          </div>
-
-                          <div>
-
-                            <h3 className="font-bold text-gray-900">
-                              Donation Options
-                            </h3>
-
-                            <p className="text-xs text-gray-500 mt-0.5">
-                              Frequency &amp; additional preferences
-                            </p>
-
-                          </div>
-
-                        </div>
-
-                        <FaChevronDown
-                          className={`text-gray-400 transition-transform ${showAdditionalDetails
-                              ? "rotate-180"
-                              : ""
-                            }`}
-                        />
-
-                      </button>
-
-
-                      {/* Content */}
-
-                      {showAdditionalDetails && (
-                        <div className="px-4 pb-4 border-t border-gray-100">
-
-                          {/* Frequency */}
-
-                          <div className="pt-4">
-
-                            <label className="block text-xs font-bold text-gray-700 mb-2">
-                              Donation Frequency
-                            </label>
-
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-
-                              {frequencyOptions.map((option) => {
-
-                                const active =
-                                  formData.frequency === option.value;
-
-                                return (
-                                  <button
-                                    key={option.value}
-                                    type="button"
-                                    onClick={() =>
-                                      setFormData((prev) => ({
-                                        ...prev,
-                                        frequency: option.value,
-                                      }))
-                                    }
-                                    className={`py-2.5 px-2 rounded-lg border text-xs font-bold transition ${active
-                                        ? "border-orange-500 bg-orange-50 text-orange-600"
-                                        : "border-gray-200 text-gray-600 hover:border-orange-300"
-                                      }`}
-                                  >
-                                    {option.label}
-                                  </button>
-                                );
-
-                              })}
-
-                            </div>
-
-                          </div>
-
-
-                          {/* Address */}
-
-                          <div className="mt-5 pt-5 border-t border-gray-100">
-
-                            <div className="flex items-center gap-2 mb-3">
-
-                              <FaMapMarkerAlt className="text-orange-500" />
-
-                              <h4 className="font-bold text-gray-900 text-sm">
-                                Address Details
-                              </h4>
-
-                            </div>
-
-
-                            <div className="grid md:grid-cols-2 gap-3">
-
-                              {/* Address 1 */}
-
-                              <div className="md:col-span-2">
-
-                                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                                  Address Line 1 *
-                                </label>
-
-                                <input
-                                  type="text"
-                                  name="address1"
-                                  value={formData.address1}
-                                  onChange={handleChange}
-                                  placeholder="House / Street / Area"
-                                  className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                                />
-
-                              </div>
-
-
-                              {/* Address 2 */}
-
-                              <div className="md:col-span-2">
-
-                                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                                  Address Line 2
-                                  <span className="ml-1 font-normal text-gray-400">
-                                    Optional
-                                  </span>
-                                </label>
-
-                                <input
-                                  type="text"
-                                  name="address2"
-                                  value={formData.address2}
-                                  onChange={handleChange}
-                                  placeholder="Apartment, landmark, locality"
-                                  className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                                />
-
-                              </div>
-
-
-                              {/* PIN */}
-
-                              <div>
-
-                                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                                  PIN Code *
-                                </label>
-
-                                <input
-                                  type="text"
-                                  name="zip"
-                                  value={formData.zip}
-                                  onChange={(e) =>
-                                    setFormData((prev) => ({
-                                      ...prev,
-                                      zip: e.target.value
-                                        .replace(/\D/g, "")
-                                        .slice(0, 6),
-                                    }))
-                                  }
-                                  inputMode="numeric"
-                                  maxLength={6}
-                                  placeholder="6 digit PIN"
-                                  className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                                />
-
-                              </div>
-
-
-                              {/* PAN */}
-
-                              <div>
-
-                                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                                  PAN
-                                  <span className="ml-1 font-normal text-gray-400">
-                                    Optional
-                                  </span>
-                                </label>
-
-                                <div className="relative">
-
-                                  <FaIdCard className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
-
-                                  <input
-                                    type="text"
-                                    name="pan"
-                                    value={formData.pan}
-                                    onChange={(e) =>
-                                      setFormData((prev) => ({
-                                        ...prev,
-                                        pan: e.target.value
-                                          .toUpperCase()
-                                          .slice(0, 10),
-                                      }))
-                                    }
-                                    maxLength={10}
-                                    placeholder="PAN number"
-                                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition uppercase"
-                                  />
-
-                                </div>
-
-                              </div>
-
-                            </div>
-
-                          </div>
-
-
-                          {/* Company */}
-
-                          <div className="mt-5 pt-5 border-t border-gray-100">
-
-                            <div className="flex items-center justify-between gap-4">
-
-                              <div className="flex items-center gap-3">
-
-                                <div className="w-9 h-9 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center">
-                                  <FaBuilding />
-                                </div>
-
-                                <div>
-
-                                  <h4 className="font-bold text-gray-900 text-sm">
-                                    Donate on behalf of a company
-                                  </h4>
-
-                                  <p className="text-xs text-gray-500 mt-0.5">
-                                    Use a company or organization name
-                                  </p>
-
-                                </div>
-
-                              </div>
-
-
-                              {/* Switch */}
-                              <button
-                                type="button"
-                                role="switch"
-                                aria-checked={formData.isCompanyDonation}
-                                onClick={handleCompanyToggle}
-                                className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-300 focus:outline-none ${formData.isCompanyDonation
-                                    ? "bg-orange-500"
-                                    : "bg-gray-300"
-                                  }`}
-                              >
-                                <span
-                                  className={`pointer-events-none absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-300 ease-in-out ${formData.isCompanyDonation
-                                      ? "translate-x-5"
-                                      : "translate-x-0"
-                                    }`}
-                                />
-                              </button>
-
-                            </div>
-
-
-                            {formData.isCompanyDonation && (
-                              <div className="mt-3">
-
-                                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                                  Company / Organization Name *
-                                </label>
-
-                                <input
-                                  type="text"
-                                  name="companyName"
-                                  value={formData.companyName}
-                                  onChange={handleChange}
-                                  placeholder="Enter company name"
-                                  className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                                />
-
-                              </div>
-                            )}
-
-                          </div>
-
-
-                          {/* Comment */}
-
-                          <div className="mt-5 pt-5 border-t border-gray-100">
-
-                            <div className="flex items-center gap-2 mb-2">
-
-                              <FaRegCommentDots className="text-orange-500" />
-
-                              <label className="text-xs font-bold text-gray-700">
-                                Leave a Comment
-                              </label>
-
-                              <span className="text-[11px] text-gray-400">
-                                Optional
-                              </span>
-
-                            </div>
-
-                            <textarea
-                              name="comment"
-                              value={formData.comment}
-                              onChange={handleChange}
-                              rows={3}
-                              maxLength={500}
-                              placeholder="Write a message or note..."
-                              className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none resize-none focus:border-orange-500 focus:ring-4 focus:ring-orange-50 transition"
-                            />
-
-                            <div className="text-right text-[11px] text-gray-400 mt-1">
-                              {formData.comment.length}/500
-                            </div>
-
-                          </div>
-
-                        </div>
-                      )}
-
-                    </div>
-
-
-                    {/* ==========================================
-                        SMALL SUMMARY OF SELECTED OPTIONS
-                    =========================================== */}
-
-                    {(formData.frequency !== "one-time" ||
-                      formData.isCompanyDonation) && (
-                        <div className="mt-4 flex flex-wrap gap-2">
-
-                          {formData.frequency !== "one-time" && (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-100 text-orange-600 text-xs font-semibold">
-                              <FaHeart />
-                              {formData.frequency === "monthly"
-                                ? "Monthly"
-                                : formData.frequency === "quarterly"
-                                  ? "Quarterly"
-                                  : "Yearly"}
-                            </span>
-                          )}
-
-                          {formData.isCompanyDonation && (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 border border-green-100 text-green-600 text-xs font-semibold">
-                              <FaBuilding />
-                              Company Donation
-                            </span>
-                          )}
-
-                        </div>
-                      )}
-
-
-                    {/* ==========================================
-                        SUMMARY
-                    =========================================== */}
-
-                    <div className="mt-5">
-
-                      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-50 via-white to-green-50 border border-orange-100 p-5">
-
-                        <div className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-orange-100/60" />
-
-                        <div className="relative flex items-center justify-between">
-
-                          <div>
-
-                            <p className="text-sm text-gray-500">
-                              Total Donation
-                            </p>
-
-                            <div className="flex items-center mt-1 text-3xl font-black text-gray-900">
-
-                              <FaRupeeSign className="text-2xl" />
-
-                              {finalAmount.toLocaleString("en-IN")}
-
-                            </div>
-
-                          </div>
-
-                          <div className="w-14 h-14 rounded-2xl bg-white shadow-md text-orange-500 flex items-center justify-center text-2xl">
-                            <FaHandHoldingHeart />
-                          </div>
-
-                        </div>
-
-                      </div>
-
-                    </div>
-
-
-                    {/* ==========================================
-                        DONATE BUTTON
-                    =========================================== */}
-
+                    {/* DONATE BUTTON */}
                     <button
                       type="submit"
                       disabled={paymentNotification && loading}
-                      className="group mt-5 w-full relative overflow-hidden py-4 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-lg shadow-lg shadow-orange-200 hover:shadow-xl transition-all duration-300"
+                      className="group relative mt-3 flex h-[52px] w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-[var(--color-primary-dark)] via-[var(--color-primary)] to-[var(--color-primary-bright)] text-sm font-black text-white shadow-[0_10px_25px_rgba(242,108,12,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_15px_35px_rgba(242,108,12,0.35)] disabled:cursor-not-allowed disabled:opacity-70"
                     >
 
-                      <span className="relative z-10 flex items-center justify-center gap-3">
-                        {
-                          paymentNotification ? (
-                            loading ? ("Loading...") : ("Donation Request")
+                      <span className="absolute inset-0 -translate-x-full bg-white/15 transition-transform duration-700 group-hover:translate-x-full" />
+
+                      <span className="relative flex items-center justify-center gap-2">
+
+                        {paymentNotification ? (
+                          loading ? (
+                            "कृपया प्रतीक्षा करें..."
                           ) : (
                             <>
-                            <FaHeart />
-    
-                            Donate ₹
-                            {finalAmount.toLocaleString("en-IN")}
-    
-                            <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+                              <FaHeart />
+
+                              दान अनुरोध भेजें
+
+                              <FaArrowRight className="text-xs transition-transform duration-200 group-hover:translate-x-1" />
                             </>
                           )
-                        }
+                        ) : (
+                          <>
+                            <FaHeart />
+
+                            ₹{finalAmount.toLocaleString("en-IN")} दान करें
+
+                            <FaArrowRight className="text-xs transition-transform duration-200 group-hover:translate-x-1" />
+                          </>
+                        )}
 
                       </span>
 
                     </button>
 
+                    {/* SECURITY */}
+                    <div className="mt-3 flex items-center justify-center gap-1.5 text-[8px] text-slate-400">
 
-                    {/* Security */}
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[var(--color-primary)] shadow-sm">
+                        <FaLock />
+                      </span>
 
-                    <div className="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400">
+                      सुरक्षित एवं गोपनीय प्रक्रिया
 
-                      <FaLock className="text-green-600" />
+                      <span className="text-slate-300">•</span>
 
-                      Secure &amp; encrypted donation process
+                      <FaShieldAlt className="text-[var(--color-primary)]" />
+
+                      आपकी जानकारी सुरक्षित है
 
                     </div>
 
                   </div>
-
-                </form>
+                </div>
 
               </div>
 
-            </div>
+              {/* FOOTER STRIP */}
+              <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-2.5">
+
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-[8px] text-slate-400">
+
+                  <span className="flex items-center gap-1.5">
+                    <FaCheckCircle className="text-[var(--color-primary)]" />
+                    सुरक्षित दान
+                  </span>
+
+                  <span className="flex items-center gap-1.5">
+                    <FaHandsHelping className="text-[var(--color-primary)]" />
+                    सेवा में सहयोग
+                  </span>
+
+                  <span className="flex items-center gap-1.5">
+                    <FaOm className="text-[var(--color-primary)]" />
+                    समाज कल्याण
+                  </span>
+
+                  <span className="flex items-center gap-1.5">
+                    <FaShieldAlt className="text-[var(--color-primary)]" />
+                    विश्वसनीय प्रक्रिया
+                  </span>
+
+                </div>
+
+              </div>
+
+            </form>
 
           </div>
-
-        </section>
-
-
-        {/* =====================================================
-            IMPACT SECTION
-        ====================================================== */}
-
-        <section className="relative overflow-hidden py-20 bg-white">
-
-          <div className="absolute top-0 left-0 w-72 h-72 bg-orange-100/40 rounded-full blur-3xl" />
-
-          <div className="relative max-w-6xl mx-auto px-5">
-
-            <div className="max-w-2xl mx-auto text-center">
-
-              <div className="inline-flex items-center gap-2 text-orange-600 font-bold uppercase tracking-widest text-sm">
-                <FaHeart />
-                Your Impact
-              </div>
-
-              <h2 className="mt-4 text-3xl md:text-5xl font-black text-gray-900">
-                Every Contribution Matters
-              </h2>
-
-              <p className="mt-5 text-gray-600 leading-7">
-                Your generosity allows us to continue our journey of seva and
-                create meaningful impact in communities.
-              </p>
-
-            </div>
-
-
-            <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-              {/* Card 1 */}
-
-              <div className="group p-6 rounded-2xl bg-orange-50 border border-orange-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-100 transition-all duration-300">
-
-                <div className="w-12 h-12 rounded-xl bg-white text-orange-500 flex items-center justify-center text-xl shadow-sm">
-                  <FaHandHoldingHeart />
-                </div>
-
-                <div className="mt-5 text-3xl font-black text-gray-900">
-                  ₹501
-                </div>
-
-                <p className="mt-2 text-gray-600 text-sm">
-                  A small act of seva can begin a big change.
-                </p>
-
-              </div>
-
-
-              {/* Card 2 */}
-
-              <div className="group p-6 rounded-2xl bg-green-50 border border-green-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-100 transition-all duration-300">
-
-                <div className="w-12 h-12 rounded-xl bg-white text-green-600 flex items-center justify-center text-xl shadow-sm">
-                  <FaHandsHelping />
-                </div>
-
-                <div className="mt-5 text-3xl font-black text-gray-900">
-                  ₹1,100
-                </div>
-
-                <p className="mt-2 text-gray-600 text-sm">
-                  Support meaningful community initiatives.
-                </p>
-
-              </div>
-
-
-              {/* Card 3 */}
-
-              <div className="group p-6 rounded-2xl bg-blue-50 border border-blue-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-100 transition-all duration-300">
-
-                <div className="w-12 h-12 rounded-xl bg-white text-blue-600 flex items-center justify-center text-xl shadow-sm">
-                  <FaHeart />
-                </div>
-
-                <div className="mt-5 text-3xl font-black text-gray-900">
-                  ₹2,100
-                </div>
-
-                <p className="mt-2 text-gray-600 text-sm">
-                  Help strengthen our ongoing programs.
-                </p>
-
-              </div>
-
-
-              {/* Card 4 */}
-
-              <div className="group p-6 rounded-2xl bg-yellow-50 border border-yellow-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-yellow-100 transition-all duration-300">
-
-                <div className="w-12 h-12 rounded-xl bg-white text-yellow-600 flex items-center justify-center text-xl shadow-sm">
-                  <FaPrayingHands />
-                </div>
-
-                <div className="mt-5 text-3xl font-black text-gray-900">
-                  ₹5,100+
-                </div>
-
-                <p className="mt-2 text-gray-600 text-sm">
-                  Make a larger contribution towards our mission.
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
-
-
-        {/* =====================================================
-            FINAL CTA
-        ====================================================== */}
-
-        <section className="py-20 bg-slate-900 relative overflow-hidden">
-
-          <div className="max-w-4xl mx-auto px-5 text-center text-white">
-
-            <div className="mx-auto w-16 h-16 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-3xl">
-              <FaPrayingHands />
-            </div>
-
-            <h2 className="mt-6 text-3xl md:text-5xl font-black">
-              Join Us in the Spirit of Seva
-            </h2>
-
-            <p className="mt-5 text-orange-50 max-w-2xl mx-auto leading-7">
-              Together, our small contributions can become a powerful force for
-              positive change.
-            </p>
-
-            <div className="mt-7 flex items-center justify-center gap-2 font-bold">
-              <FaHeart />
-              <span>Thank you for your support.</span>
-            </div>
-
-          </div>
-
         </section>
 
       </main>

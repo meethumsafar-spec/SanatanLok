@@ -49,7 +49,7 @@ export default function ActionSection() {
         {/* Heading */}
 
         <div className="text-center mb-16">
-          <h2 className="text-5xl lg:text-6xl font-extrabold text-black main-font">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black main-font">
             Take Action In One Click
           </h2>
 

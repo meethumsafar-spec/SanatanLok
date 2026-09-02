@@ -50,8 +50,9 @@ export default function InitiativeSection() {
             OUR INITIATIVES
           </span>
 
-          <h2 className="mt-4 text-5xl font-black text-[var(--color-nav)]">
-            Serving Society Through Meaningful Action
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--color-nav)]">
+            Serving Society Through<br className="hidden sm:block" />
+            Meaningful Action
           </h2>
 
           <div className="flex justify-center items-center mt-6">

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Gotu&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gotu&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root{
@@ -25,9 +25,26 @@ html {
 }
 
 body{
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Manrope', 'Noto Sans', sans-serif;
   background: var(--color-blue-bg);
   color: var(--color-ink);
+}
+
+main h1[class*="text-"] {
+  font-size: clamp(2.1rem, 3vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+main h2[class*="text-"] {
+  font-size: clamp(1.8rem, 2.5vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+main h3[class*="text-"] {
+  font-size: clamp(1.4rem, 1.8vw, 2rem);
+  line-height: 1.3;
 }
 
 .gotu-regular {

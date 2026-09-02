@@ -107,11 +107,11 @@ export default function HeroSlider() {
                         {/* Content */}
                         <div className="relative z-10 h-full flex items-center justify-center">
                             <div className="max-w-5xl text-center px-6">
-                                <h1 className="text-5xl main-font md:text-7xl font-extrabold text-[var(--color-deep)] leading-tight drop-shadow-lg">
+                                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl main-font font-extrabold text-[var(--color-deep)] leading-tight drop-shadow-lg">
                                     {slide.title}
                                 </h1>
 
-                                <p className="mt-8 text-lg md:text-3xl text-black font-medium max-w-4xl mx-auto">
+                                <p className="mt-8 text-base sm:text-lg md:text-2xl text-black font-medium max-w-4xl mx-auto">
                                     {slide.desc}
                                 </p>
 

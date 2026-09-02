@@ -5,13 +5,16 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext.jsx'
 import {PaymentProvider} from './context/PaymentContext.jsx'
+import { DonationPaymentProvider } from './context/DonationPaymentContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
         <PaymentProvider>
-          <App />
+          <DonationPaymentProvider>
+            <App />
+          </DonationPaymentProvider>
         </PaymentProvider>
       </AuthProvider>
     </BrowserRouter>
