@@ -8,6 +8,7 @@ import {
   FaChevronDown,
   FaBars,
   FaTimes,
+  FaLinkedin,
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 
@@ -18,6 +19,29 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import HeaderInfoSlider from "./HeaderInfoSlider";
 import { useAuth } from "../context/AuthContext";
 import axios from "../utils/axios";
+
+const socialLinks = [
+  {
+    icon: FaFacebookF,
+    link: "https://www.facebook.com/share/19K7GfK2R9/"
+  },
+  {
+    icon: BsTwitterX,
+    link: "https://x.com/sanatanlokkf"
+  },
+  {
+    icon: FaInstagram,
+    link: "https://www.instagram.com/sanatanlokkalyanfoundation?igsi=MTJvdmJ3Zjd3c3U0bA=="
+  },
+  {
+    icon: FaLinkedin,
+    link: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/"
+  },
+  {
+    icon: FaYoutube,
+    link: "https://www.youtube.com/@SANATANLOKKALYANFOUNDATION"
+  },
+];
 
 const Header = () => {
   const { isAuthenticated, accessToken, user, clearAuth } = useAuth();
@@ -109,11 +133,13 @@ const Header = () => {
 
           {/* Social */}
           <div className="flex items-center gap-4 ml-auto text-lg">
-            <FaFacebookF className="cursor-pointer hover:scale-110 transition" />
-            <BsTwitterX className="cursor-pointer hover:scale-110 transition" />
-            <FaInstagram className="cursor-pointer hover:scale-110 transition" />
-            <FaYoutube className="cursor-pointer hover:scale-110 transition" />
-            <FaTelegramPlane className="cursor-pointer hover:scale-110 transition" />
+            {
+              socialLinks.map((link, index) => (
+                <a href={link.link} key={index} target="_blank" rel="noopener noreferrer">
+                  <link.icon className="cursor-pointer hover:scale-110 transition" />
+                </a>
+              ))
+            }
           </div>
         </div>
       </div>

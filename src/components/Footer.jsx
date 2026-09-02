@@ -7,12 +7,36 @@ import {
   FaMapMarkerAlt,
   FaEnvelope,
   FaHeart,
+  FaLinkedin,
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 // import Logo from "../assets/logo/footer-logo.png";
 import Logo from "../assets/logo/sanatanlok-logo-dark.png";
 import BottomFooter from "../assets/bottom-footer.jpeg";
 import { Link } from "react-router-dom";
+
+const socialLinks = [
+  {
+    icon: FaFacebookF,
+    link: "https://www.facebook.com/share/19K7GfK2R9/"
+  },
+  {
+    icon: BsTwitterX,
+    link: "https://x.com/sanatanlokkf"
+  },
+  {
+    icon: FaInstagram,
+    link: "https://www.instagram.com/sanatanlokkalyanfoundation?igsi=MTJvdmJ3Zjd3c3U0bA=="
+  },
+  {
+    icon: FaLinkedin,
+    link: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/"
+  },
+  {
+    icon: FaYoutube,
+    link: "https://www.youtube.com/@SANATANLOKKALYANFOUNDATION"
+  },
+];
 
 const Footer = () => {
   return (
@@ -131,8 +155,10 @@ const Footer = () => {
 
               {/* Social */}
               <div className="flex gap-3 pt-3">
-                {[<FaFacebookF />, <BsTwitterX />, <FaInstagram />, <FaYoutube />, <FaTelegramPlane />].map((icon, i) => (
-                  <div key={i} className="w-10 h-10 rounded-full bg-[var(--color-nav)] hover:bg-[var(--color-primary)] transition flex items-center justify-center cursor-pointer">{icon}</div>
+                {socialLinks.map((link, i) => (
+                  <a key={i} href={link.link} target="_blank" rel="noopener noreferrer">
+                    <div className="w-10 h-10 rounded-full bg-[var(--color-nav)] hover:bg-[var(--color-primary)] transition flex items-center justify-center cursor-pointer">{<link.icon />}</div>
+                  </a>
                 ))}
               </div>
             </div>
