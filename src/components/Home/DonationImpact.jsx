@@ -1,106 +1,268 @@
-import React from "react";
-import { FaArrowRight, FaHeart } from "react-icons/fa";
+import React, { useRef } from "react";
+import { FaArrowLeft, FaArrowRight, FaHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
-const impactImages = [
- {
-  image:
-    "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=85",
-  title: "Education",
-  description: "Give a child the opportunity to learn and dream.",
-  size: "large",
-},
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+import "swiper/css";
+
+const emotionalImages = [
   {
     image:
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85",
-    title: "A Brighter Future",
-    description: "Your support can change a child's tomorrow.",
+      "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=1200&q=85",
+    title: "A Helping Hand Can Change Everything",
+    size: "large",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85",
+    title: "A Classroom Full of Possibilities",
     size: "small",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85",
+    title: "Compassion Has No Boundaries",
+    size: "small",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1000&q=85",
+    title: "Together, We Can Lift Others",
+    size: "medium",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=85",
+    title: "Serving With Heart",
+    size: "medium",
   },
   {
     image:
       "https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&w=900&q=85",
-    title: "Healthcare",
-    description: "Helping communities access essential healthcare.",
+    title: "Care That Reaches Every Family",
     size: "small",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=900&q=85",
-    title: "Food & Seva",
-    description: "A simple meal can bring hope and dignity.",
-    size: "medium",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=85",
-    title: "Together We Serve",
-    description: "Small acts of kindness create lasting impact.",
-    size: "medium",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=900&q=85",
-    title: "Community",
-    description: "Building stronger and more caring communities.",
+      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85",
+    title: "Let Every Child Rise",
     size: "small",
   },
   {
-  image:
-    "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85",
-  title: "Togetherness",
-  description: "When we come together, our collective kindness creates lasting change.",
-  size: "small",
-},
+    image:
+      "https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=1000&q=85",
+    title: "No One Should Go to Bed Hungry",
+    size: "medium",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85",
+    title: "Community Is Our Strength",
+    size: "small",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1000&q=85",
+    title: "Give Hope a Place to Grow",
+    size: "medium",
+  },
 ];
 
-function DonationImpact() {
+function EmotionalImpact() {
+  const swiperRef = useRef(null);
+
   return (
     <section className="relative overflow-hidden bg-[var(--color-blue-bg)] py-20 sm:py-24 lg:py-28">
-      
       {/* Decorative Background */}
-      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-orange-100/60 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-green-100/60 blur-3xl" />
+      <div className="pointer-events-none absolute left-0 top-40 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
+
+      <div className="pointer-events-none absolute bottom-20 right-0 h-96 w-96 rounded-full bg-green-100/60 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
-        {/* Section Header */}
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-50 px-5 py-2 text-sm font-bold uppercase tracking-wider text-orange-600">
-            <FaHeart className="text-orange-500" />
-            Your Support Matters
+        {/* =====================================================
+            HEADER
+        ====================================================== */}
+        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-orange-50 px-5 py-2 text-sm font-bold uppercase tracking-wider text-orange-600">
+            <FaHeart />
+            Together We Can Make A Difference
           </div>
 
           <h2 className="text-4xl font-black leading-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            Your Kindness Can{" "}
-            <span className="text-orange-500">
-              Change a Life
-            </span>
+            Every Life Has a{" "}
+            <span className="text-orange-500">Story</span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600 sm:text-lg">
-            Every contribution becomes education, healthcare, food, dignity,
-            and hope for someone who needs it. Together, we can turn compassion
-            into meaningful action.
+            Behind every donation is a human being, a family, a dream, and a
+            future waiting for a little hope.
           </p>
         </div>
 
-        {/* Image Grid */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {/* =====================================================
+            MOBILE + TABLET SWIPER
+        ====================================================== */}
+        <div className="relative lg:hidden">
+          {/* Navigation Buttons */}
+          <div className="mb-5 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => swiperRef.current?.slidePrev()}
+              aria-label="Previous story"
+              className="
+                flex h-11 w-11 items-center justify-center
+                rounded-full
+                border border-gray-200
+                bg-white
+                text-gray-700
+                shadow-md
+                transition-all duration-300
+                hover:border-orange-500
+                hover:bg-orange-500
+                hover:text-white
+                active:scale-95
+              "
+            >
+              <FaArrowLeft className="text-sm" />
+            </button>
 
-          {impactImages.map((item, index) => (
+            <button
+              type="button"
+              onClick={() => swiperRef.current?.slideNext()}
+              aria-label="Next story"
+              className="
+                flex h-11 w-11 items-center justify-center
+                rounded-full
+                border border-gray-200
+                bg-white
+                text-gray-700
+                shadow-md
+                transition-all duration-300
+                hover:border-orange-500
+                hover:bg-orange-500
+                hover:text-white
+                active:scale-95
+              "
+            >
+              <FaArrowRight className="text-sm" />
+            </button>
+          </div>
+
+          <Swiper
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            modules={[Autoplay]}
+            loop={true}
+            speed={750}
+            autoplay={{
+              delay: 2500,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            spaceBetween={16}
+            slidesPerView={1.12}
+            breakpoints={{
+              480: {
+                slidesPerView: 1.3,
+                spaceBetween: 16,
+              },
+              640: {
+                slidesPerView: 1.75,
+                spaceBetween: 18,
+              },
+              768: {
+                slidesPerView: 2.1,
+                spaceBetween: 20,
+              },
+              900: {
+                slidesPerView: 2.45,
+                spaceBetween: 20,
+              },
+            }}
+          >
+            {emotionalImages.map((item, index) => (
+              <SwiperSlide key={index}>
+                <div className="group relative overflow-hidden rounded-[1.75rem] shadow-lg">
+                  <div className="relative h-[350px] sm:h-[370px] md:h-[390px]">
+                    {/* Image */}
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="
+                        absolute inset-0
+                        h-full w-full
+                        object-cover
+                        transition-transform duration-700
+                        group-hover:scale-105
+                      "
+                    />
+
+                    {/* Gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+                    {/* Orange Hover Overlay */}
+                    <div className="absolute inset-0 bg-orange-600/0 transition-all duration-500 group-hover:bg-orange-600/20" />
+
+                    {/* Heart */}
+                    <div
+                      className="
+                        absolute right-5 top-5
+                        flex h-11 w-11
+                        items-center justify-center
+                        rounded-full
+                        bg-white/20
+                        text-white
+                        backdrop-blur-md
+                        transition-all duration-500
+                        group-hover:scale-110
+                        group-hover:bg-orange-500
+                      "
+                    >
+                      <FaHeart />
+                    </div>
+
+                    {/* Content */}
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-xl font-black leading-tight text-white sm:text-2xl">
+                        {item.title}
+                      </h3>
+
+                      <div className="mt-4 flex items-center gap-2 text-sm font-bold text-white">
+                        Make a Difference
+                        <FaArrowRight className="text-xs" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        {/* =====================================================
+            DESKTOP MASONRY
+        ====================================================== */}
+        <div className="hidden gap-5 lg:columns-3 lg:block">
+          {emotionalImages.map((item, index) => (
             <div
               key={index}
               className={`
-                group relative overflow-hidden rounded-3xl
-                shadow-lg transition-all duration-500
-                hover:-translate-y-2 hover:shadow-2xl
+                group
+                relative
+                mb-5
+                break-inside-avoid
+                overflow-hidden
+                rounded-[1.75rem]
+                shadow-lg
                 ${
                   item.size === "large"
-                    ? "md:col-span-2 md:row-span-2 min-h-[500px]"
+                    ? "min-h-[520px]"
                     : item.size === "medium"
-                    ? "lg:col-span-2 min-h-[280px]"
+                    ? "min-h-[360px]"
                     : "min-h-[280px]"
                 }
               `}
@@ -109,32 +271,57 @@ function DonationImpact() {
               <img
                 src={item.image}
                 alt={item.title}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+                className="
+                  absolute inset-0
+                  h-full w-full
+                  object-cover
+                  transition-transform duration-700
+                  group-hover:scale-110
+                "
               />
 
-              {/* Dark Gradient */}
+              {/* Gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-orange-600/0 transition-all duration-500 group-hover:bg-orange-600/15" />
+              {/* Orange Hover */}
+              <div className="absolute inset-0 bg-orange-600/0 transition-all duration-500 group-hover:bg-orange-600/20" />
+
+              {/* Heart */}
+              <div
+                className="
+                  absolute right-5 top-5
+                  flex h-11 w-11
+                  items-center justify-center
+                  rounded-full
+                  bg-white/20
+                  text-white
+                  backdrop-blur-md
+                  transition-all duration-500
+                  group-hover:scale-110
+                  group-hover:bg-orange-500
+                "
+              >
+                <FaHeart />
+              </div>
 
               {/* Content */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7">
-
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all duration-300 group-hover:bg-orange-500">
-                  <FaHeart className="text-sm" />
-                </div>
-
-                <h3 className="text-2xl font-black text-white sm:text-3xl">
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <h3 className="text-xl font-black leading-tight text-white sm:text-2xl">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 max-w-md text-sm leading-6 text-white/85 sm:text-base">
-                  {item.description}
-                </p>
-
-                <div className="mt-4 flex items-center gap-2 text-sm font-bold text-white opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                  Learn More
+                <div
+                  className="
+                    mt-3 flex items-center gap-2
+                    text-sm font-bold text-white
+                    opacity-0
+                    transition-all duration-500
+                    group-hover:translate-x-1
+                    group-hover:opacity-100
+                  "
+                >
+                  Make a Difference
                   <FaArrowRight className="text-xs" />
                 </div>
               </div>
@@ -142,38 +329,50 @@ function DonationImpact() {
           ))}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0c4b2f] via-[#12633d] to-[#0c4b2f] px-6 py-10 text-center shadow-xl sm:px-10 sm:py-12">
+        {/* =====================================================
+            BOTTOM MESSAGE
+        ====================================================== */}
+        <div className="mx-auto mt-12 max-w-4xl text-center sm:mt-16">
+          <h3 className="text-3xl font-black leading-tight text-gray-900 sm:text-4xl">
+            You Can Be Part of{" "}
+            <span className="text-orange-500">Their Story.</span>
+          </h3>
 
-          <div className="mx-auto max-w-3xl">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600">
+            A small contribution from you can become something much bigger
+            in someone's life.
+          </p>
 
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-orange-400">
-              <FaHeart className="text-2xl" />
-            </div>
-
-            <h3 className="text-3xl font-black text-white sm:text-4xl">
-              Be the Reason Someone Smiles Today
-            </h3>
-
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
-              Your generosity can create opportunities, restore dignity, and
-              bring hope to families and communities.
-            </p>
-
-            <Link
-              to="/donation"
-              type="button"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#ff7a00] to-[#ffad42] px-8 py-4 text-base font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              Donate Now
-              <FaArrowRight />
-            </Link>
-          </div>
+          <Link
+            to="/donation"
+            className="
+              mt-8
+              inline-flex
+              items-center
+              gap-3
+              rounded-full
+              bg-gradient-to-r
+              from-[#ff7a00]
+              to-[#ffad42]
+              px-9
+              py-4
+              font-extrabold
+              text-white
+              shadow-lg
+              transition-all
+              duration-300
+              hover:-translate-y-1
+              hover:shadow-2xl
+            "
+          >
+            <FaHeart />
+            Donate & Make an Impact
+            <FaArrowRight className="text-sm" />
+          </Link>
         </div>
-
       </div>
     </section>
   );
 }
 
-export default DonationImpact;
+export default EmotionalImpact;

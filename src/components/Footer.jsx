@@ -79,7 +79,7 @@ const Footer = () => {
             </div>
 
             <p className="text-gray-400 leading-8">
-              ShanatanLok Foundation is committed to promoting unity,
+              ShanatanLok Kalyan Foundation is committed to promoting unity,
               self-respect, education, healthcare, and preserving the timeless
               values of Sanatan Dharma for future generations.
             </p>
@@ -129,28 +129,34 @@ const Footer = () => {
             <h3 className="text-2xl font-bold mb-6 relative inline-block after:absolute after:left-0 after:-bottom-2 after:w-14 after:h-[3px] after:bg-[var(--color-primary)]">Contact Us</h3>
 
             <div className="space-y-6 text-gray-300">
+
               <div className="flex gap-4">
-                <FaMapMarkerAlt size={18} className="text-[var(--color-primary)] mt-1" />
+                <FaMapMarkerAlt
+                  size={18}
+                  className="mt-1 shrink-0 text-[var(--color-primary)]"
+                />
+
                 <p>
-                  80, Second Floor, Pocket-6,
+                  05th-OC526, Plot No. GH-1,
                   <br />
-                  Sector-21, Rohini,
+                  Gaur City Center, Sector-4,
                   <br />
-                  New Delhi - 110086
+                  Gautam Buddha Nagar,
+                  <br />
+                  Uttar Pradesh, India - 201318
                 </p>
               </div>
 
               <div className="flex gap-4">
                 <FaPhoneAlt className="text-[var(--color-primary)] mt-1" />
                 <div>
-                  <p>+91 11111 43212</p>
-                  <p>+91 11111 93777</p>
+                  <p>+91 97177 10065</p>
                 </div>
               </div>
 
               <div className="flex gap-4">
                 <FaEnvelope className="text-[var(--color-primary)] mt-1" />
-                <p>sanatanlokfoundation@gmail.com</p>
+                <p>help@sanatanlokkalyanfoundation.org</p>
               </div>
 
               {/* Social */}
@@ -169,7 +175,7 @@ const Footer = () => {
       {/* Bottom */}
       <div className="border-t border-slate-700">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-gray-400 text-sm">
-          <p>© {new Date().getFullYear()} SanatanLok Foundation. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} SanatanLok Kalyan Foundation. All Rights Reserved.</p>
 
           <div className="flex gap-8">
             <Link to="/privacy-policy" className="hover:text-[var(--color-primary)] transition">Privacy Policy</Link>

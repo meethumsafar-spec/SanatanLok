@@ -12,7 +12,6 @@ import {
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 
-// import Logo from "../assets/logo/SANATAN LOGO 1.png";
 import Logo from "../assets/logo/sanatanlok-logo.png";
 import navItems from "../utils/Menu";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -20,365 +19,910 @@ import HeaderInfoSlider from "./HeaderInfoSlider";
 import { useAuth } from "../context/AuthContext";
 import axios from "../utils/axios";
 
-const socialLinks = [
-  {
-    icon: FaFacebookF,
-    link: "https://www.facebook.com/share/19K7GfK2R9/"
-  },
-  {
-    icon: BsTwitterX,
-    link: "https://x.com/sanatanlokkf"
-  },
-  {
-    icon: FaInstagram,
-    link: "https://www.instagram.com/sanatanlokkalyanfoundation?igsi=MTJvdmJ3Zjd3c3U0bA=="
-  },
-  {
-    icon: FaLinkedin,
-    link: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/"
-  },
-  {
-    icon: FaYoutube,
-    link: "https://www.youtube.com/@SANATANLOKKALYANFOUNDATION"
-  },
-];
-
 const Header = () => {
   const { isAuthenticated, accessToken, user, clearAuth } = useAuth();
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [showMenu, setShowMenu] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [openSubmenu, setOpenSubmenu] = useState(null);
+
+  const [showMenu, setShowMenu] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  /* =====================================================
+     SCROLL NAVIGATION
+  ===================================================== */
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
+
+      if (currentScrollY <= 80) {
+        setShowMenu(true);
+      } else if (currentScrollY > lastScrollY) {
         setShowMenu(false);
       } else {
         setShowMenu(true);
       }
+
       setLastScrollY(currentScrollY);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [lastScrollY]);
 
+  /* =====================================================
+     CLOSE MOBILE MENU WHEN ROUTE CHANGES
+  ===================================================== */
+  useEffect(() => {
+    setMobileMenu(false);
+    setOpenSubmenu(null);
+  }, [pathname]);
+
+  /* =====================================================
+     LOCK BODY SCROLL WHEN MOBILE MENU IS OPEN
+  ===================================================== */
+  useEffect(() => {
+    if (mobileMenu) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenu]);
+
+  /* =====================================================
+     ACTIVE LINK
+  ===================================================== */
   const isActiveLink = (link) => {
-    if (!link) return false;
-    if (link === "/") return pathname === "/";
-    return pathname === link || pathname.startsWith(`${link}/`);
+    if (!link || link === "#") {
+      return false;
+    }
+
+    if (link === "/") {
+      return pathname === "/";
+    }
+
+    return (
+      pathname === link ||
+      pathname.startsWith(`${link}/`)
+    );
   };
 
-  const dashboardPath =
-    isAuthenticated && user?.role
-      ? `/${user.role}/${user?.role === "admin" ? "dashboard" : "profile"}`
-      : "/auth/sign-up";
-
-  const isActiveItem = (item) => {
-    if (item.link) return isActiveLink(item.link);
-    if (item.children) {
-      return item.children.some((child) => isActiveLink(child.link));
+  /* =====================================================
+     GET CHILD LINK
+  ===================================================== */
+  const getChildLink = (child) => {
+    if (!child?.link) {
+      return "#";
     }
+
+    return child.link.replace(
+      "{{role}}",
+      user?.role?.toString()?.toLowerCase() || ""
+    );
+  };
+
+  /* =====================================================
+     GET VISIBLE CHILDREN
+  ===================================================== */
+  const getVisibleChildren = (item) => {
+    if (!item?.children) {
+      return [];
+    }
+
+    return item.children.filter((child) => {
+      /* Authentication filtering */
+      if (
+        child.isAuth !== undefined &&
+        child.isAuth !== null
+      ) {
+        if (child.isAuth === true && !isAuthenticated) {
+          return false;
+        }
+
+        if (child.isAuth === false && isAuthenticated) {
+          return false;
+        }
+      }
+
+      /* Role filtering */
+      if (
+        Array.isArray(child.roles) &&
+        child.roles.length > 0
+      ) {
+        const currentRole =
+          user?.role?.toString()?.toLowerCase();
+
+        if (!currentRole) {
+          return false;
+        }
+
+        const allowedRoles = child.roles.map((role) =>
+          role?.toString()?.toLowerCase()
+        );
+
+        if (!allowedRoles.includes(currentRole)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  };
+
+  /* =====================================================
+     ACTIVE NAV ITEM
+  ===================================================== */
+  const isActiveItem = (item) => {
+    if (item?.link) {
+      return isActiveLink(item.link);
+    }
+
+    if (item?.children) {
+      return item.children.some((child) => {
+        const link = getChildLink(child);
+
+        return isActiveLink(link);
+      });
+    }
+
     return false;
   };
 
+  /* =====================================================
+     TOGGLE SUBMENU
+  ===================================================== */
+  const toggleSubmenu = (index) => {
+    setOpenSubmenu((previous) =>
+      previous === index ? null : index
+    );
+  };
+
+  /* =====================================================
+     CLOSE MOBILE MENU
+  ===================================================== */
+  const closeMobileMenu = () => {
+    setMobileMenu(false);
+    setOpenSubmenu(null);
+  };
+
+  /* =====================================================
+     TOGGLE MOBILE MENU
+  ===================================================== */
+  const toggleMobileMenu = () => {
+    setMobileMenu((previous) => {
+      const nextState = !previous;
+
+      if (!nextState) {
+        setOpenSubmenu(null);
+      }
+
+      return nextState;
+    });
+  };
+
+  /* =====================================================
+     LOGOUT
+  ===================================================== */
   const handleLogout = async () => {
     try {
-      const signOutPath = user?.role === "admin" ? "/admin/sign-out" : "/sign-out";
-      await axios.post(signOutPath, {}, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
+      const isAdmin =
+        user?.role?.toString()?.toLowerCase() === "admin";
+
+      const endpoint = isAdmin
+        ? "/admin/sign-out"
+        : "/sign-out";
+
+      await axios.post(
+        endpoint,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      );
     } catch (error) {
-      console.error("Header logout failed:", error);
+      console.error("Logout error:", error);
     } finally {
       clearAuth();
-      localStorage.removeItem("token");
+
+      localStorage.removeItem("accessToken");
       localStorage.removeItem("user");
+      localStorage.removeItem("admin");
+
+      sessionStorage.removeItem("accessToken");
+      sessionStorage.removeItem("user");
+      sessionStorage.removeItem("admin");
+
+      closeMobileMenu();
       navigate("/");
     }
   };
 
+  /* =====================================================
+     SOCIAL LINKS
+  ===================================================== */
+  const socialLinks = [
+    {
+      name: "Facebook",
+      icon: FaFacebookF,
+      url: "https://www.facebook.com/share/19K7GfK2R9/",
+    },
+    {
+      name: "X",
+      icon: BsTwitterX,
+      url: "https://x.com/sanatanlokkf",
+    },
+    {
+      name: "Instagram",
+      icon: FaInstagram,
+      url: "https://www.instagram.com/sanatanlokkalyanfoundation?igsi=MTJvdmJ3Zjd3c3U0bA==",
+    },
+    {
+      name: "LinkedIn",
+      icon: FaLinkedin,
+      url: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/",
+    },
+    {
+      name: "YouTube",
+      icon: FaYoutube,
+      url: "https://www.youtube.com/@SANATANLOKKALYANFOUNDATION",
+    },
+  ];
+
   return (
     <>
-      {/* Top Bar */}
-      <div className="sticky top-0 z-50 bg-[var(--color-primary)] text-white shadow-sm">
-        <div className="max-w-[1320px] mx-auto px-5 h-12 flex items-center justify-between">
-          {/* Left */}
-          <div className="hidden lg:flex items-center gap-5 text-[15px] font-medium">
-            <span className="font-semibold">Contact Us :</span>
-
-            <Link
-              to="tel:+911111143212"
-              className="flex items-center gap-2 hover:text-gray-200 transition"
+      {/* =====================================================
+          TOP BAR
+      ===================================================== */}
+      <div className="sticky top-0 z-50 w-full bg-[var(--color-primary)] text-white">
+        <div
+          className="
+            mx-auto
+            flex
+            min-h-12
+            w-full
+            max-w-[1320px]
+            items-center
+            justify-between
+            gap-4
+            px-5
+          "
+        >
+          {/* Contact Information */}
+          <div className="flex items-center gap-5">
+            <a
+              href="tel:+911111143212"
+              className="
+                hidden
+                items-center
+                gap-2
+                text-sm
+                font-medium
+                transition
+                hover:text-[var(--color-primary-bright)]
+                sm:flex
+              "
             >
               <FaPhoneAlt className="text-xs" />
-              Naman Pandita: +91 11111 43212
-            </Link>
 
-            <span>|</span>
-
-            <Link
-              to="tel:+911111193777"
-              className="flex items-center gap-2 hover:text-gray-200 transition"
-            >
-              <FaPhoneAlt className="text-xs" />
-              Arun Tyagi: +91 11111 93777
-            </Link>
+              <span>
+                 +91 97177 10065
+              </span>
+            </a>
           </div>
 
-          {/* Social */}
-          <div className="flex items-center gap-4 ml-auto text-lg">
-            {
-              socialLinks.map((link, index) => (
-                <a href={link.link} key={index} target="_blank" rel="noopener noreferrer">
-                  <link.icon className="cursor-pointer hover:scale-110 transition" />
+          {/* Social Links */}
+          <div className="flex items-center gap-2">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  className="
+                    flex
+                    h-7
+                    w-7
+                    items-center
+                    justify-center
+                    rounded-full
+                    border
+                    border-white/15
+                    bg-white/5
+                    text-white
+                    transition
+                    duration-300
+                    hover:bg-white/15
+                    hover:text-[var(--color-primary-bright)]
+                  "
+                >
+                  <Icon className="text-xs" />
                 </a>
-              ))
-            }
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Logo Section */}
-      <div className="bg-[var(--color-blue-bg)]">
-        <div className="max-w-[1320px] mx-auto px-5 py-6 flex justify-between items-center">
-          {/* Logo */}
-          <div className="flex items-center gap-4">
-            <img src={Logo} onClick={()=>navigate("/")} alt="Logo" className="w-80 h-20 object-contain" />
-          </div>
-
-          <HeaderInfoSlider />
-
-          {/* Button */}
-          <Link to={"/donation"} className="hidden lg:block bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-8 py-4 rounded font-semibold text-lg transition">
-            DONATE NOW
+      {/* =====================================================
+          LOGO / HEADER SECTION
+          
+          IMPORTANT:
+          z-50 keeps this below the mobile menu z-[100]
+      ===================================================== */}
+      <div className="relative z-50 w-full bg-[var(--color-blue-bg)]">
+        <div
+          className="
+            mx-auto
+            flex
+            w-full
+            max-w-[1320px]
+            items-center
+            justify-between
+            gap-5
+            px-5
+            py-5
+            lg:py-6
+          "
+        >
+          {/* Desktop / Normal Header Logo */}
+          <Link
+            to="/"
+            onClick={closeMobileMenu}
+            className="shrink-0"
+          >
+            <img
+              src={Logo}
+              alt="SanatanLok Kalyan Foundation"
+              className="
+                h-16
+                w-auto
+                max-w-[230px]
+                object-contain
+                sm:h-20
+                sm:max-w-[300px]
+                lg:h-20
+                lg:w-80
+              "
+            />
           </Link>
 
-          {/* Mobile */}
-          <button
-            onClick={() => setMobileMenu(!mobileMenu)}
-            className="lg:hidden text-3xl"
+          {/* Header Information */}
+          <div className="hidden flex-1 items-center justify-center lg:flex">
+            <HeaderInfoSlider />
+          </div>
+
+          {/* Desktop Donate Button */}
+          <Link
+            to="/donation"
+            className="
+              hidden
+              shrink-0
+              rounded-lg
+              bg-[var(--color-primary-bright)]
+              px-6
+              py-3
+              text-sm
+              font-bold
+              text-white
+              shadow-md
+              transition
+              duration-300
+              hover:scale-[1.02]
+              hover:opacity-90
+              lg:block
+            "
           >
-            {mobileMenu ? <FaTimes /> : <FaBars />}
+            Donate Now
+          </Link>
+
+          {/* Normal Header Hamburger */}
+          <button
+            type="button"
+            onClick={toggleMobileMenu}
+            aria-label="Open mobile menu"
+            aria-expanded={mobileMenu}
+            className="
+              flex
+              h-11
+              w-11
+              shrink-0
+              items-center
+              justify-center
+              rounded-lg
+              bg-[var(--color-primary)]
+              text-white
+              transition
+              duration-300
+              active:scale-95
+              lg:hidden
+            "
+          >
+            <FaBars className="text-xl" />
           </button>
         </div>
       </div>
 
-      {/* Navigation */}
-      <nav className="sticky top-12 z-40 bg-[var(--color-nav)] text-white transition-transform duration-300 ease-in-out"
-        style={{ transform: showMenu ? "translateY(0)" : "translateY(-100%)" }}>
-        <div className="max-w-[1320px] mx-auto px-5">
-          <ul className="hidden lg:flex items-center justify-center h-14 whitespace-nowrap">
+      {/* =====================================================
+          DESKTOP NAVIGATION
+      ===================================================== */}
+      <div
+        className={`
+          sticky
+          top-12
+          z-40
+          hidden
+          w-full
+          bg-[var(--color-nav)]
+          shadow-md
+          transition-transform
+          duration-300
+          lg:block
+          ${
+            showMenu
+              ? "translate-y-0"
+              : "-translate-y-full"
+          }
+        `}
+      >
+        <div className="mx-auto w-full max-w-[1320px] px-5">
+          <ul className="flex h-14 items-center justify-center gap-1">
             {navItems.map((item, index) => {
+              const visibleChildren =
+                getVisibleChildren(item);
+
+              const hasChildren =
+                visibleChildren.length > 0;
+
               const active = isActiveItem(item);
 
               return (
                 <li
-                  key={index}
-                  className={`group relative h-14 flex items-center ${active
-                      ? "text-[var(--color-primary-bright)]"
-                      : ""
-                    }`}
+                  key={item.label || index}
+                  className="group relative h-full"
                 >
-                  {/* =====================================================
-          MAIN MENU ITEM
-      ====================================================== */}
-                  {item.link ? (
+                  {hasChildren ? (
+                    <>
+                      {/* Desktop Parent */}
+                      <button
+                        type="button"
+                        className={`
+                          flex
+                          h-full
+                          items-center
+                          gap-2
+                          px-4
+                          text-sm
+                          font-semibold
+                          transition
+                          duration-300
+                          ${
+                            active
+                              ? "text-[var(--color-primary-bright)]"
+                              : "text-white hover:text-[var(--color-primary-bright)]"
+                          }
+                        `}
+                      >
+                        <span>{item.label}</span>
+
+                        <FaChevronDown
+                          className="
+                            text-[10px]
+                            transition-transform
+                            duration-300
+                            group-hover:rotate-180
+                          "
+                        />
+                      </button>
+
+                      {/* Desktop Dropdown */}
+                      <div
+                        className="
+                          invisible
+                          absolute
+                          left-0
+                          top-full
+                          w-60
+                          translate-y-2
+                          overflow-hidden
+                          rounded-b-lg
+                          bg-white
+                          opacity-0
+                          shadow-xl
+                          transition-all
+                          duration-300
+                          group-hover:visible
+                          group-hover:translate-y-0
+                          group-hover:opacity-100
+                        "
+                      >
+                        <ul className="py-2">
+                          {visibleChildren.map(
+                            (child, childIndex) => {
+                              const childLink =
+                                getChildLink(child);
+
+                              const childActive =
+                                isActiveLink(childLink);
+
+                              return (
+                                <li
+                                  key={
+                                    child.label ||
+                                    childIndex
+                                  }
+                                >
+                                  <Link
+                                    to={childLink}
+                                    className={`
+                                      block
+                                      px-5
+                                      py-3
+                                      text-sm
+                                      font-medium
+                                      transition
+                                      duration-200
+                                      ${
+                                        childActive
+                                          ? "bg-[var(--color-blue-bg)] text-[var(--color-primary)]"
+                                          : "text-gray-700 hover:bg-[var(--color-blue-bg)] hover:text-[var(--color-primary)]"
+                                      }
+                                    `}
+                                  >
+                                    {child.label}
+                                  </Link>
+                                </li>
+                              );
+                            }
+                          )}
+                        </ul>
+                      </div>
+                    </>
+                  ) : (
                     <Link
-                      to={item.link}
-                      className={`px-4 xl:px-5 h-14 flex items-center whitespace-nowrap font-semibold text-[12px] transition ${active
-                          ? "text-[var(--color-primary-bright)]"
-                          : "hover:text-[var(--color-primary-bright)]"
-                        }`}
+                      to={item.link || "#"}
+                      className={`
+                        flex
+                        h-full
+                        items-center
+                        px-4
+                        text-sm
+                        font-semibold
+                        transition
+                        duration-300
+                        ${
+                          active
+                            ? "text-[var(--color-primary-bright)]"
+                            : "text-white hover:text-[var(--color-primary-bright)]"
+                        }
+                      `}
                     >
                       {item.label}
                     </Link>
-                  ) : (
-                    <span
-                      className={`px-4 xl:px-5 h-14 flex items-center whitespace-nowrap font-semibold text-[12px] cursor-pointer transition ${active
-                          ? "text-[var(--color-primary-bright)]"
-                          : "hover:text-[var(--color-primary-bright)]"
-                        }`}
-                    >
-                      {item.label}
-
-                      {item.children && (
-                        <FaChevronDown className="ml-2 flex-shrink-0 text-[10px]" />
-                      )}
-                    </span>
-                  )}
-
-                  {/* =====================================================
-          DROPDOWN
-      ====================================================== */}
-                  {item.children && (
-                    <ul className="absolute left-0 top-full w-60 bg-white text-gray-700 rounded-b-lg shadow-xl opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-300 z-50">
-
-                      {item.children
-                        .filter((child) => {
-                          // =================================================
-                          // AUTHENTICATION CHECK
-                          // =================================================
-                          if (
-                            child.isAuth !== undefined &&
-                            child.isAuth !== null
-                          ) {
-                            // Item requires authentication
-                            if (
-                              child.isAuth === true &&
-                              !isAuthenticated
-                            ) {
-                              return false;
-                            }
-
-                            // Item requires guest
-                            if (
-                              child.isAuth === false &&
-                              isAuthenticated
-                            ) {
-                              return false;
-                            }
-                          }
-
-                          // =================================================
-                          // ROLE CHECK
-                          // =================================================
-                          if (
-                            Array.isArray(child.roles) &&
-                            child.roles.length > 0
-                          ) {
-                            const currentRole =
-                              user?.role?.toString()?.toLowerCase();
-
-                            if (!currentRole) {
-                              return false;
-                            }
-
-                            const allowedRoles = child.roles.map(
-                              (role) => role?.toString()?.toLowerCase()
-                            );
-
-                            if (!allowedRoles.includes(currentRole)) {
-                              return false;
-                            }
-                          }
-
-                          // =================================================
-                          // NO ROLE RESTRICTION
-                          // =================================================
-                          return true;
-                        })
-                        .map((child, i) => {
-
-                          // =================================================
-                          // LOGOUT
-                          // =================================================
-                          if (child.action === "logout") {
-                            return (
-                              <li key={i}>
-                                <button
-                                  type="button"
-                                  onClick={handleLogout}
-                                  className="w-full text-left block px-5 py-3 whitespace-nowrap border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
-                                >
-                                  {child.label}
-                                </button>
-                              </li>
-                            );
-                          }
-
-                          // =================================================
-                          // NORMAL LINK
-                          // =================================================
-                          const link = child.link
-                            ?.replace(
-                              "{{role}}",
-                              user?.role?.toString()?.toLowerCase() || ""
-                            ) || "#";
-
-                          return (
-                            <li key={i}>
-                              <Link
-                                to={link}
-                                className="block px-5 py-3 whitespace-nowrap border-b last:border-none hover:bg-[var(--color-primary)] hover:text-white transition"
-                              >
-                                {child.label}
-                              </Link>
-                            </li>
-                          );
-                        })}
-
-                    </ul>
                   )}
                 </li>
               );
             })}
           </ul>
+        </div>
+      </div>
 
-          {/* Mobile Menu */}
-          {mobileMenu && (
-            <div className="lg:hidden py-4 bg-[var(--color-nav)]">
+      {/* =====================================================
+          MOBILE FULL SCREEN MENU
+          
+          z-[100] is HIGHER than the header z-50.
+          
+          Therefore:
+          - Original logo disappears
+          - Original hamburger disappears
+          - Only mobile logo is visible
+          - Only mobile close button is visible
+      ===================================================== */}
+      <div
+        className={`
+          fixed
+          inset-0
+          z-[100]
+          h-[100dvh]
+          w-full
+          bg-[var(--color-nav)]
+          transition-all
+          duration-500
+          ease-in-out
+          lg:hidden
+          ${
+            mobileMenu
+              ? "visible translate-y-0 opacity-100"
+              : "invisible pointer-events-none -translate-y-3 opacity-0"
+          }
+        `}
+      >
+        <div
+          className="
+            relative
+            h-[100dvh]
+            w-full
+            overflow-y-auto
+            overscroll-contain
+            bg-[var(--color-nav)]
+          "
+        >
+          {/* =================================================
+              MOBILE MENU HEADER
+          ================================================= */}
+          <div
+            className="
+              sticky
+              top-0
+              z-20
+              flex
+              w-full
+              items-center
+              justify-between
+              border-b
+              border-white/10
+              bg-[var(--color-nav)]
+              px-5
+              py-4
+            "
+          >
+            {/* Mobile Menu Logo */}
+            <Link
+              to="/"
+              onClick={closeMobileMenu}
+              className="flex items-center"
+            >
+              <img
+                src={Logo}
+                alt="SanatanLok Kalyan Foundation"
+                className="
+                  h-14
+                  w-auto
+                  max-w-[220px]
+                  object-contain
+                "
+              />
+            </Link>
+
+            {/* ONLY MOBILE CLOSE BUTTON */}
+            <button
+              type="button"
+              onClick={closeMobileMenu}
+              aria-label="Close menu"
+              className="
+                flex
+                h-11
+                w-11
+                shrink-0
+                items-center
+                justify-center
+                rounded-full
+                border
+                border-white/20
+                bg-white/5
+                text-white
+                transition
+                duration-300
+                hover:bg-white/10
+                active:scale-95
+              "
+            >
+              <FaTimes className="text-xl" />
+            </button>
+          </div>
+
+          {/* =================================================
+              MOBILE NAVIGATION
+          ================================================= */}
+          <nav className="w-full px-5 py-5 pb-10">
+            <ul className="flex flex-col">
               {navItems.map((item, index) => {
+                const visibleChildren =
+                  getVisibleChildren(item);
+
+                const hasChildren =
+                  visibleChildren.length > 0;
+
                 const active = isActiveItem(item);
+
                 return (
-                  <div key={index} className={`border-b border-gray-700 ${active ? "bg-[rgba(255,255,255,0.08)]" : ""}`}>
-                    {item.link ? (
+                  <li
+                    key={item.label || index}
+                    className="
+                      border-b
+                      border-white/10
+                      last:border-b-0
+                    "
+                  >
+                    {hasChildren ? (
+                      <>
+                        {/* Mobile Parent */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            toggleSubmenu(index)
+                          }
+                          className={`
+                            flex
+                            w-full
+                            items-center
+                            justify-between
+                            py-4
+                            text-left
+                            text-base
+                            font-semibold
+                            transition
+                            duration-300
+                            ${
+                              active
+                                ? "text-[var(--color-primary-bright)]"
+                                : "text-white"
+                            }
+                          `}
+                        >
+                          <span>{item.label}</span>
+
+                          <FaChevronDown
+                            className={`
+                              text-sm
+                              transition-transform
+                              duration-300
+                              ${
+                                openSubmenu === index
+                                  ? "rotate-180"
+                                  : "rotate-0"
+                              }
+                            `}
+                          />
+                        </button>
+
+                        {/* Mobile Submenu */}
+                        <div
+                          className={`
+                            overflow-hidden
+                            transition-all
+                            duration-300
+                            ${
+                              openSubmenu === index
+                                ? "max-h-[500px] opacity-100"
+                                : "max-h-0 opacity-0"
+                            }
+                          `}
+                        >
+                          <ul
+                            className="
+                              ml-3
+                              border-l
+                              border-white/15
+                              pl-4
+                              pb-3
+                            "
+                          >
+                            {visibleChildren.map(
+                              (
+                                child,
+                                childIndex
+                              ) => {
+                                const childLink =
+                                  getChildLink(child);
+
+                                const childActive =
+                                  isActiveLink(
+                                    childLink
+                                  );
+
+                                return (
+                                  <li
+                                    key={
+                                      child.label ||
+                                      childIndex
+                                    }
+                                  >
+                                    <Link
+                                      to={childLink}
+                                      onClick={
+                                        closeMobileMenu
+                                      }
+                                      className={`
+                                        block
+                                        py-3
+                                        text-sm
+                                        font-medium
+                                        transition
+                                        duration-300
+                                        ${
+                                          childActive
+                                            ? "text-[var(--color-primary-bright)]"
+                                            : "text-white/80 hover:text-white"
+                                        }
+                                      `}
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  </li>
+                                );
+                              }
+                            )}
+                          </ul>
+                        </div>
+                      </>
+                    ) : (
+                      /* Mobile Normal Link */
                       <Link
-                        to={item.link}
-                        onClick={() => setMobileMenu(false)}
-                        className={`block px-4 py-3 font-semibold ${active ? "text-[var(--color-primary-bright)]" : "text-white hover:text-[var(--color-primary-2)]"}`}
+                        to={item.link || "#"}
+                        onClick={closeMobileMenu}
+                        className={`
+                          flex
+                          w-full
+                          items-center
+                          py-4
+                          text-base
+                          font-semibold
+                          transition
+                          duration-300
+                          ${
+                            active
+                              ? "text-[var(--color-primary-bright)]"
+                              : "text-white"
+                          }
+                        `}
                       >
                         {item.label}
                       </Link>
-                    ) : (
-                      <>
-                        <div className={`px-4 py-3 font-medium ${active ? "text-[var(--color-primary-bright)]" : "text-white"}`}>
-                          {item.label}
-                        </div>
-
-                        {item.children?.map((child, i) => {
-                          const childActive = isActiveLink(child.link);
-                          if (child.action === "logout") {
-                            return (
-                              <button
-                                key={i}
-                                type="button"
-                                onClick={() => {
-                                  setMobileMenu(false);
-                                  handleLogout();
-                                }}
-                                className={`block w-full text-left pl-8 py-2 ${childActive ? "text-[var(--color-primary-bright)]" : "text-gray-300 hover:text-[var(--color-primary-2)]"}`}
-                              >
-                                • {child.label}
-                              </button>
-                            );
-                          }
-
-                          return (
-                            <Link
-                              key={i}
-                              to={child.link || "#"}
-                              onClick={() => setMobileMenu(false)}
-                              className={`block pl-8 py-2 ${childActive ? "text-[var(--color-primary-bright)]" : "text-gray-300 hover:text-[var(--color-primary-2)]"}`}
-                            >
-                              • {child.label}
-                            </Link>
-                          );
-                        })}
-                      </>
                     )}
-                  </div>
+                  </li>
                 );
               })}
-            </div>
-          )}
+            </ul>
+
+            {/* =================================================
+                MOBILE DONATE BUTTON
+            ================================================= */}
+            <Link
+              to="/donation"
+              onClick={closeMobileMenu}
+              className="
+                mt-6
+                flex
+                w-full
+                items-center
+                justify-center
+                rounded-lg
+                bg-[var(--color-primary-bright)]
+                px-5
+                py-3.5
+                text-sm
+                font-bold
+                text-white
+                shadow-lg
+                transition
+                duration-300
+                hover:opacity-90
+                active:scale-[0.98]
+              "
+            >
+              Donate Now
+            </Link>
+          </nav>
         </div>
-      </nav>
+      </div>
     </>
   );
 };
