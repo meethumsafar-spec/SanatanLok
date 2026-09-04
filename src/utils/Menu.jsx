@@ -25,20 +25,20 @@ const navItems = [
       // { label: "News", link: "/news" },
     ],
   },
-  {
-    label: "Letters To Govt.",
-    children: [
-      { label: "2024", link: "/letters/2024" },
-      { label: "2025", link: "/letters/2025" },
-    ],
-  },
-  {
-    label: "Audit Report",
-    children: [
-      { label: "Annual Report", link: "/audit/annual-report" },
-      { label: "Financial Report", link: "/audit/financial-report" },
-    ],
-  },
+  // {
+  //   label: "Letters To Govt.",
+  //   children: [
+  //     { label: "2024", link: "/letters/2024" },
+  //     { label: "2025", link: "/letters/2025" },
+  //   ],
+  // },
+  // {
+  //   label: "Audit Report",
+  //   children: [
+  //     { label: "Annual Report", link: "/audit/annual-report" },
+  //     { label: "Financial Report", link: "/audit/financial-report" },
+  //   ],
+  // },
   {
     label: "SF Legal Status",
     link: "/legal",

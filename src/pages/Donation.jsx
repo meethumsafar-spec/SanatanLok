@@ -226,7 +226,7 @@ function Donation() {
 
     if (
       !formData.name.trim() ||
-      !formData.email.trim() ||
+      // !formData.email.trim() ||
       !formData.mobile.trim()
     ) {
       Toast.warn("Please fill in your required information.");
@@ -743,7 +743,7 @@ function Donation() {
                           <input
                             type="text"
                             inputMode="numeric"
-                            value={customAmount}
+                            value={customAmount || selectedAmount || ""}
                             onChange={handleCustomAmount}
                             placeholder="Custom Amount"
                             className="w-full bg-transparent px-3 text-[11px] font-bold text-white outline-none placeholder:text-white/50"
@@ -815,7 +815,7 @@ function Donation() {
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
-                            placeholder="Email Address *"
+                            placeholder="Email Address"
                             className={glassIconInput}
                           />
 
