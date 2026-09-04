@@ -298,13 +298,14 @@ const Header = () => {
             items-center
             justify-between
             gap-4
-            px-5
+            px-4
+            sm:px-5
           "
         >
           {/* Contact Information */}
           <div className="flex items-center gap-5">
             <a
-              href="tel:+911111143212"
+              href="tel:+919717710065"
               className="
                 hidden
                 items-center
@@ -318,14 +319,12 @@ const Header = () => {
             >
               <FaPhoneAlt className="text-xs" />
 
-              <span>
-                 +91 97177 10065
-              </span>
+              <span>+91 97177 10065</span>
             </a>
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {socialLinks.map((social) => {
               const Icon = social.icon;
 
@@ -363,9 +362,6 @@ const Header = () => {
 
       {/* =====================================================
           LOGO / HEADER SECTION
-          
-          IMPORTANT:
-          z-50 keeps this below the mobile menu z-[100]
       ===================================================== */}
       <div className="relative z-50 w-full bg-[var(--color-blue-bg)]">
         <div
@@ -376,13 +372,18 @@ const Header = () => {
             max-w-[1320px]
             items-center
             justify-between
-            gap-5
-            px-5
-            py-5
+            gap-3
+            px-4
+            py-4
+            sm:gap-5
+            sm:px-5
+            sm:py-5
             lg:py-6
           "
         >
-          {/* Desktop / Normal Header Logo */}
+          {/* =================================================
+              LOGO
+          ================================================= */}
           <Link
             to="/"
             onClick={closeMobileMenu}
@@ -392,24 +393,28 @@ const Header = () => {
               src={Logo}
               alt="SanatanLok Kalyan Foundation"
               className="
-                h-16
+                h-14
                 w-auto
-                max-w-[230px]
+                max-w-[190px]
                 object-contain
-                sm:h-20
-                sm:max-w-[300px]
+                sm:h-16
+                sm:max-w-[230px]
                 lg:h-20
                 lg:w-80
               "
             />
           </Link>
 
-          {/* Header Information */}
+          {/* =================================================
+              HEADER INFORMATION
+          ================================================= */}
           <div className="hidden flex-1 items-center justify-center lg:flex">
             <HeaderInfoSlider />
           </div>
 
-          {/* Desktop Donate Button */}
+          {/* =================================================
+              DESKTOP DONATE BUTTON
+          ================================================= */}
           <Link
             to="/donation"
             className="
@@ -433,30 +438,70 @@ const Header = () => {
             Donate Now
           </Link>
 
-          {/* Normal Header Hamburger */}
-          <button
-            type="button"
-            onClick={toggleMobileMenu}
-            aria-label="Open mobile menu"
-            aria-expanded={mobileMenu}
-            className="
-              flex
-              h-11
-              w-11
-              shrink-0
-              items-center
-              justify-center
-              rounded-lg
-              bg-[var(--color-primary)]
-              text-white
-              transition
-              duration-300
-              active:scale-95
-              lg:hidden
-            "
-          >
-            <FaBars className="text-xl" />
-          </button>
+          {/* =================================================
+              MOBILE ACTIONS
+              
+              Layout:
+              Logo → Donate → Hamburger
+              
+              Visible ONLY below lg breakpoint
+          ================================================= */}
+          <div className="flex items-center gap-2 lg:hidden">
+
+            {/* Mobile Donate Button */}
+            <Link
+              to="/donation"
+              onClick={closeMobileMenu}
+              aria-label="Donate Now"
+              className="
+                flex
+                h-10
+                items-center
+                justify-center
+                rounded-lg
+                bg-[var(--color-primary-bright)]
+                px-3.5
+                text-xs
+                font-bold
+                text-white
+                shadow-md
+                transition
+                duration-300
+                active:scale-95
+                sm:h-11
+                sm:px-4
+                sm:text-sm
+              "
+            >
+              Donate
+            </Link>
+
+            {/* Mobile Hamburger */}
+            <button
+              type="button"
+              onClick={toggleMobileMenu}
+              aria-label="Open mobile menu"
+              aria-expanded={mobileMenu}
+              className="
+                flex
+                h-10
+                w-10
+                shrink-0
+                items-center
+                justify-center
+                rounded-lg
+                bg-[var(--color-primary)]
+                text-white
+                transition
+                duration-300
+                active:scale-95
+                sm:h-11
+                sm:w-11
+              "
+            >
+              <FaBars className="text-lg sm:text-xl" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -626,14 +671,6 @@ const Header = () => {
 
       {/* =====================================================
           MOBILE FULL SCREEN MENU
-          
-          z-[100] is HIGHER than the header z-50.
-          
-          Therefore:
-          - Original logo disappears
-          - Original hamburger disappears
-          - Only mobile logo is visible
-          - Only mobile close button is visible
       ===================================================== */}
       <div
         className={`
@@ -701,7 +738,7 @@ const Header = () => {
               />
             </Link>
 
-            {/* ONLY MOBILE CLOSE BUTTON */}
+            {/* Mobile Close Button */}
             <button
               type="button"
               onClick={closeMobileMenu}
@@ -894,6 +931,7 @@ const Header = () => {
 
             {/* =================================================
                 MOBILE DONATE BUTTON
+                Full-width button inside menu
             ================================================= */}
             <Link
               to="/donation"

@@ -471,9 +471,9 @@ function Donation() {
 
                   <p className="font-serif text-[15px] italic leading-5 text-white/90">
 
-                    A small act of kindness
+                    सेवा ही संस्कार है
                     <br />
-                    can create a big change.
+                    संस्कार ही सनातन की शक्ति है।
 
                   </p>
 
