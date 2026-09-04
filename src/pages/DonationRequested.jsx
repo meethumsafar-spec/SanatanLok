@@ -105,28 +105,6 @@ const DonationRequested = () => {
         <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-yellow-100/40 blur-3xl" />
 
         <div className="relative mx-auto w-full max-w-5xl">
-          {/* =====================================================
-              HEADER
-          ====================================================== */}
-          <div className="mb-5 text-center sm:mb-6">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-[var(--color-primary)] shadow-sm sm:h-14 sm:w-14">
-              <FaCheckCircle className="text-2xl sm:text-3xl" />
-            </div>
-
-            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[1.4px] text-[var(--color-primary)] sm:text-[10px]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-primary)]" />
-              Donation Request Received
-            </div>
-
-            <h1 className="mt-2 text-2xl font-extrabold leading-tight text-[var(--color-text)] sm:text-3xl lg:text-4xl">
-              Complete Your Donation
-            </h1>
-
-            <p className="mx-auto mt-2 max-w-xl text-xs leading-5 text-[var(--color-text-muted)] sm:text-sm">
-              Scan the secure QR code below to complete your UPI
-              donation.
-            </p>
-          </div>
 
           {/* =====================================================
               PAYMENT CARD
