@@ -50,26 +50,59 @@ function Education() {
         <>
             <Header />
 
-            {/* Hero Section */}
-            <section className="relative bg-gradient-to-r from-[#0c4b2f] to-[#163f73] py-24 overflow-hidden border-b-8 border-[var(--color-primary)]">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_45%)]" />
+            {/* ================= HERO SECTION ================= */}
+            <section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
+                {/* Unsplash Background Image */}
+                <div
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{
+                        backgroundImage:
+                            "url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2000&q=90')",
+                    }}
+                />
 
-                <div className="relative max-w-7xl mx-auto px-6 text-center text-white">
-                    <span className="inline-block bg-white/20 px-4 py-2 rounded-full text-sm font-semibold tracking-wide mb-5">
-                        OUR PROGRAMS
-                    </span>
+                {/* Green Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#063b27]/95 via-[#07552f]/75 to-[#07552f]/30" />
 
-                    <h1 className="text-4xl md:text-6xl font-black mb-6">
-                        Education for
-                        <span className="block text-yellow-300">A Better Tomorrow</span>
-                    </h1>
+                {/* Subtle Bhagwa Glow */}
+                <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#E87518]/15 blur-3xl" />
 
-                    <p className="max-w-3xl mx-auto text-lg text-white/90 leading-8">
-                        Education is the strongest foundation for social transformation.
-                        Sanatan Lok Kalyan Foundation is committed to ensuring that every
-                        child receives quality education, equal opportunities, and the
-                        skills required for a brighter future.
-                    </p>
+                {/* Content */}
+                <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                    <div className="max-w-2xl text-left">
+
+                        {/* Small Label */}
+                        <div className="mb-2 flex items-center gap-2">
+                            <span className="h-[2px] w-8 bg-[#E87518]" />
+
+                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
+                                Our Programs
+                            </span>
+                        </div>
+
+                        {/* Heading */}
+                        <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+                            Education for{" "}
+                            <span className="text-[#E87518]">
+                                A Better Tomorrow
+                            </span>
+                        </h1>
+
+                        {/* Description */}
+                        <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+                            Education is the strongest foundation for social transformation.
+                            Sanatan Lok Kalyan Foundation is committed to ensuring that every
+                            child receives quality education, equal opportunities, and the skills
+                            required for a brighter future.
+                        </p>
+
+                        {/* Bhagwa Accent */}
+                        <div className="mt-5 flex items-center gap-2">
+                            <span className="h-[3px] w-12 rounded-full bg-[#E87518]" />
+                            <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
+                        </div>
+
+                    </div>
                 </div>
             </section>
 

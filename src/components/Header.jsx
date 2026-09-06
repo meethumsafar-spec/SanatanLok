@@ -20,7 +20,12 @@ import { useAuth } from "../context/AuthContext";
 import axios from "../utils/axios";
 
 const Header = () => {
-  const { isAuthenticated, accessToken, user, clearAuth } = useAuth();
+  const {
+    isAuthenticated,
+    accessToken,
+    user,
+    clearAuth,
+  } = useAuth();
 
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -30,6 +35,8 @@ const Header = () => {
 
   const [showMenu, setShowMenu] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   /* =====================================================
      SCROLL NAVIGATION
@@ -127,11 +134,17 @@ const Header = () => {
         child.isAuth !== undefined &&
         child.isAuth !== null
       ) {
-        if (child.isAuth === true && !isAuthenticated) {
+        if (
+          child.isAuth === true &&
+          !isAuthenticated
+        ) {
           return false;
         }
 
-        if (child.isAuth === false && isAuthenticated) {
+        if (
+          child.isAuth === false &&
+          isAuthenticated
+        ) {
           return false;
         }
       }
@@ -216,38 +229,69 @@ const Header = () => {
      LOGOUT
   ===================================================== */
   const handleLogout = async () => {
-    try {
-      const isAdmin =
-        user?.role?.toString()?.toLowerCase() === "admin";
+    if (isLoggingOut) {
+      return;
+    }
 
+    try {
+      setIsLoggingOut(true);
+
+      const currentRole =
+        user?.role?.toString()?.toLowerCase();
+
+      const isAdmin = currentRole === "admin";
+
+      /*
+       * Admin:
+       * POST /admin/sign-out
+       *
+       * User:
+       * POST /sign-out
+       */
       const endpoint = isAdmin
         ? "/admin/sign-out"
-        : "/sign-out";
+        : "/user/sign-out";
 
-      await axios.post(
-        endpoint,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
-      );
+      /*
+       * Call logout API only when token exists.
+       */
+      if (accessToken) {
+        await axios.post(
+          endpoint,
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+      }
     } catch (error) {
-      console.error("Logout error:", error);
+      console.error(
+        "Logout API error:",
+        error
+      );
     } finally {
+      /*
+       * Always clear frontend authentication,
+       * even if the API request fails.
+       */
       clearAuth();
 
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("user");
-      localStorage.removeItem("admin");
-
-      sessionStorage.removeItem("accessToken");
-      sessionStorage.removeItem("user");
-      sessionStorage.removeItem("admin");
-
       closeMobileMenu();
+
+      setIsLoggingOut(false);
+
       navigate("/");
+    }
+  };
+
+  /* =====================================================
+     HANDLE CHILD ACTION
+  ===================================================== */
+  const handleChildAction = (child) => {
+    if (child?.action === "logout") {
+      handleLogout();
     }
   };
 
@@ -268,7 +312,7 @@ const Header = () => {
     {
       name: "Instagram",
       icon: FaInstagram,
-      url: "https://www.instagram.com/sanatanlokkalyanfoundation?igsi=MTJvdmJ3Zjd3c3U0bA==",
+      url: "https://www.instagram.com/sanatanlok_kalyan_foundation/",
     },
     {
       name: "LinkedIn",
@@ -319,7 +363,9 @@ const Header = () => {
             >
               <FaPhoneAlt className="text-xs" />
 
-              <span>+91 97177 10065</span>
+              <span>
+                +91 97177 10065
+              </span>
             </a>
           </div>
 
@@ -440,14 +486,9 @@ const Header = () => {
 
           {/* =================================================
               MOBILE ACTIONS
-              
-              Layout:
               Logo → Donate → Hamburger
-              
-              Visible ONLY below lg breakpoint
           ================================================= */}
           <div className="flex items-center gap-2 lg:hidden">
-
             {/* Mobile Donate Button */}
             <Link
               to="/donation"
@@ -536,7 +577,8 @@ const Header = () => {
               const hasChildren =
                 visibleChildren.length > 0;
 
-              const active = isActiveItem(item);
+              const active =
+                isActiveItem(item);
 
               return (
                 <li
@@ -565,7 +607,9 @@ const Header = () => {
                           }
                         `}
                       >
-                        <span>{item.label}</span>
+                        <span>
+                          {item.label}
+                        </span>
 
                         <FaChevronDown
                           className="
@@ -600,12 +644,19 @@ const Header = () => {
                       >
                         <ul className="py-2">
                           {visibleChildren.map(
-                            (child, childIndex) => {
+                            (
+                              child,
+                              childIndex
+                            ) => {
                               const childLink =
-                                getChildLink(child);
+                                getChildLink(
+                                  child
+                                );
 
                               const childActive =
-                                isActiveLink(childLink);
+                                isActiveLink(
+                                  childLink
+                                );
 
                               return (
                                 <li
@@ -614,25 +665,60 @@ const Header = () => {
                                     childIndex
                                   }
                                 >
-                                  <Link
-                                    to={childLink}
-                                    className={`
-                                      block
-                                      px-5
-                                      py-3
-                                      text-sm
-                                      font-medium
-                                      transition
-                                      duration-200
-                                      ${
-                                        childActive
-                                          ? "bg-[var(--color-blue-bg)] text-[var(--color-primary)]"
-                                          : "text-gray-700 hover:bg-[var(--color-blue-bg)] hover:text-[var(--color-primary)]"
+                                  {child.action ===
+                                  "logout" ? (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleChildAction(
+                                          child
+                                        )
                                       }
-                                    `}
-                                  >
-                                    {child.label}
-                                  </Link>
+                                      disabled={
+                                        isLoggingOut
+                                      }
+                                      className="
+                                        block
+                                        w-full
+                                        px-5
+                                        py-3
+                                        text-left
+                                        text-sm
+                                        font-medium
+                                        text-gray-700
+                                        transition
+                                        duration-200
+                                        hover:bg-[var(--color-blue-bg)]
+                                        hover:text-[var(--color-primary)]
+                                        disabled:cursor-not-allowed
+                                        disabled:opacity-50
+                                      "
+                                    >
+                                      {isLoggingOut
+                                        ? "Logging out..."
+                                        : child.label}
+                                    </button>
+                                  ) : (
+                                    <Link
+                                      to={childLink}
+                                      className={`
+                                        block
+                                        px-5
+                                        py-3
+                                        text-sm
+                                        font-medium
+                                        transition
+                                        duration-200
+                                        ${
+                                          childActive
+                                            ? "bg-[var(--color-blue-bg)] text-[var(--color-primary)]"
+                                            : "text-gray-700 hover:bg-[var(--color-blue-bg)] hover:text-[var(--color-primary)]"
+                                        }
+                                      `}
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  )}
                                 </li>
                               );
                             }
@@ -777,11 +863,14 @@ const Header = () => {
                 const hasChildren =
                   visibleChildren.length > 0;
 
-                const active = isActiveItem(item);
+                const active =
+                  isActiveItem(item);
 
                 return (
                   <li
-                    key={item.label || index}
+                    key={
+                      item.label || index
+                    }
                     className="
                       border-b
                       border-white/10
@@ -794,7 +883,9 @@ const Header = () => {
                         <button
                           type="button"
                           onClick={() =>
-                            toggleSubmenu(index)
+                            toggleSubmenu(
+                              index
+                            )
                           }
                           className={`
                             flex
@@ -814,7 +905,9 @@ const Header = () => {
                             }
                           `}
                         >
-                          <span>{item.label}</span>
+                          <span>
+                            {item.label}
+                          </span>
 
                           <FaChevronDown
                             className={`
@@ -822,7 +915,8 @@ const Header = () => {
                               transition-transform
                               duration-300
                               ${
-                                openSubmenu === index
+                                openSubmenu ===
+                                index
                                   ? "rotate-180"
                                   : "rotate-0"
                               }
@@ -837,7 +931,8 @@ const Header = () => {
                             transition-all
                             duration-300
                             ${
-                              openSubmenu === index
+                              openSubmenu ===
+                              index
                                 ? "max-h-[500px] opacity-100"
                                 : "max-h-0 opacity-0"
                             }
@@ -858,7 +953,9 @@ const Header = () => {
                                 childIndex
                               ) => {
                                 const childLink =
-                                  getChildLink(child);
+                                  getChildLink(
+                                    child
+                                  );
 
                                 const childActive =
                                   isActiveLink(
@@ -872,27 +969,62 @@ const Header = () => {
                                       childIndex
                                     }
                                   >
-                                    <Link
-                                      to={childLink}
-                                      onClick={
-                                        closeMobileMenu
-                                      }
-                                      className={`
-                                        block
-                                        py-3
-                                        text-sm
-                                        font-medium
-                                        transition
-                                        duration-300
-                                        ${
-                                          childActive
-                                            ? "text-[var(--color-primary-bright)]"
-                                            : "text-white/80 hover:text-white"
+                                    {child.action ===
+                                    "logout" ? (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleChildAction(
+                                            child
+                                          )
                                         }
-                                      `}
-                                    >
-                                      {child.label}
-                                    </Link>
+                                        disabled={
+                                          isLoggingOut
+                                        }
+                                        className="
+                                          block
+                                          w-full
+                                          py-3
+                                          text-left
+                                          text-sm
+                                          font-medium
+                                          text-white/80
+                                          transition
+                                          duration-300
+                                          hover:text-white
+                                          disabled:cursor-not-allowed
+                                          disabled:opacity-50
+                                        "
+                                      >
+                                        {isLoggingOut
+                                          ? "Logging out..."
+                                          : child.label}
+                                      </button>
+                                    ) : (
+                                      <Link
+                                        to={childLink}
+                                        onClick={
+                                          closeMobileMenu
+                                        }
+                                        className={`
+                                          block
+                                          py-3
+                                          text-sm
+                                          font-medium
+                                          transition
+                                          duration-300
+                                          ${
+                                            childActive
+                                              ? "text-[var(--color-primary-bright)]"
+                                              : "text-white/80 hover:text-white"
+                                          }
+                                        `}
+                                      >
+                                        {
+                                          child.label
+                                        }
+                                      </Link>
+                                    )}
                                   </li>
                                 );
                               }
@@ -903,8 +1035,12 @@ const Header = () => {
                     ) : (
                       /* Mobile Normal Link */
                       <Link
-                        to={item.link || "#"}
-                        onClick={closeMobileMenu}
+                        to={
+                          item.link || "#"
+                        }
+                        onClick={
+                          closeMobileMenu
+                        }
                         className={`
                           flex
                           w-full
@@ -931,7 +1067,6 @@ const Header = () => {
 
             {/* =================================================
                 MOBILE DONATE BUTTON
-                Full-width button inside menu
             ================================================= */}
             <Link
               to="/donation"

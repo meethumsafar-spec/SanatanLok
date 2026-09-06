@@ -60,33 +60,58 @@ function Healthcare() {
 
       <main className="bg-[var(--color-blue-bg)]">
 
-        {/* Hero */}
-        <section className="relative h-[550px] overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80"
-            alt="Healthcare"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+       {/* ================= HERO ================= */}
+<section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
+  {/* Background Image */}
+  <img
+    src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=2000&q=90"
+    alt="Healthcare"
+    className="absolute inset-0 h-full w-full object-cover"
+  />
 
-          <div className="absolute inset-0 bg-black/65"></div>
+  {/* Green Gradient Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#063b27]/95 via-[#07552f]/75 to-[#07552f]/30" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 h-full flex flex-col justify-center">
-            <span className="text-[var(--color-primary)] font-bold uppercase tracking-[4px]">
-              Our Program
-            </span>
+  {/* Bhagwa Glow */}
+  <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#E87518]/15 blur-3xl" />
 
-            <h1 className="text-5xl md:text-7xl font-black text-white mt-4 leading-tight">
-              Healthcare <br />
-              Initiative
-            </h1>
+  {/* Content */}
+  <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <div className="max-w-2xl text-left">
 
-            <p className="text-gray-200 mt-8 max-w-2xl text-lg leading-8">
-              Ensuring accessible, affordable, and quality healthcare for every
-              individual through medical camps, awareness programs, emergency
-              assistance, and community health initiatives.
-            </p>
-          </div>
-        </section>
+      {/* Small Label */}
+      <div className="mb-2 flex items-center gap-2">
+        <span className="h-[2px] w-8 bg-[#E87518]" />
+
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
+          Our Program
+        </span>
+      </div>
+
+      {/* Heading */}
+      <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+        Healthcare{" "}
+        <span className="text-[#E87518]">
+          Initiative
+        </span>
+      </h1>
+
+      {/* Description */}
+      <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+        Ensuring accessible, affordable, and quality healthcare for every
+        individual through medical camps, awareness programs, emergency
+        assistance, and community health initiatives.
+      </p>
+
+      {/* Bhagwa Accent */}
+      <div className="mt-5 flex items-center gap-2">
+        <span className="h-[3px] w-12 rounded-full bg-[#E87518]" />
+        <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
+      </div>
+
+    </div>
+  </div>
+</section>
 
         {/* About */}
         <section className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">

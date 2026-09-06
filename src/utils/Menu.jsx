@@ -14,7 +14,7 @@ const navItems = [
       { label: "Education", link: "/programs/education" },
       { label: "Healthcare", link: "/programs/healthcare" },
       { label: "Women Empowerment", link: "/programs/women-empowerment" },
-      { label: "Gav Seva", link: "/programs/gau-seva" },
+      { label: "Gau Seva", link: "/programs/gau-seva" },
     ],
   },
   {

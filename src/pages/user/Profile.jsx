@@ -27,7 +27,7 @@ function Profile() {
   const [error, setError] = useState("");
 
   useLayoutEffect(()=>{
-    if(!accessToken && !user.role === "user") navigate("/");
+    if(!accessToken && !user?.role === "user") navigate("/");
   },[accessToken])
 
   // =========================================================
@@ -261,7 +261,7 @@ function Profile() {
 
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-primary)]/15 border border-[var(--color-primary)]/20 text-[var(--color-primary-bright)] text-xs font-semibold">
                       <FaUserShield />
-                      {profile.role || "User"}
+                      {profile.role === "user" ? "Member" : profile.role || "User"}
                     </span>
 
                   </div>
@@ -348,7 +348,7 @@ function Profile() {
 
                   <InfoItem
                     label="Account Role"
-                    value={profile.role || "user"}
+                    value={profile.role === "user" ? "Member" : profile.role || "User"}
                     capitalize
                   />
 
@@ -450,7 +450,7 @@ function Profile() {
                       </p>
 
                       <p className="text-xs text-gray-500 mt-0.5 capitalize">
-                        {profile.role || "user"} account
+                        {profile.role === "user" ? "Member" : profile.role || "User"} account
                       </p>
                     </div>
 

@@ -160,7 +160,7 @@ function LegalDoc() {
 
         setError(
           response.data?.message ||
-            "Unable to load legal documents."
+          "Unable to load legal documents."
         );
       }
 
@@ -174,7 +174,7 @@ function LegalDoc() {
 
       setError(
         err?.response?.data?.message ||
-          "Unable to load legal documents. Please try again."
+        "Unable to load legal documents. Please try again."
       );
 
     } finally {
@@ -216,39 +216,60 @@ function LegalDoc() {
 
 
       {/* =====================================================
-          Hero
-      ====================================================== */}
-      <section className="relative bg-gradient-to-r from-[#0c4b2f] to-[#163f73] py-24 overflow-hidden">
+    Hero
+====================================================== */}
+      <section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_45%)]" />
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=2000&q=90')",
+          }}
+        />
 
-        <div className="relative max-w-7xl mx-auto px-5 text-center text-white">
+        {/* Green Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#063b27]/95 via-[#07552f]/80 to-[#07552f]/35" />
 
-          <span className="inline-block px-5 py-2 rounded-full bg-[var(--color-primary)] font-semibold tracking-wider">
-            LEGAL DOCUMENTS
-          </span>
+        {/* Bhagwa Glow */}
+        <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#E87518]/15 blur-3xl" />
 
-          <h1 className="text-4xl md:text-5xl font-extrabold mt-6">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="max-w-2xl text-left">
 
-            SF Legal{" "}
+            {/* Small Label */}
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-[2px] w-8 bg-[#E87518]" />
 
-            <span className="text-[var(--color-primary-2)]">
-              Documents
-            </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
+                Legal Documents
+              </span>
+            </div>
 
-          </h1>
+            {/* Heading */}
+            <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+              SF Legal{" "}
+              <span className="text-[#E87518]">
+                Documents
+              </span>
+            </h1>
 
-          <p className="mt-6 max-w-3xl mx-auto text-lg text-gray-200 leading-8">
+            {/* Description */}
+            <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+              Transparency is one of our core values. Browse and download our
+              registration certificates, statutory approvals, tax exemption
+              certificates, and other important legal documents.
+            </p>
 
-            Transparency is one of our core values. Browse and
-            download our registration certificates, statutory
-            approvals, tax exemption certificates, and other
-            legal documents.
+            {/* Bhagwa Accent */}
+            <div className="mt-5 flex items-center gap-2">
+              <span className="h-[3px] w-12 rounded-full bg-[#E87518]" />
+              <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
+            </div>
 
-          </p>
-
+          </div>
         </div>
-
       </section>
 
 
@@ -406,7 +427,7 @@ function LegalDoc() {
                           {doc.title ||
                             doc.fileName ||
                             formatCategory(doc.tag) +
-                              " Document"}
+                            " Document"}
 
                         </h3>
 
@@ -419,7 +440,7 @@ function LegalDoc() {
                           <span>
                             {formatDate(
                               doc.publishedAt ||
-                                doc.createdAt
+                              doc.createdAt
                             )}
                           </span>
 

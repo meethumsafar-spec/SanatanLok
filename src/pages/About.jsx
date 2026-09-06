@@ -66,35 +66,68 @@ function About() {
       <Header />
 
       <main>
-        {/* Hero */}
-        <section className="relative bg-[var(--color-nav)] text-white py-28 overflow-hidden">
-          <div className="absolute w-96 h-96 rounded-full bg-[var(--color-primary)] opacity-20 -top-20 -left-20 blur-3xl"></div>
+{/* ================= HERO ================= */}
+<section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
 
-          <div className="absolute w-80 h-80 rounded-full bg-[var(--color-accent)] opacity-20 bottom-0 right-0 blur-3xl"></div>
+  {/* Unsplash Background */}
+  <div
+    className="absolute inset-0 bg-cover bg-bottom"
+    style={{
+      backgroundImage:
+        "url('https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=2000&q=90')",
+    }}
+  />
 
-          <div className="max-w-7xl mx-auto px-5 text-center relative z-10">
-            <span className="inline-block px-4 py-2 rounded-full bg-[var(--color-primary)] text-sm font-semibold">
-              ABOUT SANATANLOK
-            </span>
+  {/* Green Gradient Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#063b27]/95 via-[#07552f]/75 to-[#07552f]/30" />
 
-            <h1 className="text-5xl lg:text-6xl font-black mt-6 leading-tight">
-              Preserving
-              <span className="text-[var(--color-primary-2)]">
-                {" "}
-                Sanatan Values
-              </span>
-              <br />
-              Through Selfless Service
-            </h1>
+  {/* Subtle Green Glow */}
+  <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#07552f]/40 blur-3xl" />
 
-            <p className="max-w-3xl mx-auto mt-6 text-gray-200 leading-8 text-lg">
-              We are committed to preserving India's spiritual heritage while
-              serving society through education, healthcare, environmental
-              initiatives, Gau Seva, humanitarian relief and community
-              development.
-            </p>
-          </div>
-        </section>
+  {/* Bhagwa Glow */}
+  <div className="absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-[#E87518]/15 blur-3xl" />
+
+  {/* Content */}
+  <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <div className="max-w-2xl text-left">
+
+      {/* Section Label */}
+      <div className="mb-2 flex items-center gap-2">
+        <span className="h-[2px] w-8 bg-[#E87518]" />
+
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
+          About SanatanLok
+        </span>
+      </div>
+
+      {/* Heading */}
+      <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+        Preserving{" "}
+        <span className="text-[#E87518]">
+          Sanatan Values
+        </span>
+        <br />
+        <span className="text-white">
+          Through Selfless Service
+        </span>
+      </h1>
+
+      {/* Description */}
+      <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+        We are committed to preserving India's spiritual heritage while
+        serving society through education, healthcare, environmental
+        initiatives, Gau Seva, humanitarian relief and community development.
+      </p>
+
+      {/* Bhagwa Accent */}
+      <div className="mt-5 flex items-center gap-2">
+        <span className="h-[3px] w-12 rounded-full bg-[#E87518]" />
+        <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
+      </div>
+
+    </div>
+  </div>
+</section>
 
         {/* About */}
         <section className="py-24 bg-[var(--color-blue-bg)] border-b border-gray-200">

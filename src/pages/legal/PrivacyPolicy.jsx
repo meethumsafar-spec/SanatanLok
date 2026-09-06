@@ -15,26 +15,62 @@ function PrivacyPolicy() {
         <>
             <Header />
 
-            {/* Hero */}
-            <section className="relative bg-[var(--color-blue-bg)] overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-nav)] to-[var(--color-accent)] opacity-95"></div>
+        
+{/* ================= HERO ================= */}
+<section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
 
-                <div className="relative max-w-7xl mx-auto px-5 py-24 text-center text-white">
-                    <span className="inline-block px-5 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm uppercase tracking-[3px]">
-                        Privacy & Security
-                    </span>
+  {/* Background Image */}
+  <div
+    className="absolute inset-0 bg-cover bg-center"
+    style={{
+      backgroundImage:
+        "url('/assets/images/privacy-hero.jpg')",
+    }}
+  />
 
-                    <h1 className="text-5xl lg:text-6xl font-extrabold mt-6">
-                        Privacy Policy
-                    </h1>
+  {/* Clean Dark Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/80 to-[#0F172A]/50" />
 
-                    <p className="max-w-3xl mx-auto mt-6 text-lg leading-8 text-gray-200">
-                        Your privacy is important to us. This Privacy Policy explains how
-                        Sanatanlok Kalyan Foundation collects, uses, protects, and manages
-                        your personal information.
-                    </p>
-                </div>
-            </section>
+  {/* Content */}
+  <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
+    <div className="max-w-2xl text-left">
+
+      {/* Small Label */}
+      <div className="mb-2 flex items-center gap-2">
+        <span className="h-[2px] w-8 bg-[var(--color-primary)]" />
+
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-primary-2)]">
+          Privacy & Security
+        </span>
+      </div>
+
+      {/* Heading */}
+      <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+        Privacy{" "}
+        <span className="text-[var(--color-primary)]">
+          Policy
+        </span>
+      </h1>
+
+      {/* Description */}
+      <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+        Your privacy is important to us. This Privacy Policy explains how
+        Sanatanlok Kalyan Foundation collects, uses, protects, and manages
+        your personal information.
+      </p>
+
+      {/* Accent */}
+      <div className="mt-5 flex items-center gap-2">
+        <span className="h-[3px] w-10 rounded-full bg-[var(--color-primary)]" />
+        <span className="h-[3px] w-3 rounded-full bg-[var(--color-primary-2)]" />
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
 
             {/* Content */}
             <section className="bg-[#f8fafc] py-20">
@@ -236,7 +272,7 @@ function PrivacyPolicy() {
                                             </h4>
 
                                             <p className="mt-3 text-white/80">
-                                                info@sanatanlok.org
+                                                help@sanatanlokkalyanfoundation.org
                                             </p>
 
                                         </div>
@@ -248,7 +284,7 @@ function PrivacyPolicy() {
                                             </h4>
 
                                             <p className="mt-3 text-white/80">
-                                                +91 XXXXX XXXXX
+                                                +91 97177 10065
                                             </p>
 
                                         </div>
@@ -260,7 +296,11 @@ function PrivacyPolicy() {
                                             </h4>
 
                                             <p className="mt-3 text-white/80">
-                                                Sanatanlok Kalyan Foundation
+                                                05th-OC526, Plot No. GH-1,
+                                                <br />
+                                                Gaur City Center, Sector-4,
+                                                <br />
+                                                Noida, Uttar Pradesh 201301
                                             </p>
 
                                         </div>

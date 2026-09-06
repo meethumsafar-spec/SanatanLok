@@ -61,7 +61,7 @@ function ContactUs() {
 
       alert(
         error?.response?.data?.message ||
-          "Something went wrong. Please try again."
+        "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
@@ -73,27 +73,56 @@ function ContactUs() {
       <Header />
 
       {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#0c4b2f] to-[#163f73] py-16 sm:py-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_45%)]" />
+      <section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
 
-        <div className="relative mx-auto max-w-7xl px-5 text-center text-white">
-          <span className="inline-block rounded-full bg-[var(--color-primary)] px-4 py-1.5 text-xs font-semibold tracking-wider">
-            CONTACT US
-          </span>
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/assets/images/contact-hero.jpg')",
+          }}
+        />
 
-          <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-            We'd Love To{" "}
-            <span className="text-[var(--color-primary-2)]">
-              Hear From You
-            </span>
-          </h1>
+        {/* Clean Dark Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/80 to-[#0F172A]/50" />
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-gray-200 sm:text-base">
-            Have a question, suggestion, or want to become a volunteer? Get in
-            touch with us and our team will be happy to assist you.
-          </p>
+        {/* Content */}
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="max-w-2xl text-left">
+
+            {/* Small Accent */}
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-[2px] w-8 bg-[var(--color-primary)]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-primary-2)]">
+                Contact Us
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+              We'd Love To{" "}
+              <span className="text-[var(--color-primary)]">
+                Hear From You
+              </span>
+            </h1>
+
+            {/* Description */}
+            <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+              Have a question, suggestion, or want to become a volunteer?
+              Get in touch with our team and we'll be happy to assist you.
+            </p>
+
+            {/* Bottom Accent */}
+            <div className="mt-5 flex items-center gap-2">
+              <span className="h-[3px] w-10 rounded-full bg-[var(--color-primary)]" />
+              <span className="h-[3px] w-3 rounded-full bg-[var(--color-primary-2)]" />
+            </div>
+
+          </div>
         </div>
       </section>
+
 
       {/* ================= CONTACT SECTION ================= */}
       <section className="bg-[var(--color-blue-bg)] py-12 sm:py-16">

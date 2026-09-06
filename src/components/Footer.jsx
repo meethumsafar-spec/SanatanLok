@@ -10,8 +10,8 @@ import {
   FaLinkedin,
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
-// import Logo from "../assets/logo/footer-logo.png";
-import Logo from "../assets/logo/sanatanlok-logo-dark.png";
+import Logo from "../assets/logo/sanatanlok-logo.png";
+// import Logo from "../assets/logo/sanatanlok-logo-dark.png";
 import BottomFooter from "../assets/bottom-footer.jpeg";
 import { Link } from "react-router-dom";
 
@@ -41,24 +41,35 @@ const socialLinks = [
 const Footer = () => {
   return (
     <footer className="bg-[var(--color-dark)] text-white">
-      {/* CTA Section */}
-      <div className="bg-[var(--color-primary)]">
-        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div>
-            <h2 className="text-3xl font-bold mb-3">Together We Can Make a Difference</h2>
+      {/* ================= CTA SECTION ================= */}
+      <section className="bg-[var(--color-primary)]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-7 sm:px-6 sm:py-8 lg:flex-row lg:px-8">
 
-            <p className="max-w-3xl text-white/90 leading-7">
-              Join SanatanLok Foundation in building a stronger society
-              through education, healthcare, cultural preservation, and
-              humanitarian service. Every contribution creates lasting impact.
+          {/* Content */}
+          <div className="max-w-3xl text-center lg:text-left">
+
+            <h2 className="text-xl font-extrabold leading-tight text-white sm:text-2xl">
+              Together We Can Make a Difference
+            </h2>
+
+            <p className="mt-1.5 max-w-2xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+              Join SanatanLok Foundation in building a stronger society through
+              education, healthcare, cultural preservation, and humanitarian service.
             </p>
+
           </div>
 
-          <Link to="/auth/sign-up" className="flex items-center gap-3 bg-[var(--color-nav)] hover:bg-[var(--color-nav-dark)] px-8 py-4 rounded-full font-semibold transition">
-            <FaHeart /> Become A Member
+          {/* CTA Button */}
+          <Link
+            to="/auth/sign-up"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[var(--color-primary)] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <FaHeart className="text-xs" />
+            <span>Become a Member</span>
           </Link>
+
         </div>
-      </div>
+      </section>
 
       {/* Main Footer */}
       <div
@@ -100,13 +111,13 @@ const Footer = () => {
                 path: "/about"
               }, {
                 label: "Our Programs",
-                path: "/programs"
+                path: "/programs/education"
               }, {
                 label: "Campaigns",
                 path: "/campaigns"
               }, {
                 label: "Contact Us",
-                path: "/contact"
+                path: "/contact-us"
               }].map((item) => (
                 <li key={item.path} className="hover:text-[var(--color-primary)] cursor-pointer transition">➜ <Link to={item.path}>{item.label}</Link></li>
               ))}

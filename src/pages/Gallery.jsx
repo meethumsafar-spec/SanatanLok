@@ -10,21 +10,12 @@ function GallerySkeleton() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="relative overflow-hidden rounded-3xl bg-white p-2 shadow-lg"
+          className="relative overflow-hidden rounded-2xl bg-white p-1.5 shadow-md"
         >
-          <div className="relative rounded-[22px] overflow-hidden bg-gray-200 animate-pulse">
-            <div className="w-full h-72 bg-gray-200" />
+          <div className="relative overflow-hidden rounded-[18px] bg-gray-200">
+            <div className="h-64 w-full animate-pulse bg-gray-200 sm:h-72" />
 
-            <div className="absolute top-4 left-4 w-28 h-7 rounded-full bg-gray-300" />
-          </div>
-
-          <div className="absolute bottom-6 left-6 right-6 flex justify-between items-center">
-            <div>
-              <div className="h-5 w-28 bg-gray-300 rounded animate-pulse" />
-              <div className="h-3 w-40 bg-gray-200 rounded mt-2 animate-pulse" />
-            </div>
-
-            <div className="w-12 h-12 rounded-full bg-gray-300 animate-pulse" />
+            <div className="absolute left-4 top-4 h-6 w-24 animate-pulse rounded-full bg-gray-300" />
           </div>
         </div>
       ))}
@@ -48,7 +39,9 @@ function Gallery() {
         setImages(response.data.data || []);
       } else {
         setImages([]);
-        setError(response.data?.message || "Failed to fetch gallery.");
+        setError(
+          response.data?.message || "Failed to fetch gallery."
+        );
       }
     } catch (err) {
       console.error("Gallery API Error:", err);
@@ -72,134 +65,166 @@ function Gallery() {
     <>
       <Header />
 
-      <section className="relative py-20 bg-gradient-to-b from-orange-50 via-white to-white overflow-hidden">
-        {/* Background */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-orange-300/20 rounded-full blur-[120px]" />
+      {/* ================= GALLERY SECTION ================= */}
+      <section className="relative overflow-hidden bg-[#fffaf5] py-12 sm:py-14 lg:py-16">
 
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-300/20 rounded-full blur-[120px]" />
+        {/* Background Decoration */}
+        <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-[#E87518]/10 blur-[110px]" />
 
-        <div className="relative max-w-7xl mx-auto px-5">
-          {/* Heading */}
-          <div className="text-center mb-16">
-            <span className="inline-block px-5 py-2 rounded-full bg-orange-100 text-[var(--color-primary-2)] font-semibold tracking-wider">
-              PHOTO GALLERY
-            </span>
+        <div className="absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-[#07552f]/10 blur-[110px]" />
 
-            <h2 className="mt-5 text-5xl font-extrabold text-[#0c4b2f]">
-              Our{" "}
-              <span className="text-[var(--color-primary)]">
-                Gallery
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
+          {/* ================= HEADING ================= */}
+          <div className="mb-10 text-left sm:mb-12">
+
+            {/* Small Label */}
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-[2px] w-8 bg-[#E87518]" />
+
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E87518]">
+                Photo Gallery
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h2 className="text-2xl font-extrabold leading-tight text-[#07552f] sm:text-3xl lg:text-4xl">
+              Moments of{" "}
+              <span className="text-[#E87518]">
+                Seva &amp; Service
               </span>
             </h2>
 
-            <p className="mt-5 text-lg text-gray-600 max-w-2xl mx-auto">
+            {/* Description */}
+            <p className="mt-3 max-w-2xl text-xs leading-5 text-gray-600 sm:text-sm sm:leading-6">
               A glimpse into our spiritual gatherings, seva initiatives,
-              awareness campaigns, and memorable moments.
+              awareness campaigns, community programs, and memorable moments
+              from our journey.
             </p>
 
-            <div className="mt-6 flex justify-center">
-              <div className="w-28 h-1.5 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)]" />
+            {/* Bhagwa Accent */}
+            <div className="mt-4 flex items-center gap-2">
+              <span className="h-[3px] w-10 rounded-full bg-[#E87518]" />
+              <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
             </div>
           </div>
 
-          {/* Loading */}
+          {/* ================= LOADING ================= */}
           {loading && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <GallerySkeleton />
             </div>
           )}
 
-          {/* Error */}
+          {/* ================= ERROR ================= */}
           {!loading && error && (
-            <div className="min-h-[300px] flex flex-col items-center justify-center text-center">
-              <div className="w-16 h-16 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-2xl mb-4">
+            <div className="flex min-h-[280px] flex-col items-center justify-center text-center">
+
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-xl font-bold text-red-500">
                 !
               </div>
 
-              <h3 className="text-xl font-bold text-gray-800">
+              <h3 className="text-lg font-bold text-gray-800">
                 Unable to Load Gallery
               </h3>
 
-              <p className="mt-2 text-gray-500 max-w-md">
+              <p className="mt-2 max-w-md text-sm text-gray-500">
                 {error}
               </p>
 
               <button
                 onClick={fetchGallery}
-                className="mt-6 px-6 py-3 rounded-full bg-[var(--color-primary)] text-white font-semibold hover:bg-[var(--color-primary-dark)] transition"
+                className="mt-5 rounded-lg bg-[#07552f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#063b27]"
               >
                 Try Again
               </button>
             </div>
           )}
 
-          {/* Empty */}
+          {/* ================= EMPTY ================= */}
           {!loading && !error && images.length === 0 && (
-            <div className="min-h-[300px] flex items-center justify-center">
+            <div className="flex min-h-[280px] items-center justify-center">
               <div className="text-center">
-                <h3 className="text-2xl font-bold text-gray-700">
+
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#E87518]/10 text-[#E87518]">
+                  <FaExpandAlt />
+                </div>
+
+                <h3 className="text-xl font-bold text-gray-700">
                   No Gallery Images
                 </h3>
 
-                <p className="mt-2 text-gray-500">
+                <p className="mt-2 text-sm text-gray-500">
                   Gallery images will appear here once they are uploaded.
                 </p>
+
               </div>
             </div>
           )}
 
-          {/* Gallery Grid */}
+          {/* ================= GALLERY GRID ================= */}
           {!loading && !error && images.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {images.map((item, index) => (
                 <div
                   key={item._id || index}
-                  className="group relative overflow-hidden rounded-3xl bg-white p-2 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3"
+                  className="group relative overflow-hidden rounded-2xl bg-white p-1.5 shadow-md transition-all duration-500 hover:shadow-xl"
                 >
-                  {/* Gradient Border */}
-                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[var(--color-primary-2)] via-[var(--color-primary)] to-[var(--color-accent)] opacity-0 group-hover:opacity-100 transition duration-500" />
+                  {/* Bhagwa Border */}
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#E87518] via-[#07552f] to-[#E87518] opacity-0 transition duration-500 group-hover:opacity-100" />
 
-                  <div className="relative rounded-[22px] overflow-hidden bg-white">
+                  <div className="relative overflow-hidden rounded-[18px] bg-white">
+
                     {/* Image */}
                     <img
                       src={item.imageUrl}
-                      alt={item.title || `Gallery Image ${index + 1}`}
+                      alt={
+                        item.title ||
+                        `Gallery Image ${index + 1}`
+                      }
                       loading="lazy"
-                      className="w-full h-72 object-cover transition duration-700 group-hover:scale-110"
+                      className="h-64 w-full object-cover transition duration-700 group-hover:scale-105 sm:h-72"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
                     />
 
                     {/* Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-6">
-                      <div className="flex justify-between items-center">
-                        <div>
-                          <h3 className="text-white font-bold text-xl">
-                            {item.title || `Event ${index + 1}`}
+                    <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 opacity-0 transition duration-500 group-hover:opacity-100">
+
+                      <div className="flex items-end justify-between gap-4">
+
+                        <div className="min-w-0">
+                          <h3 className="truncate text-base font-bold text-white">
+                            {item.title ||
+                              `Event ${index + 1}`}
                           </h3>
 
-                          <p className="text-gray-200 text-sm mt-1">
+                          <p className="mt-1 line-clamp-2 text-xs text-white/75">
                             {item.description ||
-                              "Sanatanlok Foundation"}
+                              "SanatanLok Foundation"}
                           </p>
                         </div>
 
-                        <div className="w-12 h-12 shrink-0 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white">
+                        {/* Expand Icon */}
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-[#E87518]/90 text-sm text-white backdrop-blur-md transition duration-300 group-hover:scale-105">
                           <FaExpandAlt />
                         </div>
+
                       </div>
                     </div>
 
-                    {/* Top Badge */}
-                    <div className="absolute top-4 left-4 bg-[#0c4b2f] text-white text-xs px-4 py-2 rounded-full font-semibold shadow-lg">
+                    {/* SanatanLok Label */}
+                    <div className="absolute left-3 top-3 rounded-full bg-[#07552f]/95 px-3 py-1.5 text-[9px] font-bold tracking-wider text-white shadow-md backdrop-blur-sm">
                       SANATANLOK
                     </div>
+
                   </div>
                 </div>
               ))}
             </div>
           )}
+
         </div>
       </section>
 

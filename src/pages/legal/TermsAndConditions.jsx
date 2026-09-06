@@ -7,28 +7,60 @@ function TermsAndConditions() {
         <>
             <Header />
 
-            {/* Hero */}
-            <section className="relative bg-[var(--color-blue-bg)] overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-nav)] to-[var(--color-accent)]"></div>
+           {/* ================= HERO ================= */}
+<section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
 
-                <div className="relative max-w-7xl mx-auto px-5 py-24 text-center text-white">
+  {/* Unsplash Background Image */}
+  <div
+    className="absolute inset-0 bg-cover bg-center"
+    style={{
+      backgroundImage:
+        "url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=2000&q=90')",
+    }}
+  />
 
-                    <span className="inline-block px-5 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm uppercase tracking-[3px]">
-                        Legal Information
-                    </span>
+  {/* Clean Dark Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/80 to-[#0F172A]/50" />
 
-                    <h1 className="text-5xl lg:text-6xl font-extrabold mt-6">
-                        Terms & Conditions
-                    </h1>
+  {/* Content */}
+  <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
 
-                    <p className="max-w-3xl mx-auto mt-6 text-lg leading-8 text-white/80">
-                        Please read these Terms & Conditions carefully before using
-                        Sanatanlok Kalyan Foundation's website, services, membership
-                        programs, and charitable initiatives.
-                    </p>
+    <div className="max-w-2xl text-left">
 
-                </div>
-            </section>
+      {/* Small Label */}
+      <div className="mb-2 flex items-center gap-2">
+        <span className="h-[2px] w-8 bg-[var(--color-primary)]" />
+
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-primary-2)]">
+          Legal Information
+        </span>
+      </div>
+
+      {/* Heading */}
+      <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+        Terms &{" "}
+        <span className="text-[var(--color-primary)]">
+          Conditions
+        </span>
+      </h1>
+
+      {/* Description */}
+      <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+        Please read these Terms & Conditions carefully before using
+        Sanatanlok Kalyan Foundation's website, services, membership
+        programs, and charitable initiatives.
+      </p>
+
+      {/* Accent */}
+      <div className="mt-5 flex items-center gap-2">
+        <span className="h-[3px] w-10 rounded-full bg-[var(--color-primary)]" />
+        <span className="h-[3px] w-3 rounded-full bg-[var(--color-primary-2)]" />
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
             {/* Content */}
             <section className="bg-[#f8fafc] py-20">
@@ -154,50 +186,6 @@ function TermsAndConditions() {
 
                                 </div>
                             ))}
-
-                            {/* Contact */}
-
-                            <div className="rounded-3xl overflow-hidden bg-gradient-to-r from-[var(--color-nav)] to-[var(--color-accent)] text-white">
-
-                                <div className="p-12">
-
-                                    <h2 className="text-4xl font-bold">
-                                        Need Assistance?
-                                    </h2>
-
-                                    <p className="mt-4 text-white/80 leading-8">
-                                        If you have any questions regarding these Terms & Conditions,
-                                        please contact us and our team will be happy to assist you.
-                                    </p>
-
-                                    <div className="grid md:grid-cols-3 gap-6 mt-10">
-
-                                        <div className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                                            <h4 className="font-bold">Email</h4>
-                                            <p className="mt-2 text-white/80">
-                                                info@sanatanlok.org
-                                            </p>
-                                        </div>
-
-                                        <div className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                                            <h4 className="font-bold">Phone</h4>
-                                            <p className="mt-2 text-white/80">
-                                                +91 XXXXX XXXXX
-                                            </p>
-                                        </div>
-
-                                        <div className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                                            <h4 className="font-bold">Office</h4>
-                                            <p className="mt-2 text-white/80">
-                                                Sanatanlok Kalyan Foundation
-                                            </p>
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
 
                         </div>
 

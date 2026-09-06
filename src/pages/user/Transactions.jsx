@@ -25,13 +25,13 @@ function Transactions() {
     const [status, setStatus] = useState("all");
 
     useLayoutEffect(() => {
-        if (!accessToken && !user.role === "user") navigate("/");
+        if (!accessToken && !user?.role === "user") navigate("/");
     }, [accessToken])
 
     // =========================================================
     // STATIC TRANSACTION DATA
     // =========================================================
-    const transactions = [
+    const transactions_ = [
         {
             id: "TXN20260813001",
             amount: 2500,
@@ -87,6 +87,8 @@ function Transactions() {
             campaignTitle: "Education For Every Child",
         },
     ];
+
+    const [transactions, setTransactions] = useState([]);
 
     // =========================================================
     // FILTER TRANSACTIONS

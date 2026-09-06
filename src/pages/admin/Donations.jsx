@@ -22,7 +22,7 @@ function Donations() {
   // =========================================================
   // STATIC DONATION DATA
   // =========================================================
-  const donations = [
+  const donations_ = [
     {
       id: "DON20260814001",
       transactionId: "TXN20260814001",
@@ -243,6 +243,8 @@ function Donations() {
       date: "2026-08-08T18:00:00",
     },
   ];
+
+  const [donations, setDonations] = useState([]);
 
   // =========================================================
   // FILTER DONATIONS
