@@ -10,10 +10,11 @@ import {
   FaLinkedin,
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
-import Logo from "../assets/logo/sanatanlok-logo.png";
+import Logo from "../assets/logo/footer-logo.png";
 // import Logo from "../assets/logo/sanatanlok-logo-dark.png";
 import BottomFooter from "../assets/bottom-footer.jpeg";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const socialLinks = [
   {
@@ -39,6 +40,7 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const { isAuthenticated, user } = useAuth();
   return (
     <footer className="bg-[var(--color-dark)] text-white">
       {/* ================= CTA SECTION ================= */}
@@ -60,13 +62,17 @@ const Footer = () => {
           </div>
 
           {/* CTA Button */}
-          <Link
-            to="/auth/sign-up"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[var(--color-primary)] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <FaHeart className="text-xs" />
-            <span>Become a Member</span>
-          </Link>
+          {
+            isAuthenticated ? null : (
+              <Link
+                to="/auth/sign-up"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[var(--color-primary)] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <FaHeart className="text-xs" />
+                <span>Become a Member</span>
+              </Link>
+            )
+          }
 
         </div>
       </section>

@@ -18,6 +18,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import HeaderInfoSlider from "./HeaderInfoSlider";
 import { useAuth } from "../context/AuthContext";
 import axios from "../utils/axios";
+import Toast from "../utils/Toast";
 
 const Header = () => {
   const {
@@ -276,6 +277,7 @@ const Header = () => {
        * Always clear frontend authentication,
        * even if the API request fails.
        */
+      Toast.success("Logout successfully.");
       clearAuth();
 
       closeMobileMenu();
