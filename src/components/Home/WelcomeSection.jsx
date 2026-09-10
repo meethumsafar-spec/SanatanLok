@@ -38,13 +38,13 @@ const values = [
 
 export default function WelcomeSection() {
     return (
-        <section className="py-20 lg:py-28 bg-[var(--color-blue-bg)]">
+        <section className="py-20 pt-0 lg:py-28 bg-[var(--color-blue-bg)]">
             <div className="max-w-7xl mx-auto px-5">
 
                 {/* ================= HEADING ================= */}
                 <div className="text-center">
 
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-tight">
+                    <h2 className="text-6xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-tight">
                         Welcome to Sanatanlok<br className="hidden sm:block" />
                         Kalyan Foundation
                     </h2>

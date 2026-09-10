@@ -1,6 +1,12 @@
 import React, { useRef } from "react";
-import { FaArrowLeft, FaArrowRight, FaArrowRight as FaArrowRightIcon, FaHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
+
+import {
+    FaArrowRight,
+    FaHeart,
+    FaHandsHelping,
+    FaHandHoldingHeart,
+} from "react-icons/fa";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Scrollbar } from "swiper/modules";
@@ -8,375 +14,737 @@ import { Autoplay, Scrollbar } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/scrollbar";
 
-const emotionalImages = [
-  {
-    image:
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85",
-    title: "Every Child Deserves a Dream",
-    size: "large",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=900&q=85",
-    title: "Hope Begins With Education",
-    size: "small",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=85",
-    title: "Together We Can Help",
-    size: "small",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&w=1000&q=85",
-    title: "Care When It Matters",
-    size: "medium",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=1000&q=85",
-    title: "A Meal Can Bring Hope",
-    size: "medium",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=85",
-    title: "Hands That Serve",
-    size: "small",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85",
-    title: "Building A Better Future",
-    size: "small",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=1000&q=85",
-    title: "Stronger Together",
-    size: "medium",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=85",
-    title: "Kindness Creates Change",
-    size: "small",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1000&q=85",
-    title: "Be Someone's Hope",
-    size: "medium",
-  },
+/* =========================================================
+   IMPACT STORIES
+========================================================= */
+
+const impactStories = [
+    {
+        id: 1,
+        title: "Healthcare for Every Family",
+        description:
+            "Helping families access essential healthcare, medicines, and timely support when they need it most.",
+        image:
+            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85",
+        size: "large",
+    },
+    {
+        id: 2,
+        title: "Hope Through Care",
+        description:
+            "Creating a compassionate environment where people can receive care with dignity and hope.",
+        image:
+            "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=85",
+        size: "medium",
+    },
+    {
+        id: 3,
+        title: "Supporting Children",
+        description:
+            "Supporting children and families with resources that help build a healthier and brighter future.",
+        image:
+            "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85",
+        size: "small",
+    },
+    {
+        id: 4,
+        title: "Care Beyond Treatment",
+        description:
+            "Our work goes beyond treatment by focusing on awareness, prevention, nutrition, and community wellbeing.",
+        image:
+            "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=85",
+        size: "large",
+    },
+    {
+        id: 5,
+        title: "Stronger Communities",
+        description:
+            "Working with communities to create lasting improvements in health, awareness, and quality of life.",
+        image:
+            "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=85",
+        size: "medium",
+    },
+    {
+        id: 7,
+        title: "Health Awareness",
+        description:
+            "Spreading awareness so people can make informed decisions about their health and wellbeing.",
+        image:
+            "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=85",
+        size: "medium",
+    },
+    {
+        id: 8,
+        title: "Serving With Compassion",
+        description:
+            "Our volunteers and supporters come together to make meaningful change in people's lives.",
+        image:
+            "https://images.unsplash.com/photo-1556484687-30636164638b?auto=format&fit=crop&w=1200&q=85",
+        size: "large",
+    },
+    {
+        id: 9,
+        title: "Building Better Futures",
+        description:
+            "Investing in healthier communities today so that future generations can grow with greater opportunities.",
+        image:
+            "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=1200&q=85",
+        size: "small",
+    },
+    {
+        id: 10,
+        title: "Together We Care",
+        description:
+            "Real change happens when people come together with a shared commitment to humanity and service.",
+        image:
+            "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85",
+        size: "medium",
+    },
 ];
 
-function EmotionalImpact() {
-  const swiperRef = useRef(null);
+/* =========================================================
+   IMPACT CARD
+========================================================= */
 
-  return (
-    <section className="relative overflow-hidden bg-[var(--color-blue-bg)]">
-      {/* Decorative Background */}
-      <div className="pointer-events-none absolute left-0 top-40 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
+const ImpactCard = ({ item, mobile = false }) => {
+    /*
+     * Desktop:
+     * Different card heights for masonry design.
+     *
+     * Mobile / Tablet:
+     * Same fixed height for every card.
+     */
+    const desktopSizeClasses = {
+        large: "lg:min-h-[480px]",
+        medium: "lg:min-h-[350px]",
+        small: "lg:min-h-[280px]",
+    };
 
-      <div className="pointer-events-none absolute bottom-20 right-0 h-96 w-96 rounded-full bg-green-100/60 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* Header */}
-        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-14">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-orange-50 px-5 py-2 text-sm font-bold uppercase tracking-wider text-orange-600">
-            <FaHeart />
-            Together We Can Make A Difference
-          </div>
-
-          <h2 className="text-4xl font-black leading-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            Every Life Has a{" "}
-            <span className="text-orange-500">Story</span>
-          </h2>
-
-          <p className="mt-6 text-base leading-8 text-gray-600 sm:text-lg">
-            Behind every donation is a human being, a family, a dream, and a
-            future waiting for a little hope.
-          </p>
-        </div>
-
-        {/* =========================================================
-            MOBILE + TABLET SWIPER
-        ========================================================== */}
-        <div className="relative lg:hidden">
-          {/* Custom Navigation */}
-          <div className="mb-5 flex items-center justify-end gap-2">
-            <button
-              type="button"
-              aria-label="Previous"
-              onClick={() => swiperRef.current?.slidePrev()}
-              className="
-                flex h-10 w-10 items-center justify-center
-                rounded-full
-                border border-gray-200
+    return (
+        <article
+            className={`
+                group relative w-full overflow-hidden
+                rounded-[22px] sm:rounded-[24px]
                 bg-white
-                text-gray-700
-                shadow-md
-                transition-all duration-300
-                hover:border-orange-500
-                hover:bg-orange-500
-                hover:text-white
-                active:scale-95
-                sm:h-11 sm:w-11
-              "
-            >
-              <FaArrowLeft className="text-sm" />
-            </button>
+                shadow-[0_12px_35px_rgba(18,43,80,0.10)]
+                transition-all duration-500
+                hover:-translate-y-1
+                hover:shadow-[0_20px_45px_rgba(18,43,80,0.16)]
 
-            <button
-              type="button"
-              aria-label="Next"
-              onClick={() => swiperRef.current?.slideNext()}
-              className="
-                flex h-10 w-10 items-center justify-center
-                rounded-full
-                border border-gray-200
-                bg-white
-                text-gray-700
-                shadow-md
-                transition-all duration-300
-                hover:border-orange-500
-                hover:bg-orange-500
-                hover:text-white
-                active:scale-95
-                sm:h-11 sm:w-11
-              "
-            >
-              <FaArrowRight className="text-sm" />
-            </button>
-          </div>
-
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            modules={[Autoplay, Scrollbar]}
-            loop={true}
-            speed={700}
-            autoplay={{
-              delay: 2500,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            scrollbar={{
-              draggable: true,
-              hide: false,
-            }}
-            spaceBetween={16}
-            slidesPerView={1.08}
-            breakpoints={{
-              480: {
-                slidesPerView: 1.3,
-                spaceBetween: 16,
-              },
-              640: {
-                slidesPerView: 1.75,
-                spaceBetween: 18,
-              },
-              768: {
-                slidesPerView: 2.1,
-                spaceBetween: 20,
-              },
-              900: {
-                slidesPerView: 2.4,
-                spaceBetween: 20,
-              },
-            }}
-            className="emotional-impact-swiper !pb-8"
-          >
-            {emotionalImages.map((item, index) => (
-              <SwiperSlide key={index}>
-                <div
-                  className="
-                    group relative mb-2
-                    overflow-hidden rounded-[1.75rem]
-                    shadow-lg
-                  "
-                >
-                  {/* Image */}
-                  <div className="relative h-[350px] sm:h-[370px] md:h-[390px]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      className="
-                        absolute inset-0
-                        h-full w-full
-                        object-cover
-                        transition-transform duration-700
-                        group-hover:scale-110
-                      "
-                    />
-
-                    {/* Gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-orange-600/0 transition-all duration-500 group-hover:bg-orange-600/20" />
-
-                    {/* Heart */}
-                    <div
-                      className="
-                        absolute right-5 top-5
-                        flex h-11 w-11
-                        items-center justify-center
-                        rounded-full
-                        bg-white/20
-                        text-white
-                        backdrop-blur-md
-                        transition-all duration-500
-                        group-hover:scale-110
-                        group-hover:bg-orange-500
-                      "
-                    >
-                      <FaHeart />
-                    </div>
-
-                    {/* Text */}
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <h3 className="text-xl font-black text-white sm:text-2xl">
-                        {item.title}
-                      </h3>
-
-                      <div className="mt-3 flex items-center gap-2 text-sm font-bold text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                        Make a Difference
-                        <FaArrowRightIcon className="text-xs" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
-          {/* Mobile Swiper Scrollbar Styling */}
-          <style>
-            {`
-              .emotional-impact-swiper .swiper-scrollbar {
-                bottom: 0 !important;
-                left: 0 !important;
-                width: 100% !important;
-                height: 4px !important;
-                border-radius: 9999px;
-                background: rgba(0, 0, 0, 0.08);
-              }
-
-              .emotional-impact-swiper .swiper-scrollbar-drag {
-                border-radius: 9999px;
-                background: #ff7a00;
-              }
-            `}
-          </style>
-        </div>
-
-        {/* =========================================================
-            DESKTOP MASONRY
-        ========================================================== */}
-        <div className="hidden columns-1 gap-5 sm:columns-2 lg:columns-3 lg:block">
-          {emotionalImages.map((item, index) => (
-            <div
-              key={index}
-              className={`
-                group relative mb-5
-                break-inside-avoid
-                overflow-hidden rounded-[1.75rem]
-                shadow-lg
                 ${
-                  item.size === "large"
-                    ? "min-h-[520px]"
-                    : item.size === "medium"
-                    ? "min-h-[360px]"
-                    : "min-h-[280px]"
+                    mobile
+                        ? `
+                            h-[340px]
+                            min-h-[340px]
+                            max-h-[340px]
+
+                            sm:h-[360px]
+                            sm:min-h-[360px]
+                            sm:max-h-[360px]
+                        `
+                        : `
+                            min-h-[280px]
+                            ${desktopSizeClasses[item.size]}
+                        `
                 }
-              `}
-            >
-              {/* Image */}
-              <img
+            `}
+        >
+            {/* =====================================================
+                IMAGE
+            ===================================================== */}
+
+            <img
                 src={item.image}
                 alt={item.title}
-                loading="lazy"
                 className="
-                  absolute inset-0
-                  h-full w-full
-                  object-cover
-                  transition-transform duration-700
-                  group-hover:scale-110
+                    absolute inset-0
+                    h-full w-full
+                    object-cover
+                    transition-transform duration-700
+                    group-hover:scale-[1.05]
                 "
-              />
+                loading="lazy"
+            />
 
-              {/* Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+            {/* =====================================================
+                DARK GRADIENT
+            ===================================================== */}
 
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-orange-600/0 transition-all duration-500 group-hover:bg-orange-600/20" />
+            <div
+                className="
+                    absolute inset-0
+                    bg-gradient-to-t
+                    from-black/85
+                    via-black/35
+                    to-black/5
+                "
+            />
 
-              {/* Heart */}
-              <div className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:bg-orange-500">
-                <FaHeart />
-              </div>
+            {/* =====================================================
+                HOVER ORANGE OVERLAY
+            ===================================================== */}
 
-              {/* Text */}
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="text-xl font-black text-white sm:text-2xl">
-                  {item.title}
+            <div
+                className="
+                    absolute inset-0
+                    bg-[var(--color-primary)]/0
+                    transition-all duration-500
+                    group-hover:bg-[var(--color-primary)]/15
+                "
+            />
+
+            {/* =====================================================
+                DECORATIVE GLOW
+            ===================================================== */}
+
+            <div
+                className="
+                    pointer-events-none
+                    absolute -right-16 -top-16
+                    h-40 w-40
+                    rounded-full
+                    bg-white/10
+                    blur-3xl
+                    opacity-0
+                    transition-opacity duration-500
+                    group-hover:opacity-100
+                "
+            />
+
+            {/* =====================================================
+                HEART
+            ===================================================== */}
+
+            <div
+                className="
+                    absolute right-4 top-4
+                    z-20
+                    flex h-9 w-9
+                    items-center justify-center
+                    rounded-full
+                    bg-white/90
+                    text-[var(--color-primary)]
+                    shadow-md
+                    transition-all duration-300
+                    group-hover:scale-105
+                "
+            >
+                <FaHeart className="text-sm" />
+            </div>
+
+            {/* =====================================================
+                CONTENT
+            ===================================================== */}
+
+            <div
+                className="
+                    absolute inset-x-0 bottom-0
+                    z-10
+                    p-4
+                    sm:p-5
+                    lg:p-6
+                "
+            >
+                {/* Small Label */}
+                <div
+                    className="
+                        mb-2
+                        flex items-center gap-2
+                        text-[10px]
+                        font-semibold
+                        uppercase
+                        tracking-[0.14em]
+                        text-white/75
+                        sm:text-xs
+                    "
+                >
+                    <FaHandsHelping
+                        className="
+                            text-[var(--color-primary-2)]
+                        "
+                    />
+
+                    <span>Making An Impact</span>
+                </div>
+
+                {/* =================================================
+                    TITLE
+                ================================================= */}
+
+                <h3
+                    className="
+                        max-w-[92%]
+                        text-base
+                        font-semibold
+                        leading-snug
+                        text-white
+                        sm:text-lg
+                        lg:text-xl
+                    "
+                >
+                    {item.title}
                 </h3>
 
-                <div className="mt-3 flex items-center gap-2 text-sm font-bold text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                  Make a Difference
-                  <FaArrowRight className="text-xs" />
+                {/* =================================================
+                    DESCRIPTION
+                ================================================= */}
+
+                <div
+                    className={`
+                        mt-2
+                        max-w-[95%]
+                        transition-all
+                        duration-500
+
+                        ${
+                            mobile
+                                ? `
+                                    translate-y-0
+                                    opacity-100
+                                `
+                                : `
+                                    translate-y-3
+                                    opacity-0
+                                    group-hover:translate-y-0
+                                    group-hover:opacity-100
+                                `
+                        }
+                    `}
+                >
+                    <p
+                        className="
+                            text-xs
+                            leading-5
+                            text-white/85
+                            sm:text-sm
+                            sm:leading-6
+                        "
+                    >
+                        {item.description}
+                    </p>
                 </div>
-              </div>
+
+                {/* =================================================
+                    ACTION
+                ================================================= */}
+
+                <div
+                    className={`
+                        mt-3
+                        transition-all
+                        duration-500
+
+                        ${
+                            mobile
+                                ? `
+                                    translate-y-0
+                                    opacity-100
+                                `
+                                : `
+                                    translate-y-3
+                                    opacity-0
+                                    group-hover:translate-y-0
+                                    group-hover:opacity-100
+                                `
+                        }
+                    `}
+                >
+                    <Link
+                        to="/donate"
+                        className="
+                            inline-flex
+                            items-center
+                            gap-2
+                            text-xs
+                            font-semibold
+                            text-white
+                            transition-all
+                            duration-300
+                            hover:gap-3
+                            sm:text-sm
+                        "
+                    >
+                        Make a Difference
+
+                        <FaArrowRight className="text-[10px]" />
+                    </Link>
+                </div>
             </div>
-          ))}
-        </div>
+        </article>
+    );
+};
 
-        {/* Bottom Message */}
-        <div className="mx-auto mt-16 max-w-4xl text-center">
-          <h3 className="text-3xl font-black leading-tight text-gray-900 sm:text-4xl">
-            You Can Be Part of{" "}
-            <span className="text-orange-500">Their Story.</span>
-          </h3>
+/* =========================================================
+   MAIN COMPONENT
+========================================================= */
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600">
-            A small contribution from you can become something much bigger
-            in someone's life.
-          </p>
+const EmotionalImpact = () => {
+    const swiperRef = useRef(null);
 
-          <Link
-            to="/donation"
+    return (
+        <section
             className="
-              mt-8
-              inline-flex
-              items-center
-              gap-3
-              rounded-full
-              bg-gradient-to-r
-              from-[#ff7a00]
-              to-[#ffad42]
-              px-9
-              py-4
-              font-extrabold
-              text-white
-              shadow-lg
-              transition-all
-              duration-300
-              hover:-translate-y-1
-              hover:shadow-2xl
+                relative
+                overflow-hidden
+                bg-[var(--color-blue-bg)]
+                py-16
+                sm:py-20
+                lg:py-24
             "
-          >
-            <FaHeart />
-            Donate & Make an Impact
-            <FaArrowRight className="text-sm" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
+        >
+            {/* =====================================================
+                BACKGROUND DECORATIONS
+            ===================================================== */}
+
+            <div
+                className="
+                    pointer-events-none
+                    absolute
+                    -left-24
+                    top-20
+                    h-64
+                    w-64
+                    rounded-full
+                    bg-[var(--color-primary)]/10
+                    blur-3xl
+                "
+            />
+
+            <div
+                className="
+                    pointer-events-none
+                    absolute
+                    -right-24
+                    bottom-10
+                    h-72
+                    w-72
+                    rounded-full
+                    bg-[var(--color-primary-2)]/10
+                    blur-3xl
+                "
+            />
+
+            <div
+                className="
+                    pointer-events-none
+                    absolute
+                    left-1/2
+                    top-1/3
+                    h-48
+                    w-48
+                    -translate-x-1/2
+                    rounded-full
+                    bg-white/60
+                    blur-3xl
+                "
+            />
+
+            {/* =====================================================
+                CONTAINER
+            ===================================================== */}
+
+            <div
+                className="
+                    relative
+                    z-10
+                    mx-auto
+                    w-full
+                    max-w-[1400px]
+                    px-4
+                    sm:px-6
+                    lg:px-8
+                "
+            >
+                {/* =================================================
+                    HEADER
+                ================================================= */}
+
+                <div
+                    className="
+                        mx-auto
+                        mb-10
+                        max-w-3xl
+                        text-center
+                        sm:mb-12
+                        lg:mb-14
+                    "
+                >
+                    {/* Hindi Badge */}
+
+                    <div
+                        className="
+                            mb-4
+                            inline-flex
+                            items-center
+                            gap-2
+                            rounded-full
+                            border
+                            border-[var(--color-primary)]/15
+                            bg-white/75
+                            px-4
+                            py-2
+                            text-[10px]
+                            font-semibold
+                            uppercase
+                            tracking-[0.16em]
+                            text-[var(--color-primary)]
+                            shadow-sm
+                            sm:text-xs
+                        "
+                    >
+                        <FaHandHoldingHeart />
+
+                        <span>
+                            सेवा • संस्कार • समर्पण
+                        </span>
+                    </div>
+
+                    {/* Main Heading */}
+
+                    <h2
+                        className="
+                            primary-font
+                            text-3xl
+                            font-semibold
+                            leading-tight
+                            tracking-tight
+                            text-[var(--color-nav)]
+                            sm:text-4xl
+                            lg:text-5xl
+                        "
+                    >
+                        Real People.{" "}
+
+                        <span
+                            className="
+                                text-[var(--color-primary)]
+                            "
+                        >
+                            Real Change.
+                        </span>
+                    </h2>
+
+                    {/* Description */}
+
+                    <p
+                        className="
+                            mx-auto
+                            mt-4
+                            max-w-2xl
+                            text-sm
+                            leading-6
+                            text-[var(--color-text-muted)]
+                            sm:text-base
+                            sm:leading-7
+                        "
+                    >
+                        Behind every initiative is a real person, a real
+                        family, and a real story. Together, we are creating
+                        healthier communities and bringing hope where it is
+                        needed most.
+                    </p>
+                </div>
+
+                {/* =================================================
+                    MOBILE + TABLET SWIPER
+                ================================================= */}
+
+                <div className="lg:hidden">
+                    <div className="relative w-full min-w-0">
+                        <Swiper
+                            ref={swiperRef}
+                            modules={[
+                                Autoplay,
+                                Scrollbar,
+                            ]}
+                            spaceBetween={14}
+                            slidesPerView={1.08}
+                            speed={650}
+                            loop={true}
+                            autoplay={{
+                                delay: 3500,
+                                disableOnInteraction: false,
+                                pauseOnMouseEnter: true,
+                            }}
+                            scrollbar={{
+                                draggable: true,
+                            }}
+                            breakpoints={{
+                                480: {
+                                    slidesPerView: 1.15,
+                                    spaceBetween: 15,
+                                },
+
+                                640: {
+                                    slidesPerView: 1.65,
+                                    spaceBetween: 18,
+                                },
+
+                                768: {
+                                    slidesPerView: 2.05,
+                                    spaceBetween: 18,
+                                },
+
+                                900: {
+                                    slidesPerView: 2.25,
+                                    spaceBetween: 20,
+                                },
+                            }}
+                            className="
+                                !w-full
+                                !overflow-hidden
+                                pb-10
+                            "
+                        >
+                            {impactStories.map((item) => (
+                                <SwiperSlide
+                                    key={item.id}
+                                    className="
+                                        !h-[340px]
+                                        sm:!h-[360px]
+                                    "
+                                >
+                                    <ImpactCard
+                                        item={item}
+                                        mobile={true}
+                                    />
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+                    </div>
+                </div>
+
+                {/* =================================================
+                    DESKTOP MASONRY
+                ================================================= */}
+
+                <div
+                    className="
+                        hidden
+                        gap-5
+                        lg:block
+                        lg:columns-3
+                    "
+                >
+                    {impactStories.map((item) => (
+                        <div
+                            key={item.id}
+                            className="
+                                mb-5
+                                break-inside-avoid
+                            "
+                        >
+                            <ImpactCard item={item} />
+                        </div>
+                    ))}
+                </div>
+
+                {/* =================================================
+                    BOTTOM CTA
+                ================================================= */}
+
+                <div
+                    className="
+                        mx-auto
+                        mt-12
+                        max-w-3xl
+                        text-center
+                        sm:mt-14
+                        lg:mt-16
+                    "
+                >
+                    {/* Icon */}
+
+                    <div
+                        className="
+                            mx-auto
+                            mb-5
+                            flex
+                            h-12
+                            w-12
+                            items-center
+                            justify-center
+                            rounded-full
+                            bg-[var(--color-primary)]/10
+                            text-[var(--color-primary)]
+                        "
+                    >
+                        <FaHandHoldingHeart
+                            className="text-xl"
+                        />
+                    </div>
+
+                    {/* Heading */}
+
+                    <h3
+                        className="
+                            primary-font
+                            text-2xl
+                            font-semibold
+                            leading-tight
+                            text-[var(--color-nav)]
+                            sm:text-3xl
+                            lg:text-4xl
+                        "
+                    >
+                        Be Part of the Change
+                    </h3>
+
+                    {/* Description */}
+
+                    <p
+                        className="
+                            mx-auto
+                            mt-3
+                            max-w-xl
+                            text-sm
+                            leading-6
+                            text-[var(--color-text-muted)]
+                            sm:text-base
+                        "
+                    >
+                        Your support can help someone receive care,
+                        discover hope, and take another step toward
+                        a healthier life.
+                    </p>
+
+                    {/* Donate Button */}
+
+                    <Link
+                        to="/donate"
+                        className="
+                            mt-6
+                            inline-flex
+                            items-center
+                            justify-center
+                            gap-2
+                            rounded-full
+                            bg-[var(--color-primary)]
+                            px-6
+                            py-3
+                            text-sm
+                            font-semibold
+                            text-white
+                            shadow-lg
+                            shadow-[var(--color-primary)]/20
+                            transition-all
+                            duration-300
+                            hover:-translate-y-0.5
+                            hover:bg-[var(--color-primary-dark)]
+                            hover:gap-3
+                            hover:shadow-xl
+                        "
+                    >
+                        Donate & Make an Impact
+
+                        <FaArrowRight
+                            className="text-xs"
+                        />
+                    </Link>
+                </div>
+            </div>
+        </section>
+    );
+};
 
 export default EmotionalImpact;
