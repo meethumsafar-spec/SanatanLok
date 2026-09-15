@@ -9,6 +9,7 @@ import {
   FaBars,
   FaTimes,
   FaLinkedin,
+  FaEnvelope,
 } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 
@@ -19,6 +20,7 @@ import HeaderInfoSlider from "./HeaderInfoSlider";
 import { useAuth } from "../context/AuthContext";
 import axios from "../utils/axios";
 import Toast from "../utils/Toast";
+import { CgFeed } from "react-icons/cg";
 
 const Header = () => {
   const {
@@ -322,6 +324,11 @@ const Header = () => {
       url: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/",
     },
     {
+      name: "LinkedIn Feed",
+      icon: FaLinkedin,
+      url: "https://www.linkedin.com/company/143750955/admin/dashboard/",
+    },
+    {
       name: "YouTube",
       icon: FaYoutube,
       url: "https://www.youtube.com/@SANATANLOKKALYANFOUNDATION",
@@ -349,26 +356,35 @@ const Header = () => {
           "
         >
           {/* Contact Information */}
-          <div className="flex items-center gap-5">
-            <a
-              href="tel:+919717710065"
-              className="
-                hidden
-                items-center
-                gap-2
-                text-sm
-                font-medium
-                transition
-                hover:text-[var(--color-primary-bright)]
-                sm:flex
-              "
-            >
-              <FaPhoneAlt className="text-xs" />
+          <div className="flex items-center gap-4 sm:gap-6">
 
-              <span>
-                +91 97177 10065
-              </span>
+            {/* Support Email — hidden on mobile */}
+            <a
+              href="mailto:support@sanatanlokkalyanfoundation.org"
+              className="hidden items-center gap-2 text-sm font-medium transition hover:text-[var(--color-primary-bright)] sm:flex"
+            >
+              <FaEnvelope className="text-xs" />
+              <span>support@sanatanlokkalyanfoundation.org</span>
             </a>
+
+            {/* Donation Email — hidden on mobile */}
+            <a
+              href="mailto:donate@sanatanlokkalyanfoundation.org"
+              className="hidden items-center gap-2 text-sm font-medium transition hover:text-[var(--color-primary-bright)] md:flex"
+            >
+              <FaEnvelope className="text-xs" />
+              <span>donate@sanatanlokkalyanfoundation.org</span>
+            </a>
+
+            {/* Phone — visible on mobile & desktop */}
+            <a
+              href="tel:+919205021002"
+              className="flex items-center gap-2 text-xs font-medium transition hover:text-[var(--color-primary-bright)] sm:text-sm"
+            >
+              <FaPhoneAlt className="shrink-0 text-xs" />
+              <span>+91 92050 21002</span>
+            </a>
+
           </div>
 
           {/* Social Links */}

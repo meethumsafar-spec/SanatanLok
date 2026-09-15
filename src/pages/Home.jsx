@@ -17,7 +17,7 @@ function Home() {
     {/* <HeroSlider /> */}
     <HeroSlider_1 />
     <Spam />
-    <DonationImpact />
+    {/* <DonationImpact /> */}
     <ActionSection />
     <EmotionalImpact />
     <WelcomeSection />

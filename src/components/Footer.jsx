@@ -34,6 +34,11 @@ const socialLinks = [
     link: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/"
   },
   {
+    icon: FaLinkedin,
+    url: "https://www.linkedin.com/company/143750955/admin/dashboard/",
+    name: "LinkedIn Feed",
+  },
+  {
     icon: FaYoutube,
     link: "https://www.youtube.com/@SANATANLOKKALYANFOUNDATION"
   },
@@ -87,7 +92,7 @@ const Footer = () => {
           backgroundRepeat: "no-repeat",
         }}
       >
-        <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
 
           {/* About */}
           <div>

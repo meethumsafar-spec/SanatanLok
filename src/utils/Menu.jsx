@@ -39,10 +39,10 @@ const navItems = [
   //     { label: "Financial Report", link: "/audit/financial-report" },
   //   ],
   // },
-  {
-    label: "SF Legal Status",
-    link: "/legal",
-  },
+  // {
+  //   label: "SF Legal Status",
+  //   link: "/legal",
+  // },
   {
     label: "Campaigns",
     link: "/campaigns",

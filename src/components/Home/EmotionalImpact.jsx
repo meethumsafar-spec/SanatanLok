@@ -9,10 +9,10 @@ import {
 } from "react-icons/fa";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Scrollbar } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 
 import "swiper/css";
-import "swiper/css/scrollbar";
+import "swiper/css/pagination";
 
 /* =========================================================
    IMPACT STORIES
@@ -107,13 +107,6 @@ const impactStories = [
 ========================================================= */
 
 const ImpactCard = ({ item, mobile = false }) => {
-    /*
-     * Desktop:
-     * Different card heights for masonry design.
-     *
-     * Mobile / Tablet:
-     * Same fixed height for every card.
-     */
     const desktopSizeClasses = {
         large: "lg:min-h-[480px]",
         medium: "lg:min-h-[350px]",
@@ -123,11 +116,16 @@ const ImpactCard = ({ item, mobile = false }) => {
     return (
         <article
             className={`
-                group relative w-full overflow-hidden
-                rounded-[22px] sm:rounded-[24px]
+                group
+                relative
+                w-full
+                overflow-hidden
+                rounded-[22px]
+                sm:rounded-[24px]
                 bg-white
                 shadow-[0_12px_35px_rgba(18,43,80,0.10)]
-                transition-all duration-500
+                transition-all
+                duration-500
                 hover:-translate-y-1
                 hover:shadow-[0_20px_45px_rgba(18,43,80,0.16)]
 
@@ -149,30 +147,30 @@ const ImpactCard = ({ item, mobile = false }) => {
                 }
             `}
         >
-            {/* =====================================================
-                IMAGE
-            ===================================================== */}
+            {/* IMAGE */}
 
             <img
                 src={item.image}
                 alt={item.title}
                 className="
-                    absolute inset-0
-                    h-full w-full
+                    absolute
+                    inset-0
+                    h-full
+                    w-full
                     object-cover
-                    transition-transform duration-700
+                    transition-transform
+                    duration-700
                     group-hover:scale-[1.05]
                 "
                 loading="lazy"
             />
 
-            {/* =====================================================
-                DARK GRADIENT
-            ===================================================== */}
+            {/* DARK GRADIENT */}
 
             <div
                 className="
-                    absolute inset-0
+                    absolute
+                    inset-0
                     bg-gradient-to-t
                     from-black/85
                     via-black/35
@@ -180,65 +178,71 @@ const ImpactCard = ({ item, mobile = false }) => {
                 "
             />
 
-            {/* =====================================================
-                HOVER ORANGE OVERLAY
-            ===================================================== */}
+            {/* HOVER ORANGE OVERLAY */}
 
             <div
                 className="
-                    absolute inset-0
+                    absolute
+                    inset-0
                     bg-[var(--color-primary)]/0
-                    transition-all duration-500
+                    transition-all
+                    duration-500
                     group-hover:bg-[var(--color-primary)]/15
                 "
             />
 
-            {/* =====================================================
-                DECORATIVE GLOW
-            ===================================================== */}
+            {/* DECORATIVE GLOW */}
 
             <div
                 className="
                     pointer-events-none
-                    absolute -right-16 -top-16
-                    h-40 w-40
+                    absolute
+                    -right-16
+                    -top-16
+                    h-40
+                    w-40
                     rounded-full
                     bg-white/10
                     blur-3xl
                     opacity-0
-                    transition-opacity duration-500
+                    transition-opacity
+                    duration-500
                     group-hover:opacity-100
                 "
             />
 
-            {/* =====================================================
-                HEART
-            ===================================================== */}
+            {/* HEART */}
 
             <div
                 className="
-                    absolute right-4 top-4
+                    absolute
+                    right-4
+                    top-4
                     z-20
-                    flex h-9 w-9
-                    items-center justify-center
+                    flex
+                    h-9
+                    w-9
+                    items-center
+                    justify-center
                     rounded-full
                     bg-white/90
                     text-[var(--color-primary)]
                     shadow-md
-                    transition-all duration-300
+                    transition-all
+                    duration-300
                     group-hover:scale-105
                 "
             >
                 <FaHeart className="text-sm" />
             </div>
 
-            {/* =====================================================
-                CONTENT
-            ===================================================== */}
+            {/* CONTENT */}
 
             <div
                 className="
-                    absolute inset-x-0 bottom-0
+                    absolute
+                    inset-x-0
+                    bottom-0
                     z-10
                     p-4
                     sm:p-5
@@ -246,10 +250,13 @@ const ImpactCard = ({ item, mobile = false }) => {
                 "
             >
                 {/* Small Label */}
+
                 <div
                     className="
                         mb-2
-                        flex items-center gap-2
+                        flex
+                        items-center
+                        gap-2
                         text-[10px]
                         font-semibold
                         uppercase
@@ -259,17 +266,13 @@ const ImpactCard = ({ item, mobile = false }) => {
                     "
                 >
                     <FaHandsHelping
-                        className="
-                            text-[var(--color-primary-2)]
-                        "
+                        className="text-[var(--color-primary-2)]"
                     />
 
                     <span>Making An Impact</span>
                 </div>
 
-                {/* =================================================
-                    TITLE
-                ================================================= */}
+                {/* TITLE */}
 
                 <h3
                     className="
@@ -285,9 +288,7 @@ const ImpactCard = ({ item, mobile = false }) => {
                     {item.title}
                 </h3>
 
-                {/* =================================================
-                    DESCRIPTION
-                ================================================= */}
+                {/* DESCRIPTION */}
 
                 <div
                     className={`
@@ -324,9 +325,7 @@ const ImpactCard = ({ item, mobile = false }) => {
                     </p>
                 </div>
 
-                {/* =================================================
-                    ACTION
-                ================================================= */}
+                {/* ACTION */}
 
                 <div
                     className={`
@@ -392,9 +391,7 @@ const EmotionalImpact = () => {
                 lg:py-8
             "
         >
-            {/* =====================================================
-                BACKGROUND DECORATIONS
-            ===================================================== */}
+            {/* BACKGROUND DECORATIONS */}
 
             <div
                 className="
@@ -439,9 +436,7 @@ const EmotionalImpact = () => {
                 "
             />
 
-            {/* =====================================================
-                CONTAINER
-            ===================================================== */}
+            {/* CONTAINER */}
 
             <div
                 className="
@@ -455,9 +450,7 @@ const EmotionalImpact = () => {
                     lg:px-8
                 "
             >
-                {/* =================================================
-                    HEADER
-                ================================================= */}
+                {/* HEADER */}
 
                 <div
                     className="
@@ -515,11 +508,7 @@ const EmotionalImpact = () => {
                     >
                         Real People.{" "}
 
-                        <span
-                            className="
-                                text-[var(--color-primary)]
-                            "
-                        >
+                        <span className="text-[var(--color-primary)]">
                             Real Change.
                         </span>
                     </h2>
@@ -551,24 +540,29 @@ const EmotionalImpact = () => {
 
                 <div className="lg:hidden">
                     <div className="relative w-full min-w-0">
+
                         <Swiper
                             ref={swiperRef}
-                            modules={[
-                                Autoplay,
-                                Scrollbar,
-                            ]}
+                            modules={[Autoplay, Pagination]}
                             spaceBetween={14}
                             slidesPerView={1.08}
                             speed={650}
                             loop={true}
+
+                            /* ================= AUTOPLAY ================= */
+
                             autoplay={{
                                 delay: 3500,
                                 disableOnInteraction: false,
-                                pauseOnMouseEnter: true,
+                                pauseOnMouseEnter: false,
                             }}
-                            scrollbar={{
-                                draggable: true,
+
+                            /* ================= PAGINATION DOTS ================= */
+
+                            pagination={{
+                                clickable: true,
                             }}
+
                             breakpoints={{
                                 480: {
                                     slidesPerView: 1.15,
@@ -590,10 +584,12 @@ const EmotionalImpact = () => {
                                     spaceBetween: 20,
                                 },
                             }}
+
                             className="
                                 !w-full
                                 !overflow-hidden
-                                pb-10
+                                !pb-10
+                                impact-swiper
                             "
                         >
                             {impactStories.map((item) => (
@@ -611,6 +607,7 @@ const EmotionalImpact = () => {
                                 </SwiperSlide>
                             ))}
                         </Swiper>
+
                     </div>
                 </div>
 
@@ -669,9 +666,7 @@ const EmotionalImpact = () => {
                             text-[var(--color-primary)]
                         "
                     >
-                        <FaHandHoldingHeart
-                            className="text-xl"
-                        />
+                        <FaHandHoldingHeart className="text-xl" />
                     </div>
 
                     {/* Heading */}
@@ -737,12 +732,38 @@ const EmotionalImpact = () => {
                     >
                         Donate & Make an Impact
 
-                        <FaArrowRight
-                            className="text-xs"
-                        />
+                        <FaArrowRight className="text-xs" />
                     </Link>
                 </div>
             </div>
+
+            {/* =====================================================
+                PAGINATION DOT CUSTOMIZATION
+            ===================================================== */}
+
+            <style>
+                {`
+                    .impact-swiper .swiper-pagination {
+                        bottom: 0;
+                    }
+
+                    .impact-swiper .swiper-pagination-bullet {
+                        width: 8px;
+                        height: 8px;
+                        margin: 0 4px !important;
+                        opacity: 0.35;
+                        background: var(--color-primary);
+                        transition: all 0.3s ease;
+                    }
+
+                    .impact-swiper .swiper-pagination-bullet-active {
+                        width: 24px;
+                        border-radius: 999px;
+                        opacity: 1;
+                        background: var(--color-primary);
+                    }
+                `}
+            </style>
         </section>
     );
 };

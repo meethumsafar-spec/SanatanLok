@@ -124,10 +124,24 @@ function Education() {
                             nurture responsible citizens who contribute positively to society.
                         </p>
 
-                        <button className="mt-8 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] transition-all duration-300 text-white px-8 py-4 rounded-full font-semibold flex items-center gap-3">
-                            Learn More
-                            <FaArrowRight />
-                        </button>
+                        <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
+                            {/* Primary Action: Donate */}
+                            <Link
+                                to="/donation"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] transition-all duration-300 text-white px-8 py-4 rounded-full font-semibold shadow-lg shadow-[var(--color-primary)]/20 active:scale-[0.98]"
+                            >
+                                Donate Now
+                            </Link>
+
+                            {/* Secondary Action: Learn More */}
+                            <button
+                                type="button"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all duration-300 px-8 py-4 rounded-full font-semibold active:scale-[0.98]"
+                            >
+                                Learn More
+                                <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                            </button>
+                            </div>
                     </div>
 
                     <div>
