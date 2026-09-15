@@ -214,7 +214,7 @@ const Verify = () => {
                 "Email verified successfully."
             );
 
-            navigate(user?.role === "admin" ? "/admin/dashboard" : "/user/dashboard");
+            navigate(user?.role === "admin" ? "/admin/dashboard" : "/user/profile");
 
         } catch (error) {
 

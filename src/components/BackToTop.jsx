@@ -29,7 +29,7 @@ function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top"
       className={`
-        fixed bottom-6 right-6 z-[999]
+        fixed bottom-[6rem] right-[2rem] z-[999]
         w-12 h-12
         rounded-full
         flex items-center justify-center
