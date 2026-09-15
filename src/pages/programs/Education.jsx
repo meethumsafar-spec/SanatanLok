@@ -71,15 +71,6 @@ function Education() {
                 <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                     <div className="max-w-2xl text-left">
 
-                        {/* Small Label */}
-                        <div className="mb-2 flex items-center gap-2">
-                            <span className="h-[2px] w-8 bg-[#E87518]" />
-
-                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
-                                Our Programs
-                            </span>
-                        </div>
-
                         {/* Heading */}
                         <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
                             Education for{" "}
@@ -107,7 +98,7 @@ function Education() {
             </section>
 
             {/* About */}
-            <section className="py-20 bg-[var(--color-blue-bg)] border-b-8 border-[var(--color-primary)]">
+            <section className="py-8 bg-[var(--color-blue-bg)] border-b-8 border-[var(--color-primary)]">
                 <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center">
                     <div>
                         <span className="text-[var(--color-primary)] font-semibold uppercase tracking-wider">
@@ -152,7 +143,7 @@ function Education() {
             </section>
 
             {/* Programs */}
-            <section className="py-20 bg-[var(--color-blue-bg)]">
+            <section className="py-8 bg-[var(--color-blue-bg)]">
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="text-center mb-16">
                         <span className="text-[var(--color-primary)] uppercase font-semibold tracking-wider">
@@ -196,7 +187,7 @@ function Education() {
             </section>
 
             {/* Impact */}
-            <section className="py-20 bg-[var(--color-primary)] text-white">
+            <section className="py-8 bg-[var(--color-primary)] text-white">
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="grid md:grid-cols-4 gap-10 text-center">
                         <div>

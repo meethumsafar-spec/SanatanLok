@@ -36,6 +36,7 @@ import { useDonationPayment } from "../context/DonationPaymentContext";
 // CHANGE THIS IMAGE PATH TO YOUR ACTUAL DONATION HERO IMAGE
 // ============================================================
 import DonationHeroBg from "../assets/donation.png";
+import BankDonationBadge from "../components/BankDonationBadge";
 
 function Donation() {
   const navigate = useNavigate();
@@ -313,7 +314,7 @@ function Donation() {
   return (
     <>
       <Header />
-
+      <BankDonationBadge />
       <main className="bg-black">
 
         {/* =====================================================

@@ -80,73 +80,60 @@ function GavSeva() {
         {/* =====================================================
             SECTION 1 - HERO
         ====================================================== */}
-        <section className="relative overflow-hidden bg-[#f7f3e9]">
+<section className="relative overflow-hidden bg-[#f7f3e9]">
+  {/* Background Image */}
+  <div className="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1751454552614-e9562783dcf1?auto=format&fit=crop&w=1800&q=90"
+      alt="Gau Seva"
+      className="h-full w-full object-cover"
+    />
 
-          {/* Background Image */}
-          <div className="absolute inset-0">
-            <img
-              src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1800&q=90"
-              alt="Gau Seva"
-              className="h-full w-full object-cover"
-            />
+    {/* More Transparent Overlay */}
+    <div className="absolute inset-0 bg-gradient-to-r from-[#f7f3e9]/90 via-[#f7f3e9]/65 to-[#f7f3e9]/10" />
+  </div>
 
-            <div className="absolute inset-0 bg-gradient-to-r from-[#f7f3e9] via-[#f7f3e9]/95 to-[#f7f3e9]/20" />
-          </div>
+  {/* Content */}
+  <div className="relative z-10 mx-auto flex min-h-[430px] max-w-7xl items-center px-6 py-12 lg:px-8 lg:py-14">
+    <div className="max-w-xl">
 
-          <div className="relative z-10 mx-auto flex min-h-[570px] max-w-7xl items-center px-6 py-16 lg:px-8">
+      {/* Heading */}
+      <h1 className="mb-5 text-3xl font-extrabold leading-[1.1] text-[#0c4b2f] sm:text-4xl md:text-5xl lg:text-[52px]">
+        Serving Cows With
+        <span className="block text-[#f26c0c]">
+          Compassion & Care
+        </span>
+      </h1>
 
-            <div className="max-w-2xl">
+      {/* Description */}
+      <p className="mb-7 max-w-lg text-sm leading-6 text-gray-600 sm:text-base md:text-lg">
+        Gau Seva is an expression of compassion, responsibility and
+        service. Through dedicated care, rescue and protection, we
+        work towards creating a safer and more dignified life for
+        every cow.
+      </p>
 
-              {/* Label */}
-              <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#0c4b2f]/10 bg-white/80 px-5 py-2.5 shadow-sm backdrop-blur-sm">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0c4b2f] text-xs text-white">
-                  <FaPaw />
-                </span>
+      {/* Button */}
+      <div className="flex flex-wrap gap-4">
+        <button
+          onClick={() => navigate("/donation")}
+          className="group flex items-center gap-3 rounded-xl bg-[#f26c0c] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#de6206] sm:px-7 sm:py-3.5 sm:text-base"
+        >
+          Support Gau Seva
 
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#0c4b2f]">
-                  Gau Seva
-                </span>
-              </div>
+          <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1.5" />
+        </button>
+      </div>
 
-              {/* Heading */}
-              <h1 className="mb-6 text-4xl font-extrabold leading-[1.08] text-[#0c4b2f] md:text-5xl lg:text-6xl">
-                Serving Cows With
-                <span className="block text-[#f26c0c]">
-                  Compassion & Care
-                </span>
-              </h1>
-
-              <p className="mb-8 max-w-xl text-base leading-7 text-gray-600 md:text-lg">
-                Gau Seva is an expression of compassion, responsibility and
-                service. Through dedicated care, rescue and protection, we
-                work towards creating a safer and more dignified life for
-                every cow.
-              </p>
-
-              {/* Buttons */}
-              <div className="flex flex-wrap gap-4">
-
-                <button onClick={() => navigate("/donation")} className="group flex items-center gap-3 rounded-xl bg-[#f26c0c] px-7 py-3.5 font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#de6206]">
-                  Support Gau Seva
-
-                  <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1.5" />
-                </button>
-
-                <button onClick={() => navigate("/gallery")}  className="rounded-xl border-2 border-[#0c4b2f] bg-white/80 px-7 py-3.5 font-bold text-[#0c4b2f] backdrop-blur-sm transition-all duration-300 hover:bg-[#0c4b2f] hover:text-white">
-                  Learn About Our Seva
-                </button>
-
-              </div>
-
-            </div>
-          </div>
-        </section>
+    </div>
+  </div>
+</section>
 
 
         {/* =====================================================
             SECTION 2 - ABOUT GAU SEVA
         ====================================================== */}
-        <section className="bg-white py-20 lg:py-28">
+        <section className="bg-white py-8 lg:py-8">
 
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
@@ -192,10 +179,6 @@ function GavSeva() {
               {/* Content */}
               <div>
 
-                <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#f26c0c]">
-                  Our Purpose
-                </span>
-
                 <h2 className="mt-4 mb-6 text-3xl font-extrabold leading-tight text-[#0c4b2f] md:text-4xl lg:text-5xl">
                   A Commitment To
                   <span className="block text-[#f26c0c]">
@@ -208,12 +191,6 @@ function GavSeva() {
                   represents a deeper commitment to compassion, protection and
                   responsible care for animals that have been an important
                   part of our cultural heritage.
-                </p>
-
-                <p className="mb-8 text-base leading-7 text-gray-600">
-                  Our efforts focus on practical care while encouraging
-                  communities to participate in responsible and compassionate
-                  seva.
                 </p>
 
                 {/* Points */}
@@ -250,11 +227,7 @@ function GavSeva() {
         {/* =====================================================
             SECTION 3 - OUR INITIATIVES
         ====================================================== */}
-        <section className="relative overflow-hidden bg-[#f7faf9] py-20 lg:py-28">
-
-          {/* Background decoration */}
-          <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#0c4b2f]/5 blur-3xl" />
-
+        <section className="relative overflow-hidden bg-[#f7faf9] py-6 lg:py-8">
           <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
 
             {/* Header */}
@@ -335,7 +308,7 @@ function GavSeva() {
         {/* =====================================================
             SECTION 4 - IMPACT + CTA
         ====================================================== */}
-        <section className="relative overflow-hidden bg-[#0c4b2f] py-20 lg:py-24">
+        <section className="relative overflow-hidden bg-[#0c4b2f] py-6 lg:py-8">
 
           <div className="absolute inset-0">
             <img
@@ -351,10 +324,6 @@ function GavSeva() {
 
             {/* Header */}
             <div className="mx-auto mb-12 max-w-3xl text-center">
-
-              <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#ff9f43]">
-                Our Impact
-              </span>
 
               <h2 className="mt-4 mb-5 text-3xl font-extrabold text-white md:text-4xl lg:text-5xl">
                 Every Act Of Seva

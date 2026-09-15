@@ -171,9 +171,12 @@ const Footer = () => {
                 </div>
               </div>
 
-              <div className="flex gap-4">
-                <FaEnvelope className="text-[var(--color-primary)] mt-1" />
-                <p>help@sanatanlokkalyanfoundation.org</p>
+              <div className="flex min-w-0 gap-4">
+                <FaEnvelope className="mt-1 shrink-0 text-[var(--color-primary)]" />
+
+                <p className="min-w-0 break-words text-sm leading-6 text-white-600">
+                  help@sanatanlokkalyanfoundation.org
+                </p>
               </div>
 
               {/* Social */}

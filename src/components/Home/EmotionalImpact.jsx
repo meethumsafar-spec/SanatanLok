@@ -25,7 +25,7 @@ const impactStories = [
         description:
             "Helping families access essential healthcare, medicines, and timely support when they need it most.",
         image:
-            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1632661772592-7c6b753fcaed?auto=format&fit=crop&w=1200&q=85",
         size: "large",
     },
     {
@@ -34,7 +34,7 @@ const impactStories = [
         description:
             "Creating a compassionate environment where people can receive care with dignity and hope.",
         image:
-            "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1558261827-d0de98a628e8?auto=format&fit=crop&w=1200&q=85",
         size: "medium",
     },
     {
@@ -52,7 +52,7 @@ const impactStories = [
         description:
             "Our work goes beyond treatment by focusing on awareness, prevention, nutrition, and community wellbeing.",
         image:
-            "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1647541735875-ee07d6dce257?auto=format&fit=crop&w=1200&q=85",
         size: "large",
     },
     {
@@ -61,7 +61,7 @@ const impactStories = [
         description:
             "Working with communities to create lasting improvements in health, awareness, and quality of life.",
         image:
-            "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1708593330411-24d85eff0728?auto=format&fit=crop&w=1200&q=85",
         size: "medium",
     },
     {
@@ -70,7 +70,7 @@ const impactStories = [
         description:
             "Spreading awareness so people can make informed decisions about their health and wellbeing.",
         image:
-            "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1602020234671-15fd6180428d?auto=format&fit=crop&w=1200&q=85",
         size: "medium",
     },
     {
@@ -79,7 +79,7 @@ const impactStories = [
         description:
             "Our volunteers and supporters come together to make meaningful change in people's lives.",
         image:
-            "https://images.unsplash.com/photo-1556484687-30636164638b?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1686797366685-6420f4bd9c2f?auto=format&fit=crop&w=1200&q=85",
         size: "large",
     },
     {
@@ -88,7 +88,7 @@ const impactStories = [
         description:
             "Investing in healthier communities today so that future generations can grow with greater opportunities.",
         image:
-            "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1624641224842-dffb493f6801?auto=format&fit=crop&w=1200&q=85",
         size: "small",
     },
     {
@@ -97,7 +97,7 @@ const impactStories = [
         description:
             "Real change happens when people come together with a shared commitment to humanity and service.",
         image:
-            "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85",
+            "https://images.unsplash.com/photo-1784816549134-abe939c0fc9e?auto=format&fit=crop&w=1200&q=85",
         size: "medium",
     },
 ];
@@ -387,9 +387,9 @@ const EmotionalImpact = () => {
                 relative
                 overflow-hidden
                 bg-[var(--color-blue-bg)]
-                py-16
-                sm:py-20
-                lg:py-24
+                py-4
+                sm:py-6
+                lg:py-8
             "
         >
             {/* =====================================================

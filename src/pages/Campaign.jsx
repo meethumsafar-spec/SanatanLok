@@ -179,17 +179,6 @@ function Campaign() {
 
           <div className="max-w-2xl text-left">
 
-            {/* Small Label */}
-            <div className="mb-2 flex items-center gap-2">
-
-              <span className="h-[2px] w-8 bg-[var(--color-primary)]" />
-
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-primary-2)]">
-                Fundraising Campaigns
-              </span>
-
-            </div>
-
             {/* Heading */}
             <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
               Support Our{" "}

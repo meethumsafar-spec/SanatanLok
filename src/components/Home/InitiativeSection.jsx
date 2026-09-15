@@ -40,7 +40,7 @@ const initiatives = [
 
 export default function InitiativeSection() {
   return (
-    <section className="py-24 bg-[#fafafa]">
+    <section className="py-4 bg-[#fafafa]">
       <div className="max-w-7xl mx-auto px-5">
 
         {/* Heading */}

@@ -238,15 +238,6 @@ function LegalDoc() {
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl text-left">
 
-            {/* Small Label */}
-            <div className="mb-2 flex items-center gap-2">
-              <span className="h-[2px] w-8 bg-[#E87518]" />
-
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
-                Legal Documents
-              </span>
-            </div>
-
             {/* Heading */}
             <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
               SF Legal{" "}

@@ -14,7 +14,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 
 function WomenEmpowerment() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const focusAreas = [
     {
       icon: <FaGraduationCap />,
@@ -84,148 +84,135 @@ function WomenEmpowerment() {
             SECTION 1 - HERO
         ========================== */}
         <section className="bg-[#f7faf9] overflow-hidden">
-  <div className="max-w-7xl mx-auto px-6 py-10 lg:py-14">
+          <div className="max-w-7xl mx-auto px-6 py-10 lg:py-14">
 
-    <div className="grid lg:grid-cols-2 min-h-[540px] rounded-[2rem] overflow-hidden shadow-xl">
+            <div className="grid lg:grid-cols-2 min-h-[540px] rounded-[2rem] overflow-hidden shadow-xl">
 
-      {/* ================= LEFT CONTENT ================= */}
-      <div className="relative flex items-center bg-[#0c4b2f] px-8 py-14 md:px-12 lg:px-16">
+              {/* ================= LEFT CONTENT ================= */}
+              <div className="relative flex items-center bg-[#0c4b2f] px-8 py-14 md:px-12 lg:px-16">
 
-        {/* Decorative Circle */}
-        <div className="absolute -top-20 -left-20 w-56 h-56 rounded-full border-[40px] border-white/5" />
+                {/* Decorative Circle */}
+                <div className="absolute -top-20 -left-20 w-56 h-56 rounded-full border-[40px] border-white/5" />
 
-        <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-[#f26c0c]/10" />
+                <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-[#f26c0c]/10" />
 
-        <div className="relative z-10">
+                <div className="relative z-10">
 
-          {/* Label */}
-          <div className="inline-flex items-center gap-2 mb-6">
-            <span className="w-8 h-[2px] bg-[#f26c0c]" />
+                  {/* Heading */}
+                  <h1 className="text-4xl md:text-5xl lg:text-[3.6rem] font-extrabold text-white leading-[1.08] mb-6">
+                    Empowered Women.
+                    <span className="block text-[#ff9f43] mt-2">
+                      Stronger Communities.
+                    </span>
+                  </h1>
 
-            <span className="text-[#ff9f43] text-xs font-bold uppercase tracking-[0.2em]">
-              Women Empowerment
-            </span>
+                  {/* Description */}
+                  <p className="text-white/70 text-base md:text-lg leading-7 max-w-lg mb-8">
+                    Creating opportunities for women through education, skills,
+                    healthcare and leadership — helping them build confidence,
+                    independence and a brighter future.
+                  </p>
+
+                  {/* Buttons */}
+                  <div className="flex flex-wrap gap-3">
+
+                    <Link to="/donation" className="group bg-[#f26c0c] hover:bg-[#ff7a00] text-white px-6 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:-translate-y-1">
+                      Support Our Mission
+
+                      <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </Link>
+
+                  </div>
+
+                  {/* Small Stats */}
+                  <div className="flex items-center gap-7 mt-10 pt-7 border-t border-white/10">
+
+                    <div>
+                      <p className="text-2xl font-bold text-white">
+                        500+
+                      </p>
+                      <p className="text-xs text-white/50 mt-1">
+                        Women Empowered
+                      </p>
+                    </div>
+
+                    <div className="w-px h-10 bg-white/15" />
+
+                    <div>
+                      <p className="text-2xl font-bold text-white">
+                        100+
+                      </p>
+                      <p className="text-xs text-white/50 mt-1">
+                        Training Programs
+                      </p>
+                    </div>
+
+                    <div className="w-px h-10 bg-white/15" />
+
+                    <div>
+                      <p className="text-2xl font-bold text-white">
+                        50+
+                      </p>
+                      <p className="text-xs text-white/50 mt-1">
+                        Initiatives
+                      </p>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+
+              {/* ================= RIGHT IMAGE ================= */}
+              <div className="relative min-h-[420px] lg:min-h-full group">
+
+                <img
+                  src="https://images.unsplash.com/photo-1660815410156-76006e5fa895?auto=format&fit=crop&w=1200&q=90"
+                  alt="Women empowerment"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+
+                {/* Image Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+
+                {/* Floating Card */}
+                <div className="absolute bottom-7 left-7 right-7 md:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-5 shadow-xl max-w-sm">
+
+                  <div className="flex items-center gap-4">
+
+                    <div className="w-12 h-12 flex-shrink-0 rounded-xl bg-[#f26c0c] flex items-center justify-center text-white text-lg">
+                      <FaUsers />
+                    </div>
+
+                    <div>
+                      <p className="text-[#0c4b2f] font-bold">
+                        Together We Can Make A Difference
+                      </p>
+
+                      <p className="text-gray-500 text-xs mt-1">
+                        Empowering women, strengthening communities.
+                      </p>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                {/* Image Number */}
+                <div className="absolute top-7 right-7 w-12 h-12 rounded-full bg-[#0c4b2f]/90 text-white flex items-center justify-center text-sm font-bold backdrop-blur-sm">
+                  01
+                </div>
+
+              </div>
+
+            </div>
           </div>
-
-          {/* Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-[3.6rem] font-extrabold text-white leading-[1.08] mb-6">
-            Empowered Women.
-            <span className="block text-[#ff9f43] mt-2">
-              Stronger Communities.
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p className="text-white/70 text-base md:text-lg leading-7 max-w-lg mb-8">
-            Creating opportunities for women through education, skills,
-            healthcare and leadership — helping them build confidence,
-            independence and a brighter future.
-          </p>
-
-          {/* Buttons */}
-          <div className="flex flex-wrap gap-3">
-
-            <Link to="/donation" className="group bg-[#f26c0c] hover:bg-[#ff7a00] text-white px-6 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:-translate-y-1">
-              Support Our Mission
-
-              <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1.5" />
-            </Link>
-
-            <button className="border border-white/30 hover:border-white text-white px-6 py-3.5 rounded-xl font-semibold transition-all duration-300 hover:bg-white/10">
-              Learn More
-            </button>
-
-          </div>
-
-          {/* Small Stats */}
-          <div className="flex items-center gap-7 mt-10 pt-7 border-t border-white/10">
-
-            <div>
-              <p className="text-2xl font-bold text-white">
-                500+
-              </p>
-              <p className="text-xs text-white/50 mt-1">
-                Women Empowered
-              </p>
-            </div>
-
-            <div className="w-px h-10 bg-white/15" />
-
-            <div>
-              <p className="text-2xl font-bold text-white">
-                100+
-              </p>
-              <p className="text-xs text-white/50 mt-1">
-                Training Programs
-              </p>
-            </div>
-
-            <div className="w-px h-10 bg-white/15" />
-
-            <div>
-              <p className="text-2xl font-bold text-white">
-                50+
-              </p>
-              <p className="text-xs text-white/50 mt-1">
-                Initiatives
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-      {/* ================= RIGHT IMAGE ================= */}
-      <div className="relative min-h-[420px] lg:min-h-full group">
-
-        <img
-          src="https://images.unsplash.com/photo-1660815410156-76006e5fa895?auto=format&fit=crop&w=1200&q=90"
-          alt="Women empowerment"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-
-        {/* Image Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-        {/* Floating Card */}
-        <div className="absolute bottom-7 left-7 right-7 md:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-5 shadow-xl max-w-sm">
-
-          <div className="flex items-center gap-4">
-
-            <div className="w-12 h-12 flex-shrink-0 rounded-xl bg-[#f26c0c] flex items-center justify-center text-white text-lg">
-              <FaUsers />
-            </div>
-
-            <div>
-              <p className="text-[#0c4b2f] font-bold">
-                Together We Can Make A Difference
-              </p>
-
-              <p className="text-gray-500 text-xs mt-1">
-                Empowering women, strengthening communities.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Image Number */}
-        <div className="absolute top-7 right-7 w-12 h-12 rounded-full bg-[#0c4b2f]/90 text-white flex items-center justify-center text-sm font-bold backdrop-blur-sm">
-          01
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-</section>
+        </section>
 
         {/* =========================
             SECTION 2 - ABOUT
         ========================== */}
-        <section className="py-0 lg:py-28 bg-white">
+        <section className="py-0 lg:py-8 bg-white">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               {/* Image */}
@@ -297,7 +284,7 @@ function WomenEmpowerment() {
                   </div>
                 </div>
 
-                <button onClick={()=>navigate("/donation")} className="bg-[#0c4b2f] hover:bg-[#083b25] text-white px-7 py-3.5 rounded-xl font-semibold flex items-center gap-3 transition-all duration-300">
+                <button onClick={() => navigate("/donation")} className="bg-[#0c4b2f] hover:bg-[#083b25] text-white px-7 py-3.5 rounded-xl font-semibold flex items-center gap-3 transition-all duration-300">
                   Discover Our Work
                   <FaArrowRight />
                 </button>
@@ -309,136 +296,122 @@ function WomenEmpowerment() {
         {/* =========================
             SECTION 3 - FOCUS AREAS
         ========================== */}
-        <section className="relative py-00 lg:py-28 bg-[#f7faf9] overflow-hidden">
-  {/* Decorative Background */}
-  <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0c4b2f]/5 blur-3xl" />
-  <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#f26c0c]/5 blur-3xl" />
+        <section className="relative py-8 lg:py-8 bg-[#f7faf9] overflow-hidden">
+          {/* Decorative Background */}
+          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0c4b2f]/5 blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#f26c0c]/5 blur-3xl" />
 
-  <div className="relative max-w-7xl mx-auto px-6">
+          <div className="relative max-w-7xl mx-auto px-6">
 
-    {/* Section Header */}
-    <div className="max-w-3xl mx-auto text-center mb-16">
+            {/* Section Header */}
+            <div className="max-w-3xl mx-auto text-center mb-16">
 
-      <div className="inline-flex items-center gap-2 bg-[#f26c0c]/10 text-[#f26c0c] px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wider mb-5">
-        <span className="w-2 h-2 rounded-full bg-[#f26c0c]" />
-        Our Focus Areas
-      </div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#0c4b2f] leading-tight mb-5">
+                Creating Opportunities
+                <span className="block text-[#f26c0c]">
+                  That Matter
+                </span>
+              </h2>
 
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#0c4b2f] leading-tight mb-5">
-        Creating Opportunities
-        <span className="block text-[#f26c0c]">
-          That Matter
-        </span>
-      </h2>
-
-      <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-        We work across multiple areas to help women gain knowledge,
-        confidence, skills and opportunities to build a more independent
-        and empowered future.
-      </p>
-    </div>
-
-    {/* Focus Cards */}
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-
-      {focusAreas.map((item, index) => (
-        <div
-          key={index}
-          className={`group relative overflow-hidden bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 ${
-            index === 0 || index === 3
-              ? "lg:col-span-1"
-              : ""
-          }`}
-        >
-
-          {/* Top Image */}
-          <div className="relative h-52 overflow-hidden">
-
-            <img
-              src={
-                item.image ||
-                [
-                  "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85",
-                  "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85",
-                  "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=85",
-                  "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85",
-                  "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85",
-                ][index]
-              }
-              alt={item.title}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-
-            {/* Image Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0c4b2f]/80 via-[#0c4b2f]/10 to-transparent" />
-
-            {/* Number */}
-            <div className="absolute top-5 left-5 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center text-[#0c4b2f] font-extrabold text-sm shadow-lg">
-              {String(index + 1).padStart(2, "0")}
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+                We work across multiple areas to help women gain knowledge,
+                confidence, skills and opportunities to build a more independent
+                and empowered future.
+              </p>
             </div>
 
-            {/* Icon */}
-            <div className="absolute bottom-5 left-5 w-14 h-14 rounded-2xl bg-[#f26c0c] text-white flex items-center justify-center text-xl shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
-              {item.icon}
+            {/* Focus Cards */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+              {focusAreas.map((item, index) => (
+                <div
+                  key={index}
+                  className={`group relative overflow-hidden bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 ${index === 0 || index === 3
+                      ? "lg:col-span-1"
+                      : ""
+                    }`}
+                >
+
+                  {/* Top Image */}
+                  <div className="relative h-52 overflow-hidden">
+
+                    <img
+                      src={
+                        item.image ||
+                        [
+                          "https://images.unsplash.com/flagged/photo-1574098335395-18cf525e45d6?auto=format&fit=crop&w=900&q=85",
+                          "https://images.unsplash.com/photo-1707721690544-781fe6ede937?auto=format&fit=crop&w=900&q=85",
+                          "https://images.unsplash.com/photo-1708513524652-0e1694d7ebdd?auto=format&fit=crop&w=900&q=85",
+                          "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85",
+                          "https://images.unsplash.com/photo-1609252509229-364936a1d1a2?auto=format&fit=crop&w=900&q=85",
+                        ][index]
+                      }
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+
+                    {/* Image Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c4b2f]/80 via-[#0c4b2f]/10 to-transparent" />
+
+                    {/* Number */}
+                    <div className="absolute top-5 left-5 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center text-[#0c4b2f] font-extrabold text-sm shadow-lg">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+
+                    {/* Icon */}
+                    <div className="absolute bottom-5 left-5 w-14 h-14 rounded-2xl bg-[#f26c0c] text-white flex items-center justify-center text-xl shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+                      {item.icon}
+                    </div>
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="p-7">
+
+                    <h3 className="text-2xl font-bold text-[#0c4b2f] mb-3 group-hover:text-[#f26c0c] transition-colors duration-300">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-gray-600 leading-relaxed mb-6">
+                      {item.description}
+                    </p>
+
+                  </div>
+
+                  {/* Bottom Accent */}
+                  <div className="absolute bottom-0 left-0 w-0 h-1.5 bg-[#f26c0c] group-hover:w-full transition-all duration-500" />
+
+                </div>
+              ))}
+
             </div>
+
+            {/* Bottom Message */}
+            <div className="mt-14 bg-[#0c4b2f] rounded-[2rem] p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+
+              <div>
+                <p className="text-[#ff9f43] text-sm font-bold uppercase tracking-wider mb-2">
+                  Together We Can Make A Difference
+                </p>
+
+                <h3 className="text-2xl md:text-3xl font-bold">
+                  Every woman deserves an opportunity to thrive.
+                </h3>
+              </div>
+
+              <Link to="/donation" className="flex-shrink-0 bg-[#f26c0c] hover:bg-[#de6206] px-7 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                Support Women
+                <FaArrowRight />
+              </Link>
+
+            </div>
+
           </div>
-
-          {/* Card Content */}
-          <div className="p-7">
-
-            <h3 className="text-2xl font-bold text-[#0c4b2f] mb-3 group-hover:text-[#f26c0c] transition-colors duration-300">
-              {item.title}
-            </h3>
-
-            <p className="text-gray-600 leading-relaxed mb-6">
-              {item.description}
-            </p>
-
-            {/* Bottom Link */}
-            <button
-              className="inline-flex items-center gap-2 text-[#0c4b2f] font-bold text-sm group-hover:text-[#f26c0c] transition-colors duration-300"
-            >
-              Learn More
-              <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-2" />
-            </button>
-
-          </div>
-
-          {/* Bottom Accent */}
-          <div className="absolute bottom-0 left-0 w-0 h-1.5 bg-[#f26c0c] group-hover:w-full transition-all duration-500" />
-
-        </div>
-      ))}
-
-    </div>
-
-    {/* Bottom Message */}
-    <div className="mt-14 bg-[#0c4b2f] rounded-[2rem] p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
-
-      <div>
-        <p className="text-[#ff9f43] text-sm font-bold uppercase tracking-wider mb-2">
-          Together We Can Make A Difference
-        </p>
-
-        <h3 className="text-2xl md:text-3xl font-bold">
-          Every woman deserves an opportunity to thrive.
-        </h3>
-      </div>
-
-      <Link to="/donation" className="flex-shrink-0 bg-[#f26c0c] hover:bg-[#de6206] px-7 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-lg">
-        Support Women
-        <FaArrowRight />
-      </Link>
-
-    </div>
-
-  </div>
-</section>
+        </section>
 
         {/* =========================
             SECTION 4 - IMPACT
         ========================== */}
-        <section className="relative py-20 lg:py-24 overflow-hidden">
+        <section className="relative py-6 lg:py-8 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=1800&q=85"
             alt="Women community"
@@ -486,7 +459,7 @@ function WomenEmpowerment() {
         {/* =========================
             SECTION 5 - HOW TO HELP
         ========================== */}
-        <section className="py-20 lg:py-28 bg-white">
+        <section className="py-6 lg:py-8 bg-white">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               <div>
@@ -519,7 +492,7 @@ function WomenEmpowerment() {
                   ))}
                 </div>
 
-                <button onClick={()=> navigate("/donation")} className="bg-[#f26c0c] hover:bg-[#de6206] text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                <button onClick={() => navigate("/donation")} className="bg-[#f26c0c] hover:bg-[#de6206] text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-lg">
                   <FaHandsHelping />
                   Donate Now
                   <FaArrowRight />
@@ -538,7 +511,7 @@ function WomenEmpowerment() {
             </div>
           </div>
         </section>
-        
+
       </main>
 
       <Footer />

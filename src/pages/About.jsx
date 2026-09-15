@@ -66,71 +66,62 @@ function About() {
       <Header />
 
       <main>
-{/* ================= HERO ================= */}
-<section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
+        {/* ================= HERO ================= */}
+        <section className="relative overflow-hidden py-10 sm:py-12 lg:py-14">
 
-  {/* Unsplash Background */}
-  <div
-    className="absolute inset-0 bg-cover bg-bottom"
-    style={{
-      backgroundImage:
-        "url('https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=2000&q=90')",
-    }}
-  />
+          {/* Unsplash Background */}
+          <div
+            className="absolute inset-0 bg-cover bg-bottom"
+            style={{
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=2000&q=90')",
+            }}
+          />
 
-  {/* Green Gradient Overlay */}
-  <div className="absolute inset-0 bg-gradient-to-r from-[#063b27]/95 via-[#07552f]/75 to-[#07552f]/30" />
+          {/* Green Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#063b27]/95 via-[#07552f]/75 to-[#07552f]/30" />
 
-  {/* Subtle Green Glow */}
-  <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#07552f]/40 blur-3xl" />
+          {/* Subtle Green Glow */}
+          <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#07552f]/40 blur-3xl" />
 
-  {/* Bhagwa Glow */}
-  <div className="absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-[#E87518]/15 blur-3xl" />
+          {/* Bhagwa Glow */}
+          <div className="absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-[#E87518]/15 blur-3xl" />
 
-  {/* Content */}
-  <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-    <div className="max-w-2xl text-left">
+          {/* Content */}
+          <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="max-w-2xl text-left">
 
-      {/* Section Label */}
-      <div className="mb-2 flex items-center gap-2">
-        <span className="h-[2px] w-8 bg-[#E87518]" />
+              {/* Heading */}
+              <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
+                Preserving{" "}
+                <span className="text-[#E87518]">
+                  Sanatan Values
+                </span>
+                <br />
+                <span className="text-white">
+                  Through Selfless Service
+                </span>
+              </h1>
 
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
-          About SanatanLok
-        </span>
-      </div>
+              {/* Description */}
+              <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+                We are committed to preserving India's spiritual heritage while
+                serving society through education, healthcare, environmental
+                initiatives, Gau Seva, humanitarian relief and community development.
+              </p>
 
-      {/* Heading */}
-      <h1 className="text-2xl font-extrabold leading-[1.15] text-white sm:text-3xl lg:text-4xl">
-        Preserving{" "}
-        <span className="text-[#E87518]">
-          Sanatan Values
-        </span>
-        <br />
-        <span className="text-white">
-          Through Selfless Service
-        </span>
-      </h1>
+              {/* Bhagwa Accent */}
+              <div className="mt-5 flex items-center gap-2">
+                <span className="h-[3px] w-12 rounded-full bg-[#E87518]" />
+                <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
+              </div>
 
-      {/* Description */}
-      <p className="mt-3 max-w-xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
-        We are committed to preserving India's spiritual heritage while
-        serving society through education, healthcare, environmental
-        initiatives, Gau Seva, humanitarian relief and community development.
-      </p>
-
-      {/* Bhagwa Accent */}
-      <div className="mt-5 flex items-center gap-2">
-        <span className="h-[3px] w-12 rounded-full bg-[#E87518]" />
-        <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
-      </div>
-
-    </div>
-  </div>
-</section>
+            </div>
+          </div>
+        </section>
 
         {/* About */}
-        <section className="py-24 bg-[var(--color-blue-bg)] border-b border-gray-200">
+        <section className="py-4 bg-[var(--color-blue-bg)] border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <span className="text-[var(--color-primary)] font-bold tracking-wider">
@@ -188,7 +179,7 @@ function About() {
         </section>
 
         {/* Values */}
-        <section className="py-24 bg-[var(--color-blue-bg)]">
+        <section className="py-4 bg-[var(--color-blue-bg)]">
           <div className="max-w-7xl mx-auto px-5">
             <div className="text-center">
               <span className="text-[var(--color-primary)] font-bold">
@@ -225,7 +216,7 @@ function About() {
 
         {/* ====================== IMPACT ====================== */}
 
-        <section className="relative py-24 overflow-hidden bg-[var(--color-nav)]">
+        <section className="relative py-4 overflow-hidden bg-[var(--color-nav)]">
 
           <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[var(--color-primary)] opacity-10 blur-3xl"></div>
 
@@ -291,7 +282,7 @@ function About() {
 
         {/* ====================== WHY CHOOSE US ====================== */}
 
-        <section className="py-28 bg-[var(--color-blue-bg)]">
+        <section className="py-8 bg-[var(--color-blue-bg)]">
 
           <div className="max-w-7xl mx-auto px-5">
 

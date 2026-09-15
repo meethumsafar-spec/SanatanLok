@@ -78,15 +78,6 @@ function Gallery() {
           {/* ================= HEADING ================= */}
           <div className="mb-10 text-left sm:mb-12">
 
-            {/* Small Label */}
-            <div className="mb-2 flex items-center gap-2">
-              <span className="h-[2px] w-8 bg-[#E87518]" />
-
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E87518]">
-                Photo Gallery
-              </span>
-            </div>
-
             {/* Heading */}
             <h2 className="text-2xl font-extrabold leading-tight text-[#07552f] sm:text-3xl lg:text-4xl">
               Moments of{" "}

@@ -38,16 +38,28 @@ const values = [
 
 export default function WelcomeSection() {
     return (
-        <section className="py-20 pt-0 lg:py-28 bg-[var(--color-blue-bg)]">
+        <section className="py-4 pt-0 lg:py-8 bg-[var(--color-blue-bg)]">
             <div className="max-w-7xl mx-auto px-5">
 
                 {/* ================= HEADING ================= */}
                 <div className="text-center">
 
-                    <h2 className="text-6xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-tight">
-                        Welcome to Sanatanlok<br className="hidden sm:block" />
-                        Kalyan Foundation
-                    </h2>
+                    <h2
+                    className="
+                        text-[28px]
+                        sm:text-4xl
+                        lg:text-5xl
+                        font-extrabold
+                        text-black
+                        leading-[1.15]
+                        tracking-tight
+                        text-balance
+                    "
+                >
+                    Welcome to Sanatanlok
+                    <br className="hidden sm:block" />
+                    Kalyan Foundation
+                </h2>
 
                     {/* Divider */}
                     <div className="flex justify-center items-center mt-5 mb-8 gap-0">

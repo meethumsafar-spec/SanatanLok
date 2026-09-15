@@ -44,7 +44,7 @@ const cards = [
 
 export default function ActionSection() {
   return (
-    <section className="bg-[var(--color-blue-bg)] py-20">
+    <section className="bg-[var(--color-blue-bg)] py-6">
       <div className="max-w-7xl mx-auto px-5">
         {/* Heading */}
 

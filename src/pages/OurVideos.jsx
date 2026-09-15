@@ -115,7 +115,7 @@ function OurVideos() {
 
       setError(
         err?.response?.data?.message ||
-          "Unable to load videos. Please try again."
+        "Unable to load videos. Please try again."
       );
     } finally {
       setLoading(false);
@@ -148,38 +148,29 @@ function OurVideos() {
           {/* ---------------------------------
       Heading
 ---------------------------------- */}
-<div className="mb-10 text-left sm:mb-12">
+          <div className="mb-6 text-left sm:mb-8">
 
-  {/* Small Label */}
-  <div className="mb-2 flex items-center gap-2">
-    <span className="h-[2px] w-8 bg-[#E87518]" />
+            {/* Heading */}
+            <h2 className="text-2xl font-extrabold leading-tight text-[#07552f] sm:text-3xl lg:text-4xl">
+              Our{" "}
+              <span className="text-[#E87518]">
+                Videos
+              </span>
+            </h2>
 
-    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E87518]">
-      Video Gallery
-    </span>
-  </div>
+            {/* Description */}
+            <p className="mt-3 max-w-2xl text-xs leading-5 text-gray-600 sm:text-sm sm:leading-6">
+              Explore inspiring moments from our events, seva activities,
+              cultural programs and spiritual journeys.
+            </p>
 
-  {/* Heading */}
-  <h2 className="text-2xl font-extrabold leading-tight text-[#07552f] sm:text-3xl lg:text-4xl">
-    Our{" "}
-    <span className="text-[#E87518]">
-      Videos
-    </span>
-  </h2>
+            {/* Bhagwa Accent */}
+            <div className="mt-4 flex items-center gap-2">
+              <span className="h-[3px] w-10 rounded-full bg-[#E87518]" />
+              <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
+            </div>
 
-  {/* Description */}
-  <p className="mt-3 max-w-2xl text-xs leading-5 text-gray-600 sm:text-sm sm:leading-6">
-    Explore inspiring moments from our events, seva activities,
-    cultural programs and spiritual journeys.
-  </p>
-
-  {/* Bhagwa Accent */}
-  <div className="mt-4 flex items-center gap-2">
-    <span className="h-[3px] w-10 rounded-full bg-[#E87518]" />
-    <span className="h-[3px] w-3 rounded-full bg-[#F28C28]" />
-  </div>
-
-</div>
+          </div>
 
 
           {/* ---------------------------------

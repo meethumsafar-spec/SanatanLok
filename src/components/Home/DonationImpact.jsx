@@ -10,7 +10,7 @@ import "swiper/css";
 const emotionalImages = [
   {
     image:
-      "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1663126151156-39b72e6b738e?auto=format&fit=crop&w=1200&q=85",
     title: "A Helping Hand Can Change Everything",
     size: "large",
   },
@@ -22,19 +22,19 @@ const emotionalImages = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1592290897024-e3772c2b5cae?auto=format&fit=crop&w=900&q=85",
     title: "Compassion Has No Boundaries",
     size: "small",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/flagged/photo-1577604981316-298e453a19dd?auto=format&fit=crop&w=1000&q=85",
     title: "Together, We Can Lift Others",
     size: "medium",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1680759291364-085b80f197da?auto=format&fit=crop&w=1000&q=85",
     title: "Serving With Heart",
     size: "medium",
   },
@@ -46,13 +46,13 @@ const emotionalImages = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1542527114-3e9725c905cd?auto=format&fit=crop&w=900&q=85",
     title: "Let Every Child Rise",
     size: "small",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1651002098132-fa076d029157?auto=format&fit=crop&w=1000&q=85",
     title: "No One Should Go to Bed Hungry",
     size: "medium",
   },
@@ -74,7 +74,7 @@ function EmotionalImpact() {
   const swiperRef = useRef(null);
 
   return (
-    <section className="relative overflow-hidden bg-[var(--color-blue-bg)] py-20 sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-[var(--color-blue-bg)] py-4 sm:py-6 lg:py-8">
       {/* Decorative Background */}
       <div className="pointer-events-none absolute left-0 top-40 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
 

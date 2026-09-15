@@ -199,25 +199,6 @@ function Profile() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* =====================================================
-              PAGE HEADER
-          ====================================================== */}
-          <div className="mb-8">
-
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gray-400">
-              <span className="w-2 h-2 rounded-full bg-[var(--color-primary)]" />
-              My Account
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-950 mt-2">
-              My Profile
-            </h1>
-
-            <p className="text-sm text-gray-500 mt-2">
-              View and manage your personal account information.
-            </p>
-          </div>
-
-          {/* =====================================================
               PROFILE HERO
           ====================================================== */}
           <div className="relative overflow-hidden bg-[#122b50] rounded-3xl mb-6 shadow-xl">
