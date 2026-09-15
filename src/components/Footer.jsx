@@ -35,7 +35,7 @@ const socialLinks = [
   },
   {
     icon: FaLinkedin,
-    url: "https://www.linkedin.com/company/143750955/admin/dashboard/",
+    link: "https://www.linkedin.com/company/143750955/admin/dashboard/",
     name: "LinkedIn Feed",
   },
   {
