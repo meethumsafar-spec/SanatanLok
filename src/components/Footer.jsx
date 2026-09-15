@@ -59,7 +59,7 @@ const Footer = () => {
               Together We Can Make a Difference
             </h2>
 
-            <p className="mt-1.5 max-w-2xl text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
+            <p className="mt-1.5 max-w-[32rem] text-xs leading-5 text-white/85 sm:text-sm sm:leading-6">
               Join SanatanLok Foundation in building a stronger society through
               education, healthcare, cultural preservation, and humanitarian service.
             </p>
