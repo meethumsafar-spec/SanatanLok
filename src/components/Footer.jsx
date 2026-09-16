@@ -172,7 +172,7 @@ const Footer = () => {
               <div className="flex gap-4">
                 <FaPhoneAlt className="text-[var(--color-primary)] mt-1" />
                 <div>
-                  <p>+91 97177 10065</p>
+                  <p>+91 92050 21002</p>
                 </div>
               </div>
 
