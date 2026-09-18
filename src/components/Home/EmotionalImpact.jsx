@@ -706,7 +706,7 @@ const EmotionalImpact = () => {
                     {/* Donate Button */}
 
                     <Link
-                        to="/donate"
+                        to="/donation"
                         className="
                             mt-6
                             inline-flex
