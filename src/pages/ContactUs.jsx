@@ -407,13 +407,6 @@ function ContactUs() {
                       >
                         support@sanatanlokkalyanfoundation.org
                       </a>
-
-                      <a
-                        href="mailto:help@sanatanlokkalyanfoundation.org"
-                        className="block break-all text-gray-600 transition hover:text-[var(--color-primary)]"
-                      >
-                        help@sanatanlokkalyanfoundation.org
-                      </a>
                     </div>
                   </div>
                 </div>
