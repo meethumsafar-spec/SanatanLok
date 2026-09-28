@@ -321,12 +321,7 @@ const Header = () => {
     {
       name: "LinkedIn",
       icon: FaLinkedin,
-      url: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/",
-    },
-    {
-      name: "LinkedIn Feed",
-      icon: FaLinkedin,
-      url: "https://www.linkedin.com/company/143750955/admin/dashboard/",
+      url: "https://www.linkedin.com/company/sanatanlok-kalyan-foundation/",
     },
     {
       name: "YouTube",

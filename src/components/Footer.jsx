@@ -31,12 +31,7 @@ const socialLinks = [
   },
   {
     icon: FaLinkedin,
-    link: "https://www.linkedin.com/in/sanatanlok-kalyan-foundation-597bb6426/"
-  },
-  {
-    icon: FaLinkedin,
-    link: "https://www.linkedin.com/company/143750955/admin/dashboard/",
-    name: "LinkedIn Feed",
+    link: "https://www.linkedin.com/company/sanatanlok-kalyan-foundation/"
   },
   {
     icon: FaYoutube,
