@@ -23,11 +23,11 @@ const socialLinks = [
   },
   {
     icon: BsTwitterX,
-    link: "https://x.com/sanatanlokkf"
+    link: "https://x.com/sanatanlok_"
   },
   {
     icon: FaInstagram,
-    link: "https://www.instagram.com/sanatanlokkalyanfoundation?igsi=MTJvdmJ3Zjd3c3U0bA=="
+    link: "https://www.instagram.com/sanatanlokkalyanfoundation?stkn=MTJvdmJ3Zjd3c3U0bA=="
   },
   {
     icon: FaLinkedin,

@@ -311,12 +311,12 @@ const Header = () => {
     {
       name: "X",
       icon: BsTwitterX,
-      url: "https://x.com/sanatanlokkf",
+      url: "https://x.com/sanatanlok_",
     },
     {
       name: "Instagram",
       icon: FaInstagram,
-      url: "https://www.instagram.com/sanatanlok_kalyan_foundation/",
+      url: "https://www.instagram.com/sanatanlokkalyanfoundation?stkn=MTJvdmJ3Zjd3c3U0bA==",
     },
     {
       name: "LinkedIn",
