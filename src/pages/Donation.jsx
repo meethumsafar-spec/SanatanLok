@@ -882,7 +882,7 @@ function Donation() {
 
                         {/* EMAIL */}
 
-                        <div className="relative">
+                        <div className="relative col-span-2 sm:col-span-1">
 
                           <FaEnvelope className={glassIcon} />
 
@@ -898,31 +898,7 @@ function Donation() {
                         </div>
 
                         {/* MOBILE */}
-
-                        {/* <div className="relative">
-
-                          <FaPhoneAlt className={glassIcon} />
-
-                          <input
-                            type="tel"
-                            name="mobile"
-                            value={formData.mobile}
-                            onChange={(e) =>
-                              setFormData((prev) => ({
-                                ...prev,
-                                mobile: e.target.value
-                                  .replace(/\D/g, "")
-                                  .slice(0, 10),
-                              }))
-                            }
-                            placeholder="Mobile Number *"
-                            maxLength={10}
-                            inputMode="numeric"
-                            className={glassIconInput}
-                          />
-
-                        </div> */}
-                        <div className="flex items-start gap-2">
+                        <div className="col-span-2 flex items-start gap-2 sm:col-span-1">
                           <div className="relative min-w-0 flex-1">
                             <FaPhoneAlt className={glassIcon} />
 
