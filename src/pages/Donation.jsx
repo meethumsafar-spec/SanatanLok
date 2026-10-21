@@ -37,6 +37,7 @@ import { useDonationPayment } from "../context/DonationPaymentContext";
 // ============================================================
 import DonationHeroBg from "../assets/donation.png";
 import BankDonationBadge from "../components/BankDonationBadge";
+import { sendOTP, verifyOTP } from "../utils/sms";
 
 function Donation() {
   const navigate = useNavigate();
@@ -212,6 +213,76 @@ function Donation() {
     }
   };
 
+  const [otpSend, setOTPSend] = useState(false);
+  const [otp, setOTP] = useState("");
+  const [otpError, setOTPError] = useState("");
+  const [isPhoneVerified, setIsPhoneVerified] = useState(false);
+  const [otpTempToken, setOtpTempToken] = useState("");
+  const [isSendingOTP, setIsSendingOTP] = useState(false);
+  const [isVerifyingOTP, setIsVerifyingOTP] = useState(false);
+
+  const handleSendOTP = async () => {
+    const phone = formData.mobile.trim();
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      Toast.warn("Please enter a valid 10-digit phone number.");
+      return;
+    }
+
+    setIsSendingOTP(true);
+    setOTPError("");
+
+    try {
+      const response = await sendOTP({ phone: `+91${phone}` });
+
+      if (!response.statusCode || !response.data?.tempToken) {
+        Toast.error(
+          response.statusCode
+            ? "Unable to start phone verification. Please try again."
+            : response.message
+        );
+        return;
+      }
+
+      setOtpTempToken(response.data.tempToken);
+      setOTPSend(true);
+      setOTP("");
+      Toast.success("OTP sent to your phone number.");
+    } finally {
+      setIsSendingOTP(false);
+    }
+  };
+
+  const handleVerifyOTP = async () => {
+    if (!/^\d{6}$/.test(otp)) {
+      setOTPError("Please enter the 6-digit OTP.");
+      return;
+    }
+
+    setIsVerifyingOTP(true);
+    setOTPError("");
+
+    try {
+      const response = await verifyOTP({
+        tempToken: otpTempToken,
+        otp,
+      });
+
+      if (!response.statusCode) {
+        setOTPError(response.message);
+        return;
+      }
+
+      setIsPhoneVerified(true);
+      setOTPSend(false);
+      setOtpTempToken("");
+      setOTP("");
+      Toast.success("Phone number verified successfully.");
+    } finally {
+      setIsVerifyingOTP(false);
+    }
+  };
+
   // ==========================================================
   // FINAL DONATION
   // ==========================================================
@@ -241,6 +312,10 @@ function Donation() {
       return;
     }
 
+    if (!isPhoneVerified){
+      Toast.warn("Please verify your phone number.");
+      return;
+    }
 
     if (
       formData.pan &&
@@ -824,7 +899,7 @@ function Donation() {
 
                         {/* MOBILE */}
 
-                        <div className="relative">
+                        {/* <div className="relative">
 
                           <FaPhoneAlt className={glassIcon} />
 
@@ -846,6 +921,55 @@ function Donation() {
                             className={glassIconInput}
                           />
 
+                        </div> */}
+                        <div className="flex items-start gap-2">
+                          <div className="relative min-w-0 flex-1">
+                            <FaPhoneAlt className={glassIcon} />
+
+                            <input
+                              type="tel"
+                              name="mobile"
+                              value={formData.mobile}
+                              disabled={isSendingOTP || isVerifyingOTP || isPhoneVerified}
+                              onChange={(e) => {
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  mobile: e.target.value.replace(/\D/g, "").slice(0, 10),
+                                }));
+
+                                setOTPSend(false);
+                                setOTP("");
+                                setOTPError("");
+                                setOtpTempToken("");
+                                setIsPhoneVerified(false);
+                              }}
+                              placeholder="Mobile Number *"
+                              maxLength={10}
+                              inputMode="numeric"
+                              autoComplete="tel-national"
+                              className={`${glassIconInput} w-full`}
+                            />
+                          </div>
+
+                          {!isPhoneVerified ? (
+                            <button
+                              type="button"
+                              onClick={handleSendOTP}
+                              disabled={
+                                formData.mobile.length !== 10 ||
+                                isSendingOTP ||
+                                isVerifyingOTP
+                              }
+                              className="shrink-0 rounded-lg bg-[var(--color-primary)] px-3 py-3 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              {isSendingOTP ? "Sending..." : "Send OTP"}
+                            </button>
+                          ) : (
+                            <span className="flex shrink-0 items-center gap-1 py-3 text-xs font-semibold text-green-600">
+                              <FaCheckCircle aria-hidden="true" />
+                              Verified
+                            </span>
+                          )}
                         </div>
 
                         {/* ADDRESS 1 */}
@@ -1085,6 +1209,88 @@ function Donation() {
         </section>
 
       </main>
+
+      {otpSend && (
+        <div
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !isVerifyingOTP) {
+              setIsOtpModalOpen(false);
+            }
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="donation-otp-title"
+            className="relative w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
+          >
+            <button
+              type="button"
+              onClick={() => !isVerifyingOTP && setOTPSend(false)}
+              disabled={isVerifyingOTP}
+              aria-label="Close OTP verification"
+              className="absolute right-4 top-4 rounded-full p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+            >
+              <icon name="x" size="lg" />
+            </button>
+
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary)]/10">
+              <FaPhoneAlt className="text-lg text-[var(--color-primary)]" />
+            </div>
+
+            <h2 id="donation-otp-title" className="text-lg font-bold text-gray-900">
+              Verify your mobile number
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-gray-500">
+              Enter the 6-digit verification code sent to your mobile number to continue with your donation.
+            </p>
+
+            <label
+              htmlFor="donation-phone-otp"
+              className="mb-2 mt-5 block text-sm font-medium text-gray-700"
+            >
+              Verification code
+            </label>
+
+            <input
+              id="donation-phone-otp"
+              type="text"
+              value={otp}
+              onChange={(e) => {
+                setOTP(e.target.value.replace(/\D/g, "").slice(0, 6));
+                setOTPError("");
+              }}
+              maxLength={6}
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              autoFocus
+              placeholder="Enter 6-digit OTP"
+              aria-invalid={Boolean(otpError)}
+              className="h-12 w-full rounded-lg border border-gray-300 px-4 text-center text-lg tracking-[0.4em] text-gray-900 outline-none transition focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/10"
+            />
+
+            {otpError && (
+              <p role="alert" className="mt-2 text-sm text-red-500">
+                {otpError}
+              </p>
+            )}
+
+            <button
+              type="button"
+              onClick={handleVerifyOTP}
+              disabled={otp.length !== 6 || isVerifyingOTP}
+              className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isVerifyingOTP ? "Verifying..." : "Verify OTP"}
+            </button>
+
+            <p className="mt-4 text-center text-xs leading-5 text-gray-400">
+              Never share your verification code with anyone.
+            </p>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </>
