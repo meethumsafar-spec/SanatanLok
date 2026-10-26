@@ -159,8 +159,14 @@ function Donation() {
   // ==========================================================
 
   const handleNextStep = () => {
-    if (!finalAmount || finalAmount < 1) {
-      Toast.warn("Please enter a valid donation amount.");
+    if (!finalAmount || finalAmount < 500) {
+      Toast.warn("Donation amount can not be less than 500.");
+      return;
+    }
+
+    // final amount can not be greater than 1 lakh
+    if (finalAmount > 100000) {
+      Toast.warn("Donation amount can not be greater than 1 lakh.");
       return;
     }
 
@@ -290,8 +296,14 @@ function Donation() {
   const handleDonate = (e) => {
     e.preventDefault();
 
-    if (!finalAmount || finalAmount < 1) {
-      Toast.warn("Please enter a valid donation amount.");
+    if (!finalAmount || finalAmount < 500) {
+      Toast.warn("Donation amount can not be less than 500.");
+      setStep(1);
+      return;
+    }
+
+    if (finalAmount > 100000) {
+      Toast.warn("Donation amount can not be greater than 1 lakh.");
       setStep(1);
       return;
     }
