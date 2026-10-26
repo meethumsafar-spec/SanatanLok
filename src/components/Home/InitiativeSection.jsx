@@ -8,7 +8,7 @@ import {
 
 import EducationImg from "../../assets/initiatives/education.jpg";
 import HealthImg from "../../assets/initiatives/health.jpg";
-import EnvironmentImg from "../../assets/initiatives/environment.jpg";
+import FoodDonationImg from "../../assets/seva/food-destribution.png";
 import GauSevaImg from "../../assets/initiatives/gauseva.avif";
 
 // Swiper
@@ -38,10 +38,10 @@ const initiatives = [
     desc: "Dedicated to the protection, care and welfare of cows while promoting traditional values.",
   },
   {
-    image: EnvironmentImg,
+    image: FoodDonationImg,
     icon: <FaLeaf />,
-    title: "Environment",
-    desc: "Tree plantation, cleanliness drives and environmental awareness for a greener tomorrow.",
+    title: "Food Donations",
+    desc: "Supporting local communities through food donations and sustainable farming practices.",
   },
 ];
 

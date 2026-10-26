@@ -8,6 +8,8 @@ import { SiHappycow } from "react-icons/si";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 
+import Seva_Img from "../../assets/seva/seva.png";
+
 import "swiper/css";
 import "swiper/css/pagination";
 
@@ -16,8 +18,7 @@ const values = [
         icon: <FaHandsHelping />,
         title: "SEVA",
         desc: "Serving humanity with compassion, dedication, and selfless action.",
-        image:
-            "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=85",
+        image: Seva_Img,
     },
     {
         icon: <FaOm />,
