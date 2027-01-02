@@ -164,11 +164,21 @@ const Footer = () => {
                 </p>
               </div>
 
-              <div className="flex gap-4">
-                <FaPhoneAlt className="text-[var(--color-primary)] mt-1" />
-                <div>
-                  <p>+91 92050 21002</p>
-                </div>
+              <div className="space-y-1">
+                <a
+                  href="tel:+919205021002"
+                  className="flex items-center gap-3 text-sm leading-6 text-white-600 transition hover:text-[var(--color-primary)]"
+                >
+                  <FaPhoneAlt className="shrink-0 text-[var(--color-primary)]" />
+                  +91 92050 21002
+                </a>
+                <a
+                  href="tel:+918755951520"
+                  className="flex items-center gap-3 text-sm leading-6 text-white-600 transition hover:text-[var(--color-primary)]"
+                >
+                  <FaPhoneAlt className="shrink-0 text-[var(--color-primary)]" />
+                  +91 87559 51520
+                </a>
               </div>
 
               <div className="flex min-w-0 gap-4">

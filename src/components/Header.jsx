@@ -343,15 +343,22 @@ const Header = () => {
             min-h-12
             w-full
             max-w-[1320px]
-            items-center
-            justify-between
-            gap-4
+            flex-col
+            items-start
+            justify-center
+            gap-2
             px-4
+            py-2
             sm:px-5
+            sm:flex-row
+            sm:items-center
+            sm:justify-between
+            sm:gap-4
+            sm:py-0
           "
         >
           {/* Contact Information */}
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-6">
 
             {/* Support Email — hidden on mobile */}
             <a
@@ -374,10 +381,17 @@ const Header = () => {
             {/* Phone — visible on mobile & desktop */}
             <a
               href="tel:+919205021002"
-              className="flex items-center gap-2 text-xs font-medium transition hover:text-[var(--color-primary-bright)] sm:text-sm"
+              className="flex items-center gap-2 whitespace-nowrap text-xs font-medium transition hover:text-[var(--color-primary-bright)] sm:text-sm"
             >
               <FaPhoneAlt className="shrink-0 text-xs" />
               <span>+91 92050 21002</span>
+            </a>
+            <a
+              href="tel:+918755951520"
+              className="flex items-center gap-2 whitespace-nowrap text-xs font-medium transition hover:text-[var(--color-primary-bright)] sm:text-sm"
+            >
+              <FaPhoneAlt className="shrink-0 text-xs" />
+              <span>+91 87559 51520</span>
             </a>
 
           </div>

@@ -374,9 +374,17 @@ function ContactUs() {
 
                     <a
                       href="tel:+919205021002"
-                      className="mt-1 block text-sm text-gray-600 transition hover:text-[var(--color-primary)]"
+                      className="mt-1 flex items-center gap-2 text-sm text-gray-600 transition hover:text-[var(--color-primary)]"
                     >
+                      <FaPhoneAlt className="text-xs" />
                       +91 92050 21002
+                    </a>
+                    <a
+                      href="tel:+918755951520"
+                      className="mt-1 flex items-center gap-2 text-sm text-gray-600 transition hover:text-[var(--color-primary)]"
+                    >
+                      <FaPhoneAlt className="text-xs" />
+                      +91 87559 51520
                     </a>
                   </div>
                 </div>

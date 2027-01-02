@@ -8,6 +8,7 @@ import WelcomeSection from '../components/Home/WelcomeSection'
 import InitiativeSection from '../components/Home/InitiativeSection'
 import DonationImpact from '../components/Home/DonationImpact'
 import EmotionalImpact from '../components/Home/EmotionalImpact'
+import VideoGridSection from '../components/Home/VideoGridSection'
 import Spam from '../components/Spam'
 
 function Home() {
@@ -20,6 +21,7 @@ function Home() {
     {/* <DonationImpact /> */}
     <ActionSection />
     <EmotionalImpact />
+    <VideoGridSection />
     <WelcomeSection />
     <InitiativeSection />
     <Footer />
